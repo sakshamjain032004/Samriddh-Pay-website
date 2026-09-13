@@ -1,0 +1,35 @@
+{
+  "summary": "Full backend + frontend testing of Samriddh Pay (first build). Backend pytest suite (21 tests) all pass: auth login/register/me for both roles, role guards (403), farmer summary/payments/pay, merchant summary/transactions/activity/collect, contact. Frontend flows verified via Playwright against the public REACT_APP_BACKEND_URL: home hero + all marketing routes (/products, /how-it-works, /solutions, /market, /impact, /about) render without runtime errors; Watch Product Demo opens/closes video-modal; /login gateway shows both cards; gateway-farmer-demo navigates to /farmer/dashboard with demo-mode-banner visible and logout available; real farmer login (9000000001/Farmer@123) reaches /farmer/dashboard showing Recent Payments and Ramesh Kumar; Make a Payment modal (farmer-make-payment -> pay-party/pay-amount/pay-submit) creates a successful payment and it appears in list; real merchant login (9000000002/Merchant@123) reaches /merchant/dashboard with Transaction Activity chart and Recent Transactions; dashboard-logout returns to /merchant/login; farmer registration form creates account and lands on /farmer/dashboard.",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {
+    "ui_bugs": [
+      {"component": "MerchantDashboard", "issue": "No element with data-testid=\"merchant-collect\" found on merchant dashboard; the merchant 'record a collection' UI either lacks a testid or is not present. Backend POST /api/merchant/collect works correctly.", "selector": "[data-testid=\"merchant-collect\"]", "priority": "LOW"}
+    ],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "Video modal & Dialogs", "issues": ["Radix DialogContent missing DialogTitle causes a11y console warnings on every dialog (video modal, pay modal). Wrap a hidden DialogTitle with VisuallyHidden."]}
+    ]
+  },
+  "test_report_links": ["/app/backend/tests/backend_test.py", "/app/test_reports/pytest/pytest_results.xml"],
+  "action_items": [
+    "Add a DialogTitle (optionally VisuallyHidden) inside every DialogContent to silence Radix a11y warnings.",
+    "Verify merchant dashboard exposes a 'Record Collection' button with data-testid=\"merchant-collect\" plus collect-party/collect-amount/collect-submit testids for parity with farmer flow, if this feature was intended in UI."
+  ],
+  "critical_code_review_comments": [
+    "Backend: /api/auth/login uses lowercase 'identifier' only for email match — mobile match is case-sensitive on raw string; fine since digits, but email lookup is only applied on lowercase — OK.",
+    "Backend: seed_demo_account correctly rehashes password if credentials changed (idempotent).",
+    "Backend: transactions collection lacks indexes on farmer_id / merchant_id; add for scale.",
+    "Backend: /api/farmer/summary computes saved_merchants from ALL txns (including pending/failed) — minor semantic nit.",
+    "Frontend: uses process.env.REACT_APP_BACKEND_URL correctly. Token stored in localStorage 'sp_token'. Auth via Bearer header (matches spec).",
+    "Frontend: all interactive elements observed have kebab-case data-testid attributes (role-prefixed on login/register forms).",
+    "Frontend: Radix DialogContent used without DialogTitle across modals (a11y warnings)."
+  ],
+  "updated_files": ["/app/backend/tests/backend_test.py"],
+  "success_rate": {"backend": "100% (21/21)", "frontend": "~95% (all required flows pass; only minor UI/a11y warnings)"},
+  "test_credentials": "Farmer: 9000000001 / Farmer@123 ; Merchant: 9000000002 / Merchant@123 (seeded on backend startup)",
+  "seed_data_creation": "Backend auto-seeds Ramesh Kumar farmer + Sharma Agri Store merchant, plus sample farmer/merchant transactions on startup. Frontend tests additionally created TEST_ prefixed users/payments.",
+  "retest_needed": false,
+  "main_agent_can_self_test": true,
+  "context_for_next_testing_agent": "Backend test suite at /app/backend/tests/backend_test.py (pytest). All login-form testids are role-prefixed: farmer-login-identifier/password/submit and merchant-login-identifier/password/submit. Farmer payment modal uses pay-party/pay-amount/pay-submit (unprefixed). No merchant-collect testid found on UI. Demo mode is client-only (no token); reach it via gateway-farmer-demo / gateway-merchant-demo on /login.",
+  "rca of the issue": "No blocking issues. Only minor: (1) Radix Dialog a11y warning — missing DialogTitle. Fix: add a hidden DialogTitle. (2) merchant-collect UI testid absent — either not implemented on merchant dashboard or missing testid."
+}

@@ -1,0 +1,165 @@
+{
+  "project_name": "Samriddh Pay",
+  "positioning": "Digital Payments for a Smarter Agricultural Economy",
+  "context": "Indian AgriTech + FinTech digital payments platform submitted to UP Government startup funding scheme",
+  "theme_strategy": {
+    "mode": "Light Dominant with Indigo/Purple Primary and Soft Agricultural Green Accents",
+    "inspiration": "Reference UI with Deep Indigo #4F46E5 main accent, white/light slate surfaces, emerald green success metrics, soft diffuse drop-shadows, rounded 16px cards, and clean typography.",
+    "tricolor_accents": "Subtle Saffron (#F97316) and Emerald (#16A34A) decorative pill borders, Indian flag inspired subtle badge accents for trust and UP Startup Scheme compliance."
+  },
+  "colors": {
+    "primary": {
+      "hex": "#4F46E5",
+      "hsl": "243 75% 59%",
+      "hover": "#4338CA",
+      "active": "#3730A3",
+      "light": "#EEF2FF",
+      "gradient": "from-indigo-600 via-indigo-700 to-purple-800"
+    },
+    "secondary_purple": {
+      "hex": "#7C3AED",
+      "hsl": "262 83% 58%",
+      "light": "#F5F3FF"
+    },
+    "accent_green": {
+      "hex": "#16A34A",
+      "hsl": "142 71% 45%",
+      "emerald": "#059669",
+      "light": "#DCFCE7",
+      "hover": "#15803D"
+    },
+    "saffron_accent": {
+      "hex": "#F97316",
+      "light": "#FFEDD5"
+    },
+    "neutral_backgrounds": {
+      "app_bg": "#F8FAFC",
+      "card_bg": "#FFFFFF",
+      "surface_muted": "#F1F5F9",
+      "surface_border": "#E2E8F0",
+      "dark_mockup": "#0F172A"
+    },
+    "text": {
+      "primary": "#0F172A",
+      "secondary": "#475569",
+      "muted": "#94A3B8",
+      "light_on_dark": "#F8FAFC",
+      "green_success": "#15803D"
+    }
+  },
+  "typography": {
+    "headings": {
+      "font_family": "Outfit, sans-serif",
+      "h1": "text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-slate-900 leading-[1.15]",
+      "h2": "text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-slate-900",
+      "h3": "text-xl sm:text-2xl font-semibold text-slate-800",
+      "h4": "text-lg sm:text-xl font-semibold text-slate-800"
+    },
+    "body": {
+      "font_family": "Plus Jakarta Sans, Inter, sans-serif",
+      "regular": "text-base text-slate-600 leading-relaxed",
+      "small": "text-sm text-slate-500 leading-normal",
+      "tiny": "text-xs text-slate-400 font-medium"
+    },
+    "monospace": {
+      "font_family": "JetBrains Mono, monospace",
+      "usage": "Used for UPI Transaction IDs, IFSC codes, Txn Hashes, Rupee Amounts, QR Codes, and API status codes"
+    }
+  },
+  "layout_and_spacing": {
+    "container": "max-w-7xl mx-auto px-4 sm:px-6 lg:px-8",
+    "card_radius": "rounded-2xl",
+    "button_radius": "rounded-xl",
+    "badge_radius": "rounded-full",
+    "spacing_philosophy": "Generous 2-3x padding. Cards use internal p-6 to p-8. Grid gaps range from gap-6 to gap-8.",
+    "shadows": {
+      "card_soft": "shadow-[0_10px_30px_rgba(79,70,229,0.06)]",
+      "card_hover": "shadow-[0_20px_40px_rgba(79,70,229,0.12)]",
+      "button_glow": "shadow-[0_4px_14px_rgba(79,70,229,0.35)]",
+      "modal_overlay": "shadow-2xl"
+    }
+  },
+  "components": {
+    "navigation_bar": {
+      "style": "Fixed z-50 top-0 left-0 right-0 bg-white/90 backdrop-blur-md border-b border-indigo-100/70 py-3.5 px-6 flex items-center justify-between",
+      "logo": "Samriddh Pay logo with indigo typography and green leaf/sprout icon dot + UP Startup Scheme sub-tag",
+      "links": ["Home", "Products", "Solutions", "Market & Model", "Roadmap & Funding", "Impact"],
+      "cta": "Login Gateway / Demo Mode Toggle"
+    },
+    "hero_section": {
+      "type": "Split Hero (Copy Left + High Impact Product UI Card Right)",
+      "left": "Government-recognized scheme badge (UP Startup Scheme), Bold Heading: 'Digital Payments for a Smarter Agricultural Economy', crisp subtitle, primary CTA 'Watch Product Demo' (Video Modal) + secondary CTA 'Launch Platform Gateway'",
+      "right": "Interactive payment showcase card with instant balance update, soft emerald receipt checkmark, live farmer payout ticker, scan & pay mockup."
+    },
+    "login_gateway": {
+      "style": "Role Chooser Modal or Page",
+      "roles": [
+        {
+          "role": "Farmer / Customer",
+          "description": "Simplified regional interface, voice assistance prompt, scan & pay, instantly receive MSP & Mandi settlements.",
+          "badge": "Simple & Mobile-First",
+          "theme": "Emerald accent + Indigo base"
+        },
+        {
+          "role": "Agri Merchant / Agri-Business",
+          "description": "Comprehensive business analytics, multi-mandi collection, bulk payout, tax reports & settlements.",
+          "badge": "Data-Rich & Business First",
+          "theme": "Indigo dominant"
+        }
+      ]
+    },
+    "farmer_dashboard": {
+      "layout": "Mobile-first priority grid max-w-lg md:max-w-4xl mx-auto",
+      "widgets": [
+        "Quick Action Hero: Make Payment / Scan & Pay QR Code",
+        "Wallet / Mandi Balance Card with Green positive indicator",
+        "Recent Agri Payouts & Subsidies History",
+        "Instant Digital Receipt Generator with QR verification",
+        "Help & Regional Support Access"
+      ]
+    },
+    "merchant_dashboard": {
+      "layout": "Full Desktop Data-Dense Bento Grid layout",
+      "widgets": [
+        "Daily Metrics Row: Today's Collection, Total Transactions, Successful %, Pending/Failed Count",
+        "Recharts Analytics Widget: Sales Volume vs Mandi Settlement Timeline (Indigo & Green series)",
+        "Recent Transactions Table (with mobile responsive card conversion)",
+        "Payment Request Generator (Custom UPI QR for Mandi Buyers)",
+        "Instant Settlement Status & Bank Transfer Logs"
+      ]
+    },
+    "funding_pitch_sections": [
+      "Problem Statement Cards (High cash dependency, slow mandi settlements, payment drop-offs)",
+      "Solution Ecosystem Workflow (Farmer ↔ Mandi ↔ Merchant ↔ Agri Bank)",
+      "How It Works (5-Step Interactive Visual Flow)",
+      "Market Opportunity & TAM ($150B Indian Agri Payment Market)",
+      "Business Model & Unit Economics (0.15% Transaction Fee + SaaS Merchant Suite)",
+      "Roadmap & UP State Expansion Traction",
+      "Funding Requirements Breakdown Pie Chart (40% Tech & Security, 30% Field Onboarding, 20% Regulatory Compliance, 10% Operations)",
+      "Evidence-Based Team & Advisory List ([INSERT VERIFIED DATA] placeholders used appropriately)"
+    ]
+  },
+  "image_urls": {
+    "farmer_hero_field": "https://images.unsplash.com/photo-1683506684881-efbb5203eacf?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDQ2NDF8MHwxfHNlYXJjaHw0fHxpbmRpYW4lMjBmYXJtZXIlMjBhZ3JpY3VsdHVyZSUyMGZpZWxkfGVufDB8fHx8MTc4OTI4MTA5OHww&ixlib=rb-4.1.0&q=85",
+    "farmer_harvest_activity": "https://images.unsplash.com/photo-1530507629858-e4977d30e9e0?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDQ2NDF8MHwxfHNlYXJjaHwyfHxpbmRpYW4lMjBmYXJtZXIlMjBhZ3JpY3VsdHVyZSUyMGZpZWxkfGVufDB8fHx8MTc4OTI4MTA5OHww&ixlib=rb-4.1.0&q=85",
+    "farmer_plowing_field": "https://images.unsplash.com/photo-1620901433789-1d2f85a93653?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDQ2NDF8MHwxfHNlYXJjaHwxfHxpbmRpYW4lMjBmYXJtZXIlMjBhZ3JpY3VsdHVyZSUyMGZpZWxkfGVufDB8fHx8MTc4OTI4MTA5OHww&ixlib=rb-4.1.0&q=85",
+    "rural_merchant_store": "https://images.unsplash.com/photo-1590180021913-f5e9eb51644c?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NTYxODl8MHwxfHNlYXJjaHwyfHxpbmRpYW4lMjBtYXJrZXQlMjB2ZW5kb3J8ZW58MHx8fHwxNzg5MjgxMTA1fDA&ixlib=rb-4.1.0&q=85",
+    "mandi_marketplace": "https://images.unsplash.com/photo-1563884542782-13d6a05b17c0?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NTYxODl8MHwxfHNlYXJjaHw0fHxpbmRpYW4lMjBtYXJrZXQlMjB2ZW5kb3J8ZW58MHx8fHwxNzg5MjgxMTA1fDA&ixlib=rb-4.1.0&q=85",
+    "digital_payment_phone": "https://images.unsplash.com/photo-1571867424488-4565932edb41?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY6NjZ8MHwxfHNlYXJjaHw0fHxzbWFydHBob25lJTIwcGF5bWVudCUyMGRpZ2l0YWx8ZW58MHx8fHwxNzg5MjgxMTA1fDA&ixlib=rb-4.1.0&q=85",
+    "contactless_payment_terminal": "https://images.unsplash.com/photo-1556742521-9713bf272865?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY6NjZ8MHwxfHNlYXJjaHwzfHxzbWFydHBob25lJTIwcGF5bWVudCUyMGRpZ2l0YWx8ZW58MHx8fHwxNzg5MjgxMTA1fDA&ixlib=rb-4.1.0&q=85"
+  },
+  "instructions_to_main_agent": [
+    "Ensure all components are implemented in .js files (not .tsx).",
+    "Use Lucide-React icons for modern consistent iconography.",
+    "Add data-testid attributes to all buttons, form fields, role selectors, modal triggers, nav links, and metric cards.",
+    "Maintain the indigo/purple dominant theme with soft agricultural green accents across all views.",
+    "Provide clear DEMO MODE indicators on top when simulated authentication or payment triggers are executed.",
+    "Use Sonner toasts for payment notifications, receipt downloads, and state updates.",
+    "Ensure responsiveness on mobile for Farmer view and comprehensive bento density for Merchant view."
+  ],
+  "UNIVERSAL GUIDELINES FOR MAIN AGENT": {
+    "design_rules": "Follow the reference image visual hierarchy: Light background with crisp indigo cards, soft emerald badges, diffuse shadows, generous spacing.",
+    "testing_attribute": "Every interactive and key element MUST include a data-testid attribute in kebab-case format.",
+    "prohibited": "Do not use generic center-aligned layouts, full-screen dark gradients, or default un-styled inputs."
+  }
+}

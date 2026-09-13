@@ -1,0 +1,225 @@
+import React from "react";
+import { Section, SectionHeading, Reveal, Eyebrow } from "@/components/ui-bits";
+import { IMG } from "@/data/demo";
+import {
+  TrendingUp, Smartphone, Wheat, Store, Landmark, Coins, Briefcase, Building2,
+  Rocket, FlaskConical, CheckCheck, Globe, ShieldCheck, Cog, Users, Wrench,
+  HeartHandshake, Leaf, Target, CircleDollarSign,
+} from "lucide-react";
+
+const PLACEHOLDER = "[INSERT VERIFIED DATA]";
+
+/* ------------------------- MARKET OPPORTUNITY ------------------------- */
+export function MarketSection() {
+  const drivers = [
+    { icon: Smartphone, title: "Digital Payments Growth", desc: "Rising adoption of digital payments across India." },
+    { icon: Wheat, title: "Rural Digitization", desc: "Expanding smartphone and internet access in rural areas." },
+    { icon: Store, title: "Agricultural Commerce", desc: "A large, fragmented agricultural trade ecosystem." },
+    { icon: Building2, title: "Merchant Digitization", desc: "Small merchants moving from cash to digital." },
+    { icon: Landmark, title: "Financial Inclusion", desc: "Policy focus on inclusive rural finance." },
+  ];
+  return (
+    <Section className="bg-slate-50">
+      <Reveal><SectionHeading eyebrow="Market Opportunity" title="A Large and Growing Opportunity" subtitle="Samriddh Pay operates at the intersection of digital payments, agriculture and financial inclusion." /></Reveal>
+      <div className="mt-12 grid gap-6 lg:grid-cols-3">
+        <Reveal>
+          <div className="flex h-full flex-col justify-center rounded-3xl bg-gradient-to-br from-indigo-600 to-purple-700 p-8 text-white">
+            <Target className="h-8 w-8 text-indigo-200" />
+            <p className="mt-4 text-sm text-indigo-200">Total Addressable Market</p>
+            <p className="mt-1 font-display text-3xl font-bold">{PLACEHOLDER}</p>
+            <p className="mt-3 text-sm leading-relaxed text-indigo-100">Market sizing to be added from verified sources. We are validating bottom-up estimates through pilots.</p>
+          </div>
+        </Reveal>
+        <div className="grid gap-4 sm:grid-cols-2 lg:col-span-2">
+          {drivers.map((d, i) => (
+            <Reveal key={d.title} delay={i * 70}>
+              <div className="h-full rounded-2xl border border-slate-100 bg-white p-5 soft-shadow">
+                <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-indigo-50"><d.icon className="h-5 w-5 text-indigo-600" /></span>
+                <h3 className="mt-3 font-display text-sm font-bold text-slate-900">{d.title}</h3>
+                <p className="mt-1.5 text-xs leading-relaxed text-slate-500">{d.desc}</p>
+              </div>
+            </Reveal>
+          ))}
+        </div>
+      </div>
+      <p className="mt-6 text-center text-xs text-slate-400">Market statistics will be populated only from verified, citable sources.</p>
+    </Section>
+  );
+}
+
+/* ------------------------- BUSINESS MODEL ------------------------- */
+export function BusinessModelSection() {
+  const streams = [
+    { icon: Coins, title: "Transaction Fees", desc: "A small fee on processed payments." },
+    { icon: Briefcase, title: "Merchant Services", desc: "Value-added tools and business features for merchants." },
+    { icon: Building2, title: "B2B Solutions", desc: "Payment infrastructure for agri-businesses and FPOs." },
+    { icon: HeartHandshake, title: "Enterprise Partnerships", desc: "Integrations with agricultural enterprises and institutions." },
+  ];
+  return (
+    <Section>
+      <Reveal><SectionHeading eyebrow="Business Model" title="How Samriddh Pay Creates Value" subtitle="A sustainable model built around the agricultural payment ecosystem." /></Reveal>
+      <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        {streams.map((s, i) => (
+          <Reveal key={s.title} delay={i * 80}>
+            <div className="h-full rounded-2xl border border-slate-100 bg-white p-6 soft-shadow transition-transform hover:-translate-y-1">
+              <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-gradient-to-br from-indigo-600 to-purple-700"><s.icon className="h-5 w-5 text-white" /></span>
+              <h3 className="mt-4 font-display text-base font-bold text-slate-900">{s.title}</h3>
+              <p className="mt-2 text-sm leading-relaxed text-slate-500">{s.desc}</p>
+            </div>
+          </Reveal>
+        ))}
+      </div>
+      <p className="mt-6 text-center text-xs text-slate-400">Pricing and unit economics are being validated through pilots. Figures: {PLACEHOLDER}.</p>
+    </Section>
+  );
+}
+
+/* ------------------------------ ROADMAP ------------------------------ */
+export function RoadmapSection() {
+  const phases = [
+    { icon: Rocket, title: "MVP", desc: "Core farmer and merchant payment experience.", state: "Current" },
+    { icon: FlaskConical, title: "Pilot", desc: "Controlled rollout with early farmers and merchants." },
+    { icon: CheckCheck, title: "Validation", desc: "Refine product based on real usage and feedback." },
+    { icon: Globe, title: "Expansion", desc: "Grow across districts and merchant categories." },
+    { icon: TrendingUp, title: "Scale", desc: "Broaden the platform across the agricultural economy." },
+  ];
+  return (
+    <Section className="bg-slate-50">
+      <Reveal><SectionHeading eyebrow="Roadmap" title="Our Path Forward" subtitle="A phased approach from product to scale." /></Reveal>
+      <div className="mt-14 grid gap-6 md:grid-cols-5">
+        {phases.map((p, i) => (
+          <Reveal key={p.title} delay={i * 90}>
+            <div className="relative h-full rounded-2xl border border-slate-100 bg-white p-6 soft-shadow">
+              {p.state && <span className="absolute right-3 top-3 rounded-full bg-green-100 px-2 py-0.5 text-[0.6rem] font-bold uppercase text-green-700">{p.state}</span>}
+              <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-indigo-50"><p.icon className="h-5 w-5 text-indigo-600" /></span>
+              <h3 className="mt-4 font-display text-base font-bold text-slate-900">{p.title}</h3>
+              <p className="mt-2 text-sm leading-relaxed text-slate-500">{p.desc}</p>
+            </div>
+          </Reveal>
+        ))}
+      </div>
+    </Section>
+  );
+}
+
+/* ------------------------- FUNDING UTILIZATION ------------------------- */
+export function FundingSection() {
+  const cats = [
+    { icon: Cog, title: "Product Development" }, { icon: Wrench, title: "Technology Infrastructure" },
+    { icon: FlaskConical, title: "Pilot & Validation" }, { icon: Globe, title: "Market Entry" },
+    { icon: ShieldCheck, title: "Security / Compliance" }, { icon: Users, title: "Operations" },
+  ];
+  return (
+    <Section>
+      <Reveal><SectionHeading eyebrow="Funding Utilization" title="How Funding Will Accelerate Samriddh Pay" subtitle="Investment focused on building a reliable, scalable and compliant platform." /></Reveal>
+      <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        {cats.map((c, i) => (
+          <Reveal key={c.title} delay={i * 70}>
+            <div className="flex items-center gap-4 rounded-2xl border border-slate-100 bg-white p-5 soft-shadow">
+              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-indigo-50"><c.icon className="h-5 w-5 text-indigo-600" /></span>
+              <div>
+                <h3 className="font-display text-sm font-bold text-slate-900">{c.title}</h3>
+                <p className="font-mono text-xs text-slate-400">{PLACEHOLDER}</p>
+              </div>
+            </div>
+          </Reveal>
+        ))}
+      </div>
+      <p className="mt-6 text-center text-xs text-slate-400">Allocation percentages will be finalised with verified figures.</p>
+    </Section>
+  );
+}
+
+/* ------------------------- KPI / OUTCOMES ------------------------- */
+export function KpiSection() {
+  const kpis = ["Pilot Users", "Merchant Onboarding", "Transactions Processed", "Geographical Coverage", "User Retention", "Product Milestones"];
+  return (
+    <Section className="bg-slate-900 text-white">
+      <Reveal>
+        <div className="mx-auto max-w-2xl text-center">
+          <Eyebrow className="border-white/15 bg-white/10 text-indigo-200">Expected Outcomes</Eyebrow>
+          <h2 className="mt-4 font-display text-2xl font-bold sm:text-3xl lg:text-4xl">What We Aim to Achieve</h2>
+          <p className="mt-4 text-base text-slate-300">Clear, measurable goals to be confirmed with verified targets.</p>
+        </div>
+      </Reveal>
+      <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        {kpis.map((k, i) => (
+          <Reveal key={k} delay={i * 70}>
+            <div className="rounded-2xl border border-white/10 bg-white/5 p-6 backdrop-blur">
+              <CircleDollarSign className="h-6 w-6 text-indigo-400" />
+              <p className="mt-3 font-display text-sm font-bold">{k}</p>
+              <p className="mt-1 font-mono text-lg font-bold text-indigo-300">[INSERT ACTUAL KPI]</p>
+            </div>
+          </Reveal>
+        ))}
+      </div>
+    </Section>
+  );
+}
+
+/* ------------------------------ IMPACT ------------------------------ */
+export function ImpactSection() {
+  const items = [
+    { icon: Landmark, title: "Digital Financial Inclusion", desc: "Bringing more of the agricultural economy into the digital fold." },
+    { icon: TrendingUp, title: "Efficient Commerce", desc: "Faster, clearer payments between farmers and merchants." },
+    { icon: Users, title: "Stronger Rural Communities", desc: "Empowering rural businesses with modern tools." },
+    { icon: Leaf, title: "Sustainable Growth", desc: "Supporting a more transparent and resilient agri-economy." },
+  ];
+  return (
+    <Section>
+      <div className="grid items-center gap-12 lg:grid-cols-2">
+        <Reveal>
+          <div className="overflow-hidden rounded-3xl soft-shadow-lg">
+            <img src={IMG.fieldsAerial} alt="Aerial view of agricultural fields" className="h-96 w-full object-cover" />
+          </div>
+        </Reveal>
+        <Reveal delay={120}>
+          <div>
+            <Eyebrow>Impact</Eyebrow>
+            <h2 className="mt-4 font-display text-2xl font-bold text-slate-900 sm:text-3xl lg:text-4xl">Building a Stronger Agricultural Future</h2>
+            <p className="mt-4 text-base leading-relaxed text-slate-500">Enabling digital financial inclusion and powering rural prosperity.</p>
+            <div className="mt-6 grid gap-4 sm:grid-cols-2">
+              {items.map((it) => (
+                <div key={it.title} className="rounded-2xl border border-slate-100 bg-white p-5 soft-shadow">
+                  <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-green-50"><it.icon className="h-5 w-5 text-green-700" /></span>
+                  <h3 className="mt-3 font-display text-sm font-bold text-slate-900">{it.title}</h3>
+                  <p className="mt-1.5 text-xs leading-relaxed text-slate-500">{it.desc}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </Reveal>
+      </div>
+    </Section>
+  );
+}
+
+/* ------------------------------ TEAM ------------------------------ */
+export function TeamSection() {
+  const team = [
+    { role: "Founder & CEO", resp: "Product & Vision" },
+    { role: "Co-Founder & CTO", resp: "Technology & Engineering" },
+    { role: "Head of Operations", resp: "Field & Merchant Operations" },
+    { role: "Advisor", resp: "Agriculture & Rural Finance" },
+  ];
+  return (
+    <Section className="bg-slate-50">
+      <Reveal><SectionHeading eyebrow="Team" title="The People Building Samriddh Pay" subtitle="Details to be finalised. Placeholders shown below — no qualifications are invented." /></Reveal>
+      <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        {team.map((t, i) => (
+          <Reveal key={t.role} delay={i * 80}>
+            <div className="rounded-2xl border border-slate-100 bg-white p-6 text-center soft-shadow">
+              <span className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-gradient-to-br from-indigo-100 to-purple-100">
+                <Users className="h-7 w-7 text-indigo-600" />
+              </span>
+              <h3 className="mt-4 font-display text-base font-bold text-slate-900">[Founder Name]</h3>
+              <p className="text-sm font-semibold text-indigo-600">{t.role}</p>
+              <p className="mt-2 text-xs text-slate-500">[Experience]</p>
+              <p className="mt-1 text-xs text-slate-400">{t.resp}</p>
+            </div>
+          </Reveal>
+        ))}
+      </div>
+    </Section>
+  );
+}
