@@ -40,8 +40,8 @@ export default function About() {
         title={lang === "hi" ? "भारत के अन्नदाताओं के लिए समर्पित" : "Built for the Farmers of India"}
         subtitle={
           lang === "hi"
-            ? "समृद्ध पे किसानों को सही समय पर बीज, खाद और कृषि उपकरण खरीदने के लिए सरल और सुरक्षित डिजिटल क्रेडिट प्रदान करता है।"
-            : "Samriddh Pay makes buying seeds, fertilizers, and farming equipment easy, safe, and transparent."
+            ? "समृद्ध पे किसानों, सत्यापित कृषि सेवा केंद्रों और विनियमित ऋणदाता साझेदारों को जोड़ने वाला एक सुरक्षित बंद-लूप डिजिटल क्रेडिट व वाणिज्य अवसंरचना प्लेटफॉर्म है।"
+            : "Samriddh Pay is an agricultural credit and commerce technology infrastructure connecting farmers, verified merchants and regulated lending partners."
         }
       />
       <Section>

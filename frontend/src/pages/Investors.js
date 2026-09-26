@@ -1,95 +1,239 @@
 import React from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 import { PageShell, PageHeader } from "@/components/PageShell";
 import { Section, Reveal } from "@/components/ui-bits";
 import { Button } from "@/components/ui/button";
-import { Presentation, ShieldCheck, LineChart, Banknote, ArrowRight, Download } from "lucide-react";
+import { useLanguage } from "@/context/LanguageContext";
 import { CTASection } from "@/components/marketing/HomeSections";
+import { 
+  Presentation, ShieldCheck, LineChart, Banknote, ArrowRight, 
+  Cpu, Target, Landmark, Building2, CheckCircle2, Info, Scale
+} from "lucide-react";
 
 export default function Investors() {
   const navigate = useNavigate();
+  const { lang } = useLanguage();
+  const isHi = lang === "hi";
+
+  const pilars = [
+    {
+      title: isHi ? "समस्या (The Friction)" : "The Structural Friction",
+      desc: isHi 
+        ? "बुवाई के समय किसानों के पास नकदी की कमी, साहूकारों की 36%–60% दरें, और पारंपरिक नकद ऋणों में 40%+ तक गैर-कृषि उपभोग में रिसाव।" 
+        : "Severe seasonal cash deficits during sowing, 36%–60% informal moneylender rates, and unmonitored cash loan diversion."
+    },
+    {
+      title: isHi ? "समाधान (The Solution)" : "The Closed-Loop Solution",
+      desc: isHi 
+        ? "बंद-लूप स्मार्ट इनवॉइसिंग: क्रेडिट सीधे मर्चेंट के खाते में अधिकृत इनपुट खरीद पर जाता है, जिससे नकदी रिसाव 0% हो जाता है।" 
+        : "Smart Invoicing: Credit flows directly to verified Krishi Kendras against itemized agricultural supplies, eliminating diversion."
+    },
+    {
+      title: isHi ? "लक्षित हितधारक (Stakeholders)" : "Target Beneficiaries",
+      desc: isHi 
+        ? "उत्तर प्रदेश के छोटे व सीमांत किसान (2.3 करोड़+ आधार), 50,000+ लाइसेंसी कृषि सेवा केंद्र, और विनियमित बैंक व एनबीएफसी।" 
+        : "Smallholder farmers (<2 ha), 50,000+ registered input dealers across Uttar Pradesh, and partner regulated lending entities."
+    },
+    {
+      title: isHi ? "बिजनेस मॉडल (Unit Economics)" : "Partner-Led Economics",
+      desc: isHi 
+        ? "विनियमित ऋणदाताओं से एलएसपी ओरिजिनेशन व सर्विसिंग शुल्क, विशेष इनपुट ट्रेड सुविधा मार्जिन (सब्सिडाइज्ड उर्वरकों पर 0% शुल्क)।" 
+        : "Lending Service Provider (LSP) tech fee from regulated lenders, paired with modest specialty agro-chemical trade facilitation margin."
+    }
+  ];
+
+  const techHighlights = [
+    {
+      title: isHi ? "मॉड्यूलर फास्टएपीआई आर्किटेक्चर" : "Layered FastAPI Architecture",
+      desc: isHi ? "अलग-अलग राउट्स (Auth, Farmer, Merchant, Admin, Public) और लेयर्ड सर्विस पैटर्न्स।" : "Clean separation of routes, business services, and data repositories."
+    },
+    {
+      title: isHi ? "आरबीएसी व टोकन प्रमाणीकरण" : "Strict RBAC & JWT Security",
+      desc: isHi ? "कस्टमर, मर्चेंट और एडमिन के लिए स्वतंत्र ऑथेंटिकेशन और टोकन सुरक्षा।" : "Role-based dependency injection preventing unauthorized cross-role access."
+    },
+    {
+      title: isHi ? "अपरिवर्तनीय ऑडिट व आईडेम्पोटेंसी" : "Immutable Audit & Idempotency",
+      desc: isHi ? "प्रत्येक वित्तीय और इनवॉइस इवेंट का क्रिप्टोग्राफिक व समय-अंकित ऑडिट ट्रेल।" : "Full request deduplication and tamper-evident system event logging."
+    },
+    {
+      title: isHi ? "15 डोमेन मॉडल व टेस्ट सूट" : "15 Domain Models & 25 Tests",
+      desc: isHi ? "मजबूत डेटा स्कीमा और स्वचालित टेस्ट सूट (25/25 टेस्ट पास)।" : "Pydantic-validated models with 100% passing automated test coverage."
+    }
+  ];
+
+  const fundingAllocation = [
+    { cat: isHi ? "पायलट फील्ड पीओएस व टेक्नोलॉजी विकास" : "Pilot Field POS & Tech Rails", pct: "35%" },
+    { cat: isHi ? "मर्चेंट ऑनबोर्डिंग व फील्ड सत्यापन ऑपरेशंस" : "Merchant Network & Field Ops", pct: "30%" },
+    { cat: isHi ? "सुरक्षा ऑडिट, सर्ट-इन व नियामक अनुपालन" : "Security Audit & Compliance", pct: "20%" },
+    { cat: isHi ? "पार्टनर एपीआई लिंकेज व कार्यशील रिज़र्व" : "Partner API Integration & Reserve", pct: "15%" },
+  ];
+
   return (
     <PageShell>
       <PageHeader 
-        eyebrow="Investor Relations" 
-        title="Invest in the Future of Rural India" 
-        subtitle="Samriddh Pay is building the digital financial infrastructure for Bharat, connecting credit, verified merchants, and farmers." 
+        eyebrow={isHi ? "निवेशक व मूल्यांकनकर्ता संबंध" : "Investor & Grant Relations"} 
+        title={isHi ? "ग्रामीण भारत के डिजिटल क्रेडिट इंफ्रास्ट्रक्चर में निवेश" : "Investing in Closed-Loop Agri-Credit Infrastructure"} 
+        subtitle={isHi 
+          ? "यूपी स्टार्टअप नीति (StartinUP), किसान कल्याण मिशन और डिजिटल इंडिया के संरेखण में संरचित वित्तीय तकनीक।" 
+          : "Purpose-built financial infrastructure aligned with the UP Startup Policy, Kisan Kalyan Mission, and Digital India."} 
       />
-      
-      <Section className="bg-slate-50 border-b border-slate-100">
-        <div className="grid lg:grid-cols-2 gap-12 items-center">
+
+      {/* Disclaimers & Integrity Strip */}
+      <section className="bg-slate-50 border-b border-slate-200 py-4 text-xs text-slate-600">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 flex items-center gap-2">
+          <Scale className="h-4 w-4 text-indigo-600 shrink-0" />
+          <span>
+            <strong>{isHi ? "पारदर्शिता सूचना:" : "Investment & Regulatory Disclosure:"}</strong>{" "}
+            {isHi 
+              ? "समृद्ध पे कोई बैंक या एनबीएफसी नहीं है। सभी क्रेडिट सुविधाएं विनियमित वित्तीय साझेदारों के सहयोग से संचालित की जाती हैं। यह पृष्ठ संस्थागत भागीदारों व मूल्यांकनकर्ताओं हेतु तकनीकी व पायलट रूपरेखा प्रस्तुत करता है।" 
+              : "Samriddh Pay is a technology service provider facilitating credit with regulated lending partners. This page outlines technical capabilities and pilot rollout architecture for evaluation purposes; it does not constitute an offer of guaranteed returns."}
+          </span>
+        </div>
+      </section>
+
+      {/* Executive Overview Grid */}
+      <Section>
+        <div className="grid lg:grid-cols-2 gap-12 items-center mb-16">
           <Reveal>
             <div>
-              <h2 className="text-3xl font-extrabold text-slate-900 mb-6">Strategic Alignment: UP Startup Policy (StartinUP)</h2>
-              <p className="text-slate-600 text-lg leading-relaxed">
-                Samriddh Pay is strategically aligned with the <strong>UP Startup Policy (StartinUP)</strong>, <strong>Digital India</strong>, and the <strong>Kisan Kalyan Mission</strong>. 
-                By digitizing seasonal agri-credit at Krishi Seva Kendras with closed-loop end-use verification, we solve the rural credit deficit without cash leakage.
+              <span className="text-xs uppercase font-bold tracking-wider text-indigo-600 bg-indigo-50 px-3 py-1 rounded-full">
+                {isHi ? "रणनीतिक संरेखण" : "Strategic Alignment"}
+              </span>
+              <h2 className="mt-4 font-display text-3xl font-extrabold text-slate-900 leading-tight">
+                {isHi 
+                  ? "उत्तर प्रदेश स्टार्टअप नीति (StartinUP) सीड फंडिंग संरेखण" 
+                  : "UP Startup Policy (StartinUP) Seed Funding Readiness"}
+              </h2>
+              <p className="mt-4 text-slate-600 leading-relaxed text-sm sm:text-base">
+                {isHi 
+                  ? "समृद्ध पे उत्तर प्रदेश के कृषि क्षेत्र में मौसमी क्रेडिट की कमी को दूर करने के लिए निर्मित किया गया है। वर्तमान में पायलट स्टेज में, प्लेटफॉर्म ने फेज 1 के अंतर्गत अपने मजबूत बैकएंड फाउंडेशन, आरबीएसी और 15 डोमेन मॉडल्स का सफल क्रियान्वयन पूर्ण कर लिया है।" 
+                  : "Samriddh Pay addresses the core friction in rural agricultural financing. Currently at pilot stage, the platform has completed Phase 1 engineering, establishing a resilient FastAPI architecture, RBAC, domain schemas, and automated test coverage."}
               </p>
+
+              <div className="mt-6 flex flex-wrap gap-3">
+                <Button 
+                  onClick={() => navigate("/pitch-deck")} 
+                  className="bg-indigo-600 text-white hover:bg-indigo-700 font-semibold shadow-md"
+                >
+                  <Presentation className="h-4 w-4 mr-2" />
+                  {isHi ? "18-स्लाइड पिच डेक देखें" : "View 18-Slide Pitch Deck"}
+                </Button>
+                <Button 
+                  variant="outline" 
+                  onClick={() => navigate("/future-plan")} 
+                  className="border-slate-300 text-slate-700 hover:bg-slate-50"
+                >
+                  {isHi ? "9-फेज रोडमैप" : "9-Phase Roadmap"}
+                </Button>
+              </div>
             </div>
           </Reveal>
-          <Reveal delay={200}>
-            <div className="bg-white p-8 rounded-3xl border border-slate-200 shadow-xl relative overflow-hidden">
-              <div className="absolute top-0 right-0 p-4 opacity-10">
-                <ShieldCheck className="w-48 h-48 text-indigo-600" />
+
+          {/* Current Stage Card */}
+          <Reveal delay={150}>
+            <div className="rounded-3xl border border-indigo-100 bg-white p-8 soft-shadow relative overflow-hidden">
+              <div className="border-b border-slate-100 pb-4 mb-6">
+                <span className="text-xs uppercase font-bold tracking-wider text-emerald-600">
+                  {isHi ? "वर्तमान इंजीनियरिंग स्थिति" : "Current Milestone"}
+                </span>
+                <h3 className="text-xl font-bold text-slate-900 mt-1">
+                  {isHi ? "फेज 1 पूर्ण • फेज 2 प्रगति पर" : "Phase 1 Complete • Phase 2 Active"}
+                </h3>
               </div>
-              <div className="relative z-10 space-y-6">
-                <div>
-                  <div className="text-sm font-bold text-indigo-600 mb-1">Total Addressable Market (TAM)</div>
-                  <div className="text-4xl font-extrabold text-slate-900">₹45,000 Cr+</div>
-                  <div className="text-sm text-slate-500 mt-1">Annual Agri-input retail market in Uttar Pradesh (2.3 Cr+ farmers)</div>
+
+              <div className="space-y-4 text-xs sm:text-sm">
+                <div className="flex items-center justify-between p-3.5 rounded-xl bg-slate-50 border border-slate-100">
+                  <span className="font-semibold text-slate-700">{isHi ? "आर्किटेक्चर स्थिति:" : "Architecture Status:"}</span>
+                  <span className="font-bold text-emerald-700 font-mono">FastAPI Layered Service</span>
                 </div>
-                <div className="h-px bg-slate-100" />
-                <div>
-                  <div className="text-sm font-bold text-indigo-600 mb-1">Serviceable Addressable Market (SAM)</div>
-                  <div className="text-3xl font-bold text-slate-800">₹4,500 Cr</div>
-                  <div className="text-sm text-slate-500 mt-1">Seasonal credit gap across 15 high-density agrarian UP districts</div>
+                <div className="flex items-center justify-between p-3.5 rounded-xl bg-slate-50 border border-slate-100">
+                  <span className="font-semibold text-slate-700">{isHi ? "स्वचालित टेस्ट कवरेज:" : "Automated Test Suite:"}</span>
+                  <span className="font-bold text-emerald-700 font-mono">25/25 Passing Tests</span>
                 </div>
-                <div className="h-px bg-slate-100" />
-                <div>
-                  <div className="text-sm font-bold text-emerald-600 mb-1">Serviceable Obtainable Market (SOM)</div>
-                  <div className="text-2xl font-bold text-slate-800">₹50 Cr Disbursal</div>
-                  <div className="text-sm text-slate-500 mt-1">Targeting 1,200 Krishi Seva Kendras in 36 months</div>
+                <div className="flex items-center justify-between p-3.5 rounded-xl bg-slate-50 border border-slate-100">
+                  <span className="font-semibold text-slate-700">{isHi ? "लक्षित सीड फंडिंग:" : "Seed Grant Focus:"}</span>
+                  <span className="font-bold text-indigo-700 font-mono">₹5 Lakhs - ₹15 Lakhs (StartinUP)</span>
+                </div>
+                <div className="flex items-center justify-between p-3.5 rounded-xl bg-slate-50 border border-slate-100">
+                  <span className="font-semibold text-slate-700">{isHi ? "पायलट नेटवर्क लक्ष्य:" : "Pilot Network Target:"}</span>
+                  <span className="font-bold text-slate-800 font-mono">100 - 500 Krishi Kendras</span>
                 </div>
               </div>
             </div>
           </Reveal>
         </div>
-      </Section>
 
-      <Section>
-        <div className="text-center max-w-2xl mx-auto mb-16">
-          <h2 className="text-3xl font-extrabold text-slate-900">Why Invest in Samriddh Pay?</h2>
-          <p className="mt-4 text-slate-600 text-lg">A robust business model with zero cash leakage.</p>
+        {/* 4 Pillars Grid */}
+        <div className="mb-20">
+          <div className="text-center max-w-2xl mx-auto mb-10">
+            <h3 className="font-display text-2xl font-bold text-slate-900">
+              {isHi ? "मुख्य थीसिस सारांश" : "Investment Thesis Pillars"}
+            </h3>
+          </div>
+
+          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            {pilars.map((p, i) => (
+              <Reveal key={p.title} delay={i * 80}>
+                <div className="h-full rounded-2xl border border-slate-200 bg-white p-6 soft-shadow flex flex-col justify-between">
+                  <div>
+                    <h4 className="font-display text-base font-bold text-slate-900 mb-2 leading-snug">{p.title}</h4>
+                    <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">{p.desc}</p>
+                  </div>
+                </div>
+              </Reveal>
+            ))}
+          </div>
         </div>
 
-        <div className="grid md:grid-cols-3 gap-8">
-          <Reveal delay={100}>
-            <div className="bg-white rounded-2xl p-8 border border-slate-200 soft-shadow text-center h-full">
-              <div className="mx-auto w-16 h-16 bg-blue-50 text-blue-600 rounded-full flex items-center justify-center mb-6">
-                <ShieldCheck className="w-8 h-8" />
+        {/* Technology Highlights */}
+        <div className="mb-20 rounded-3xl bg-slate-900 text-white p-8 sm:p-12 shadow-xl">
+          <div className="max-w-2xl mb-10">
+            <span className="text-xs font-bold uppercase tracking-wider text-emerald-400 bg-emerald-500/10 px-3 py-1 rounded-full border border-emerald-500/20">
+              {isHi ? "तकनीकी अवसंरचना" : "Technical Foundation"}
+            </span>
+            <h3 className="mt-3 font-display text-2xl sm:text-3xl font-bold text-white">
+              {isHi ? "ऑडिट-रेडी, मॉड्यूलर और सुरक्षित बैकएंड" : "Audit-Ready, Scalable Technology Foundation"}
+            </h3>
+            <p className="mt-2 text-sm text-slate-300">
+              {isHi ? "फेज 1 में निर्मित मजबूत इंजीनियरिंग मानक जो भविष्य के संस्थागत पैमानों का समर्थन करते हैं।" : "Architected in Phase 1 to support institutional regulated banking integration."}
+            </p>
+          </div>
+
+          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            {techHighlights.map((t, idx) => (
+              <div key={idx} className="rounded-2xl border border-white/10 bg-white/5 p-5 backdrop-blur">
+                <Cpu className="h-5 w-5 text-indigo-400 mb-3" />
+                <h4 className="font-display text-base font-bold text-white mb-1.5 leading-snug">{t.title}</h4>
+                <p className="text-xs text-slate-300 leading-relaxed">{t.desc}</p>
               </div>
-              <h3 className="text-xl font-bold text-slate-900 mb-3">Closed-Loop Ecosystem</h3>
-              <p className="text-slate-600">Credit is disbursed via "Smart Invoices" directly to verified Krishi Seva Kendras under strict RBI LSP guidelines. Zero cash diversion, reducing lender NPAs to under 2%.</p>
-            </div>
-          </Reveal>
-          <Reveal delay={200}>
-            <div className="bg-white rounded-2xl p-8 border border-slate-200 soft-shadow text-center h-full">
-              <div className="mx-auto w-16 h-16 bg-emerald-50 text-emerald-600 rounded-full flex items-center justify-center mb-6">
-                <Banknote className="w-8 h-8" />
-              </div>
-              <h3 className="text-xl font-bold text-slate-900 mb-3">Ground-Tested Monetization</h3>
-              <p className="text-slate-600">0% fee on price-regulated fertilizer bags to drive merchant adoption, paired with 2% trade margin on agro-chemicals/seeds and 2.5% NBFC origination fee.</p>
-            </div>
-          </Reveal>
-          <Reveal delay={300}>
-            <div className="bg-white rounded-2xl p-8 border border-slate-200 soft-shadow text-center h-full">
-              <div className="mx-auto w-16 h-16 bg-purple-50 text-purple-600 rounded-full flex items-center justify-center mb-6">
-                <LineChart className="w-8 h-8" />
-              </div>
-              <h3 className="text-xl font-bold text-slate-900 mb-3">Anti-Collusion Fraud Shield</h3>
-              <p className="text-slate-600">Shop-level geo-fencing, dual OTP authorization, and Krishi Seva Kendra license authentication eliminate fake bills and illegal cash-out collusion.</p>
-            </div>
-          </Reveal>
+            ))}
+          </div>
+        </div>
+
+        {/* Seed Fund Utilization Plan */}
+        <div>
+          <div className="text-center max-w-2xl mx-auto mb-10">
+            <span className="text-xs uppercase font-bold tracking-wider text-indigo-600 bg-indigo-50 px-3 py-1 rounded-full">
+              {isHi ? "अनुदान उपयोग योजना" : "Seed Grant Allocation Plan"}
+            </span>
+            <h3 className="mt-3 font-display text-2xl font-bold text-slate-900">
+              {isHi ? "सीड फंडिंग (₹5 लाख - ₹15 लाख) का नियोजित उपयोग" : "Planned Utilization of Seed Capital (₹5L - ₹15L Target)"}
+            </h3>
+            <p className="mt-2 text-sm text-slate-600">
+              {isHi ? "पायलट फील्ड परिनियोजन, मर्चेंट सत्यापन और सुरक्षा अनुपालन पर केंद्रित।" : "Focused on field pilot deployment, retail POS integration, and compliance validation."}
+            </p>
+          </div>
+
+          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            {fundingAllocation.map((f, i) => (
+              <Reveal key={f.cat} delay={i * 80}>
+                <div className="rounded-2xl border border-slate-200 bg-white p-6 soft-shadow text-center">
+                  <div className="text-3xl font-black text-indigo-600 font-display mb-2">{f.pct}</div>
+                  <h4 className="text-sm font-bold text-slate-900">{f.cat}</h4>
+                </div>
+              </Reveal>
+            ))}
+          </div>
         </div>
       </Section>
 

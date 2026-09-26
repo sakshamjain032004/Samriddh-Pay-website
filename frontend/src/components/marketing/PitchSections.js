@@ -1,6 +1,7 @@
 import React from "react";
 import { Section, SectionHeading, Reveal, Eyebrow } from "@/components/ui-bits";
 import { IMG } from "@/data/demo";
+import { useLanguage } from "@/context/LanguageContext";
 import {
   TrendingUp, Smartphone, Wheat, Store, Landmark, Coins, Briefcase, Building2,
   Rocket, FlaskConical, CheckCheck, Globe, ShieldCheck, Cog, Users, Wrench,
@@ -196,39 +197,59 @@ export function ImpactSection() {
 
 /* ------------------------------ TEAM ------------------------------ */
 export function TeamSection() {
+  const { lang } = useLanguage();
+  const isHi = lang === "hi";
+
   const team = [
     { 
       name: "Sahaj Jain", 
-      role: "Founder", 
+      role: isHi ? "संस्थापक (Founder)" : "Founder", 
       image: "/assets/team/team1.jpg",
-      desc: "B.Sc. Agriculture student and founder of Samriddh Pay. Sahaj identified the challenges farmers and rural customers face with informal credit and is leading the development of the merchant-led rural checkout and financing model." 
+      desc: isHi
+        ? "बी.एससी. कृषि छात्र एवं संस्थापक, समृद्ध पे। साहज ने किसानों और ग्रामीण ग्राहकों द्वारा अनौपचारिक क्रेडिट की चुनौतियों को पहचाना और मर्चेंट-आधारित रूरल चेकआउट व फाइनेंसिंग मॉडल का नेतृत्व कर रहे हैं।"
+        : "B.Sc. Agriculture student and founder of Samriddh Pay. Sahaj identified the challenges farmers and rural customers face with informal credit and is leading the merchant-led rural checkout and financing model." 
     },
     { 
       name: "Saksham Jain", 
-      role: "Co-Founder & Technology Lead", 
+      role: isHi ? "सह-संस्थापक एवं प्रौद्योगिकी प्रमुख" : "Co-Founder & Technology Lead", 
       image: "/assets/team/team2.jpg",
-      desc: "Leads the technology and product development of Samriddh Pay, including the website and digital platform. Saksham focuses on turning the concept into a simple, reliable technology solution for merchants and rural customers." 
+      desc: isHi
+        ? "समृद्ध पे के प्रौद्योगिकी व उत्पाद विकास (वेबसाइट, फास्टएपीआई व डिजिटल आर्किटेक्चर) का नेतृत्व। साक्षम जटिल वित्तीय प्रक्रियाओं को किसानों के लिए सरल तकनीक में बदलने पर केंद्रित हैं।"
+        : "Leads the technology and product development of Samriddh Pay, including the platform architecture. Saksham focuses on turning the concept into a simple, reliable technology solution for merchants and rural customers." 
     },
     { 
       name: "Harsh Jain", 
-      role: "Business & Strategy", 
+      role: isHi ? "व्यवसाय एवं रणनीति (Strategy)" : "Business & Strategy", 
       image: "/assets/team/team3.jpg",
-      desc: "Contributes to business development, strategy, market research, and the development of relationships with merchants and potential partners." 
+      desc: isHi
+        ? "व्यवसाय विकास, रणनीति, क्षेत्रीय बाज़ार अनुसंधान और कृषि सेवा केंद्रों व संभावित संस्थागत साझेदारों के साथ संबंधों के विकास में योगदान।"
+        : "Contributes to business development, strategy, market research, and the development of relationships with merchants and potential partners." 
     },
     { 
       name: "Govind Agrawal", 
-      role: "Agriculture & Crop-Input Advisor", 
+      role: isHi ? "कृषि एवं इनपुट सलाहकार" : "Agriculture & Crop-Input Advisor", 
       image: "/assets/team/team4.jpg",
-      desc: "Brings practical knowledge of fertilizers, pesticides, and agricultural inputs, helping Samriddh Pay understand farmers' requirements and the products commonly purchased through local agri-input merchants." 
+      desc: isHi
+        ? "उर्वरकों, कीटनाशकों और कृषि इनपुट का व्यावहारिक ज्ञान, जिससे समृद्ध पे को किसानों की वास्तविक आवश्यकताओं और खुदरा खरीद व्यवहार को समझने में मार्गदर्शन मिलता है।"
+        : "Brings practical knowledge of fertilizers, pesticides, and agricultural inputs, helping Samriddh Pay understand farmers' requirements and the products commonly purchased through local agri-input merchants." 
     },
   ];
+
   return (
-    <Section className="bg-slate-50">
-      <Reveal><SectionHeading eyebrow="Team" title="The People Building Samriddh Pay" subtitle="A team combining agriculture knowledge, technology, business understanding, and practical knowledge of rural inputs." /></Reveal>
+    <Section className="bg-slate-50 border-t border-slate-100">
+      <Reveal>
+        <SectionHeading 
+          eyebrow={isHi ? "हमारी टीम" : "Leadership Team"} 
+          title={isHi ? "समृद्ध पे का निर्माण करने वाले लोग" : "The People Building Samriddh Pay"} 
+          subtitle={isHi 
+            ? "कृषि विशेषज्ञता, तकनीक, व्यावसायिक समझ और ग्रामीण इनपुट के व्यावहारिक ज्ञान का सशक्त संयोजन।" 
+            : "A team combining ground agriculture knowledge, engineering, business strategy, and practical understanding of rural trade."} 
+        />
+      </Reveal>
       <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
         {team.map((t, i) => (
           <Reveal key={t.name} delay={i * 80}>
-            <div className="flex h-full flex-col items-center rounded-2xl border border-slate-100 bg-white p-6 text-center soft-shadow">
+            <div className="flex h-full flex-col items-center rounded-2xl border border-slate-200 bg-white p-6 text-center soft-shadow">
               {t.image ? (
                 <img src={t.image} alt={t.name} className="h-20 w-20 shrink-0 rounded-full object-cover shadow-sm ring-2 ring-indigo-50" />
               ) : (
@@ -238,7 +259,7 @@ export function TeamSection() {
               )}
               <h3 className="mt-5 font-display text-base font-bold text-slate-900">{t.name}</h3>
               <p className="mt-1 text-sm font-semibold text-indigo-600">{t.role}</p>
-              <p className="mt-4 text-xs leading-relaxed text-slate-500">{t.desc}</p>
+              <p className="mt-4 text-xs leading-relaxed text-slate-600">{t.desc}</p>
             </div>
           </Reveal>
         ))}

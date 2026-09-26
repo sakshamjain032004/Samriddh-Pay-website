@@ -1,8 +1,14 @@
 import React from "react";
 import { PageShell } from "@/components/PageShell";
 import {
-  Hero, TrustStrip, CreditEligibilitySection, CreditOptionsSection,
-  HowItWorksSection, WhySection, RoleExperienceSection, CTASection,
+  Hero,
+  TrustStrip,
+  ProblemSection,
+  SolutionSection,
+  CreditEligibilitySection,
+  CreditOptionsSection,
+  RoleExperienceSection,
+  CTASection,
 } from "@/components/marketing/HomeSections";
 
 export default function Home() {
@@ -10,10 +16,10 @@ export default function Home() {
     <PageShell>
       <Hero />
       <TrustStrip />
+      <ProblemSection />
+      <SolutionSection />
       <CreditEligibilitySection />
       <CreditOptionsSection />
-      <HowItWorksSection />
-      <WhySection />
       <RoleExperienceSection />
       <CTASection />
     </PageShell>
