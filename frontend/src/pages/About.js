@@ -4,16 +4,46 @@ import { TeamSection, ImpactSection } from "@/components/marketing/PitchSections
 import { Section, Reveal } from "@/components/ui-bits";
 import { CTASection } from "@/components/marketing/HomeSections";
 import { Target, Eye, ShieldCheck } from "lucide-react";
+import { useLanguage } from "@/context/LanguageContext";
 
 export default function About() {
+  const { lang } = useLanguage();
+
   const values = [
-    { icon: Target, title: "Our Mission", desc: "To make agricultural payments simpler, more transparent and accessible for everyone in the rural economy." },
-    { icon: Eye, title: "Our Vision", desc: "A connected agricultural economy where farmers and merchants transact with confidence and clarity." },
-    { icon: ShieldCheck, title: "Our Approach", desc: "Evidence-based, rural-first product development validated through real pilots — no shortcuts, no fabricated claims." },
+    {
+      icon: Target,
+      title: lang === "hi" ? "हमारा मिशन" : "Our Mission",
+      desc: lang === "hi"
+        ? "हर किसान के लिए बीज, खाद और कृषि सामग्री की खरीद को आसान, पारदर्शी और किफायती बनाना।"
+        : "To make buying agricultural supplies easy, transparent, and fair for every farmer.",
+    },
+    {
+      icon: Eye,
+      title: lang === "hi" ? "हमारा दृष्टिकोण" : "Our Vision",
+      desc: lang === "hi"
+        ? "एक ऐसा भारत जहाँ किसान और स्थानीय कृषि व्यापारी बिना किसी बिचौलिए या छिपे शुल्क के विश्वास के साथ व्यापार करें।"
+        : "A future where farmers and local shopkeepers can do business with full trust and zero hidden charges.",
+    },
+    {
+      icon: ShieldCheck,
+      title: lang === "hi" ? "हमारा वादा" : "Our Promise",
+      desc: lang === "hi"
+        ? "हम सीधे किसानों और खुदरा विक्रेताओं से बातचीत कर जमीनी स्तर पर उनकी वास्तविक समस्याओं का समाधान करते हैं।"
+        : "We build our solutions by talking directly to farmers and solving their real everyday problems.",
+    },
   ];
+
   return (
     <PageShell>
-      <PageHeader eyebrow="About Us" title="An Early-Stage AgriTech + FinTech Initiative" subtitle="Samriddh Pay is building a simpler, more transparent digital payment experience for the agricultural ecosystem." />
+      <PageHeader
+        eyebrow={lang === "hi" ? "हमारे बारे में" : "About Us"}
+        title={lang === "hi" ? "भारत के अन्नदाताओं के लिए समर्पित" : "Built for the Farmers of India"}
+        subtitle={
+          lang === "hi"
+            ? "समृद्ध पे किसानों को सही समय पर बीज, खाद और कृषि उपकरण खरीदने के लिए सरल और सुरक्षित डिजिटल क्रेडिट प्रदान करता है।"
+            : "Samriddh Pay makes buying seeds, fertilizers, and farming equipment easy, safe, and transparent."
+        }
+      />
       <Section>
         <div className="grid gap-6 lg:grid-cols-3">
           {values.map((v, i) => (

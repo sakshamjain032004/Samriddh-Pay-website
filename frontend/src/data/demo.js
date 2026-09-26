@@ -13,6 +13,25 @@ export const IMG = {
 export const FARMER_DEMO = {
   name: "Ramesh Kumar",
   summary: { total_paid: 12500, successful: 8, pending: 1, saved_merchants: 3 },
+  creditProfile: {
+    score: 742,
+    status: "Good",
+    lastUpdated: "2025-09-01",
+    factors: [
+      { id: 1, title: "Repayment History", status: "Excellent", desc: "No delayed payments in the last 12 months." },
+      { id: 2, title: "Credit Utilization", status: "Good", desc: "Using 30% of available credit." },
+      { id: 3, title: "Existing Obligations", status: "Fair", desc: "1 active agricultural loan." },
+      { id: 4, title: "Application Information", status: "Good", desc: "Verified identity and land records." }
+    ]
+  },
+  eligibility: {
+    amount: 250000,
+    status: "Indicative Eligibility",
+    disclaimer: "Estimated based on the information available. Final eligibility and approval are subject to lender assessment."
+  },
+  activeLoans: [
+    { id: "L1234", type: "Crop Loan", outstanding: 142500, nextEmi: 8450, dueDate: "2025-10-15", progress: 6, totalInstallments: 24 }
+  ],
   payments: [
     { id: "d1", merchant_name: "Sharma Agri Store", amount: 2500, status: "Successful", created_at: "2025-09-12", reference: "SP4821904321" },
     { id: "d2", merchant_name: "Kisan Seeds", amount: 1200, status: "Successful", created_at: "2025-09-10", reference: "SP4820113987" },
@@ -25,6 +44,15 @@ export const FARMER_DEMO = {
 export const MERCHANT_DEMO = {
   name: "Sharma Agri Store",
   summary: { todays_collection: 24500, total_collection: 486200, total_transactions: 156, successful: 142, pending_failed: 14 },
+  businessCredit: {
+    score: 815,
+    status: "Excellent",
+    eligibility: 1500000,
+    disclaimer: "Indicative Working Capital Eligibility. Subject to lender assessment."
+  },
+  activeLoans: [
+    { id: "BL998", type: "Working Capital", outstanding: 450000, nextEmi: 42000, dueDate: "2025-10-01", progress: 12, totalInstallments: 36 }
+  ],
   activity: [
     { day: "Mon", amount: 18200 }, { day: "Tue", amount: 22400 }, { day: "Wed", amount: 19800 },
     { day: "Thu", amount: 26500 }, { day: "Fri", amount: 31200 }, { day: "Sat", amount: 28900 },
@@ -48,3 +76,10 @@ export const MERCHANT_DEMO = {
     { id: "s3", amount: 51600, bank: "•••• 4471", status: "Settled", created_at: "2025-09-10" },
   ],
 };
+
+export const LOAN_PRODUCTS = [
+  { id: "lp1", type: "Crop / Agricultural Loan", amountRange: "₹50,000 - ₹5,00,000", tenure: "6 - 24 Months", indicativeRate: "8.5% - 11%", fees: "1% Processing", eligibility: "Farmers with verified land records", icon: "Wheat" },
+  { id: "lp2", type: "Farm Equipment Financing", amountRange: "₹1,00,000 - ₹25,00,000", tenure: "12 - 60 Months", indicativeRate: "9% - 12%", fees: "1.5% Processing", eligibility: "Farmers purchasing tractors/machinery", icon: "Tractor" },
+  { id: "lp3", type: "Irrigation / Infrastructure", amountRange: "₹50,000 - ₹10,00,000", tenure: "12 - 36 Months", indicativeRate: "8.5% - 11.5%", fees: "1% Processing", eligibility: "Farmers investing in drip/solar pumps", icon: "Droplets" },
+  { id: "lp4", type: "Rural Business / Working Capital", amountRange: "₹2,00,000 - ₹50,00,000", tenure: "12 - 48 Months", indicativeRate: "11% - 15%", fees: "2% Processing", eligibility: "Agri-merchants & rural enterprises", icon: "Store" },
+];

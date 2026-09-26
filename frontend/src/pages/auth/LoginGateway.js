@@ -4,28 +4,47 @@ import { Logo } from "@/components/Logo";
 import { Button } from "@/components/ui/button";
 import { VideoModal } from "@/components/VideoModal";
 import { useAuth } from "@/context/AuthContext";
+import { useLanguage } from "@/context/LanguageContext";
+import { LanguageSelector } from "@/components/LanguageSelector";
 import { IMG } from "@/data/demo";
 import { Wheat, Building2, ArrowRight, CheckCircle2, PlayCircle, FlaskConical } from "lucide-react";
 
 export default function LoginGateway() {
   const navigate = useNavigate();
   const { startDemo } = useAuth();
+  const { lang } = useLanguage();
   const [video, setVideo] = useState(false);
   useEffect(() => { window.scrollTo(0, 0); }, []);
+
+  const isHindi = lang === "hi";
 
   const goDemo = (role) => { startDemo(role); navigate(`/${role}/dashboard`); };
 
   const roles = [
     {
-      key: "farmer", icon: Wheat, title: "Farmer / Customer", image: IMG.farmerPortrait,
-      desc: "Make payments, track transactions and manage your account.",
-      points: ["Simple payments", "Track transaction history", "Access receipts", "Get support"],
+      key: "farmer",
+      icon: Wheat,
+      title: isHindi ? "किसान / ग्राहक" : "Farmer / Customer",
+      image: IMG.farmerPortrait,
+      desc: isHindi
+        ? "अपनी क्रेडिट प्रोफाइल चेक करें, बीज व खाद के लिए फाइनेंसिंग खोजें और आवेदन ट्रैक करें।"
+        : "Check your credit profile, discover financing options and track applications.",
+      points: isHindi
+        ? ["पात्रता (Eligibility) चेक करें", "फसल आधारित लोन विकल्प खोजें", "कागजरहित डिजिटल आवेदन", "आसान फसल कटाई भुगतान"]
+        : ["Check indicative eligibility", "Discover loan options", "Apply digitally", "Manage your repayment"],
       accent: "green",
     },
     {
-      key: "merchant", icon: Building2, title: "Merchant", image: IMG.merchantStore,
-      desc: "Accept payments, manage transactions and monitor your business.",
-      points: ["Accept collections", "Track transactions", "Monitor business growth", "Manage your profile"],
+      key: "merchant",
+      icon: Building2,
+      title: isHindi ? "खाद-बीज विक्रेता / मर्चेंट" : "Merchant / Business",
+      image: IMG.merchantStore,
+      desc: isHindi
+        ? "वर्किंग कैपिटल प्राप्त करें, उधारी जोखिम शून्य करें और अपना कृषि व्यवसाय बढ़ाएं।"
+        : "Access business credit, manage working capital and grow your enterprise.",
+      points: isHindi
+        ? ["बिजनेस क्रेडिट प्रोफाइल", "तत्काल T+1 बैंक सेटलमेंट", "उधारी का 0% जोखिम", "दुकान की डिजिटल बिक्री"]
+        : ["Check business credit", "Working capital options", "Monitor applications", "Track growth"],
       accent: "indigo",
     },
   ];
@@ -37,12 +56,21 @@ export default function LoginGateway() {
       <div className="mx-auto max-w-5xl px-4 py-8 sm:px-6">
         <div className="flex items-center justify-between">
           <Logo />
-          <Button variant="ghost" onClick={() => navigate("/")} className="text-slate-600" data-testid="gateway-home-btn">← Back to Home</Button>
+          <div className="flex items-center gap-3">
+            <LanguageSelector />
+            <Button variant="ghost" onClick={() => navigate("/")} className="text-slate-600" data-testid="gateway-home-btn">
+              {isHindi ? "← होम पर जाएं" : "← Back to Home"}
+            </Button>
+          </div>
         </div>
 
         <div className="mt-10 text-center">
-          <h1 className="font-display text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">Welcome to Samriddh Pay</h1>
-          <p className="mt-3 text-base text-slate-500">Choose how you use Samriddh Pay</p>
+          <h1 className="font-display text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">
+            {isHindi ? "समृद्ध पे में आपका स्वागत है" : "Welcome to Samriddh Pay"}
+          </h1>
+          <p className="mt-3 text-base text-slate-500">
+            {isHindi ? "अपनी आवश्यकता अनुसार विकल्प चुनें" : "Choose how you use Samriddh Pay"}
+          </p>
         </div>
 
         <div className="mt-10 grid gap-6 md:grid-cols-2">
@@ -70,9 +98,14 @@ export default function LoginGateway() {
                   <Button
                     onClick={() => navigate(`/${r.key}/login`)}
                     data-testid={`gateway-continue-${r.key}`}
-                    className={`mt-5 w-full text-white ${green ? "bg-green-600 hover:bg-green-700" : "bg-indigo-600 hover:bg-indigo-700"}`}
+                    className={`mt-5 w-full text-white cursor-pointer active:scale-95 transition-all ${
+                      green ? "bg-green-600 hover:bg-green-700" : "bg-indigo-600 hover:bg-indigo-700"
+                    }`}
                   >
-                    Continue as {r.key === "farmer" ? "Farmer" : "Merchant"} <ArrowRight className="h-4 w-4" />
+                    {isHindi
+                      ? `${r.key === "farmer" ? "किसान" : "मर्चेंट"} के रूप में आगे बढ़ें`
+                      : `Continue as ${r.key === "farmer" ? "Farmer" : "Merchant"}`}{" "}
+                    <ArrowRight className="h-4 w-4 ml-1.5" />
                   </Button>
                 </div>
               </div>
@@ -85,20 +118,30 @@ export default function LoginGateway() {
             <div className="flex items-center gap-3">
               <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-amber-100"><FlaskConical className="h-5 w-5 text-amber-700" /></span>
               <div>
-                <p className="text-sm font-bold text-slate-900">Want to explore first?</p>
-                <p className="text-xs text-slate-500">Try our interactive demo and see how Samriddh Pay works — no account needed.</p>
+                <p className="text-sm font-bold text-slate-900">
+                  {isHindi ? "पहले प्लेटफॉर्म को समझना चाहते हैं?" : "Want to explore first?"}
+                </p>
+                <p className="text-xs text-slate-500">
+                  {isHindi
+                    ? "इंटरैक्टिव डेमो आजमाएं और देखें कि समृद्ध पे कैसे काम करता है — बिना खाता बनाए।"
+                    : "Try our interactive demo and see how Samriddh Pay works — no account needed."}
+                </p>
               </div>
             </div>
             <div className="flex flex-wrap justify-center gap-2">
-              <Button variant="outline" onClick={() => goDemo("farmer")} data-testid="gateway-farmer-demo" className="border-green-300 text-green-700 hover:bg-green-50">Explore Farmer Demo</Button>
-              <Button variant="outline" onClick={() => goDemo("merchant")} data-testid="gateway-merchant-demo" className="border-indigo-300 text-indigo-700 hover:bg-indigo-50">Explore Merchant Demo</Button>
+              <Button variant="outline" onClick={() => goDemo("farmer")} data-testid="gateway-farmer-demo" className="border-green-300 text-green-700 hover:bg-green-50">
+                {isHindi ? "किसान डेमो देखें" : "Explore Farmer Demo"}
+              </Button>
+              <Button variant="outline" onClick={() => goDemo("merchant")} data-testid="gateway-merchant-demo" className="border-indigo-300 text-indigo-700 hover:bg-indigo-50">
+                {isHindi ? "मर्चेंट डेमो देखें" : "Explore Merchant Demo"}
+              </Button>
             </div>
           </div>
         </div>
 
         <div className="mt-6 text-center">
           <Button variant="ghost" onClick={() => setVideo(true)} data-testid="gateway-watch-demo" className="text-slate-600 hover:text-indigo-600">
-            <PlayCircle className="h-5 w-5" /> Watch Product Demo
+            <PlayCircle className="h-5 w-5 mr-1.5" /> {isHindi ? "प्रोडक्ट वीडियो डेमो देखें" : "Watch Product Demo"}
           </Button>
         </div>
       </div>

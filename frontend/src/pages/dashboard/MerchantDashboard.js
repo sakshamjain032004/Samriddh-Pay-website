@@ -1,4 +1,5 @@
 import React, { useEffect, useState, useCallback } from "react";
+import { useNavigate } from "react-router-dom";
 import { DashboardShell, StatusPill } from "@/components/dashboard/DashboardShell";
 import { PayModal } from "@/components/dashboard/PayModal";
 import { useAuth } from "@/context/AuthContext";
@@ -11,17 +12,16 @@ import {
   BarChart, Bar, ResponsiveContainer, XAxis, Tooltip, Cell,
 } from "recharts";
 import {
-  Home, ArrowLeftRight, Send, Landmark, FileBarChart, Building2, LifeBuoy,
-  TrendingUp, Wallet, CheckCircle2, AlertTriangle, PlayCircle, PlusCircle,
-  Inbox, Download, Phone,
+  Home, ArrowLeftRight, Landmark, Building2, LifeBuoy,
+  TrendingUp, Wallet, CheckCircle2, AlertTriangle, PlusCircle,
+  Inbox, Activity, ChevronRight, Store, FileText
 } from "lucide-react";
 
 const NAV = [
-  { id: "dashboard", label: "Dashboard", icon: Home },
+  { id: "dashboard", label: "Overview", icon: Home },
+  { id: "business-credit", label: "Business Credit", icon: Activity },
   { id: "transactions", label: "Transactions", icon: ArrowLeftRight },
-  { id: "requests", label: "Payment Requests", icon: Send },
   { id: "settlements", label: "Settlements", icon: Landmark },
-  { id: "reports", label: "Reports", icon: FileBarChart },
   { id: "profile", label: "Business Profile", icon: Building2 },
   { id: "support", label: "Support", icon: LifeBuoy },
 ];
@@ -42,8 +42,28 @@ function Metric({ icon: Icon, label, value, delta, tone }) {
   );
 }
 
+function Field({ label, value }) {
+  return (
+    <div className="rounded-xl border border-slate-100 bg-slate-50 p-3">
+      <p className="text-xs font-semibold uppercase tracking-wider text-slate-500">{label}</p>
+      <p className="mt-1 font-medium text-slate-900">{value}</p>
+    </div>
+  );
+}
+
+function EmptyState({ icon: Icon, title, desc }) {
+  return (
+    <div className="flex flex-col items-center justify-center p-10 text-center">
+      <span className="flex h-12 w-12 items-center justify-center rounded-full bg-slate-50"><Icon className="h-6 w-6 text-slate-400" /></span>
+      <h3 className="mt-4 font-bold text-slate-900">{title}</h3>
+      <p className="mt-1 text-sm text-slate-500">{desc}</p>
+    </div>
+  );
+}
+
 export default function MerchantDashboard() {
   const { user, demoRole } = useAuth();
+  const navigate = useNavigate();
   const isDemo = demoRole === "merchant";
   const name = isDemo ? MERCHANT_DEMO.name : (user?.business_name || user?.name || "Merchant");
 
@@ -54,8 +74,10 @@ export default function MerchantDashboard() {
   const [collect, setCollect] = useState(false);
   const [video, setVideo] = useState(false);
 
-  const requests = MERCHANT_DEMO.requests;
-  const settlements = MERCHANT_DEMO.settlements;
+  // New Credit states
+  const [businessCredit, setBusinessCredit] = useState(isDemo ? MERCHANT_DEMO.businessCredit : null);
+  const [activeLoans, setActiveLoans] = useState(isDemo ? MERCHANT_DEMO.activeLoans : []);
+  const settlements = isDemo ? MERCHANT_DEMO.settlements : [];
 
   const load = useCallback(async () => {
     if (isDemo) return;
@@ -92,233 +114,217 @@ export default function MerchantDashboard() {
 
   return (
     <DashboardShell role="merchant" nav={NAV} displayName={name}>
-      {/* Dashboard */}
+      
+      {/* 1. Overview & Business Credit */}
       <section id="sec-dashboard" className="scroll-mt-24">
-        <div className="flex flex-wrap items-start justify-between gap-3">
+        <div className="flex flex-wrap items-start justify-between gap-3 mb-6">
           <div>
             <p className="text-sm text-slate-400">Good Morning,</p>
             <h1 className="font-display text-2xl font-bold text-slate-900 sm:text-3xl">{name}</h1>
-            <p className="mt-1 text-sm text-slate-500">Here's your business performance today.</p>
           </div>
-          <Button onClick={() => setCollect(true)} className="bg-indigo-600 text-white hover:bg-indigo-700" data-testid="merchant-collect-btn">
-            <PlusCircle className="h-4 w-4" /> Collect Payment
-          </Button>
+          {isDemo && (
+            <div className="inline-flex items-center gap-2 rounded-full bg-indigo-50 px-3 py-1 text-xs font-medium text-indigo-700">
+              <Activity className="h-3.5 w-3.5" /> DEMO MODE
+            </div>
+          )}
         </div>
 
-        <div className="mt-5 grid grid-cols-2 gap-3 lg:grid-cols-4">
+        <div className="grid gap-6 lg:grid-cols-3 mb-10">
+          
+          {/* Main Credit Card */}
+          <div className="lg:col-span-2 overflow-hidden rounded-3xl border border-indigo-100 bg-slate-900 p-8 text-white relative shadow-[0_8px_30px_rgba(15,23,42,0.3)]">
+            <div className="absolute -right-10 -top-10 h-40 w-40 rounded-full bg-indigo-500/30 blur-2xl" />
+            <div className="relative z-10 flex flex-col h-full justify-between">
+              <div>
+                <p className="text-slate-400 font-medium">Indicative Working Capital</p>
+                <h2 className="mt-2 font-display text-4xl font-bold text-indigo-400">
+                  {businessCredit ? `₹15,00,000` : "Assess Now"}
+                </h2>
+                <p className="mt-2 text-sm text-slate-300 max-w-md">
+                  Based on your daily transaction volume and settlement history. Final approval subject to lender assessment.
+                </p>
+              </div>
+              
+              <div className="mt-8 flex gap-3">
+                <Button onClick={() => navigate('/loan-options')} className="bg-indigo-600 text-white hover:bg-indigo-700 border-none">
+                  View Capital Options
+                </Button>
+              </div>
+            </div>
+          </div>
+
+          {/* Business Score / Health */}
+          <div className="rounded-3xl border border-slate-200 bg-white p-6 soft-shadow flex flex-col justify-between">
+            <div>
+              <div className="flex items-center justify-between mb-4">
+                <div className="flex h-10 w-10 items-center justify-center rounded-full bg-indigo-50">
+                  <Building2 className="h-5 w-5 text-indigo-600" />
+                </div>
+                <StatusPill status="Excellent" />
+              </div>
+              <h3 className="font-bold text-slate-900">Business Health</h3>
+              <p className="text-sm text-slate-500 mt-1">Strong transaction volume.</p>
+            </div>
+            
+            <div className="mt-6 flex items-center gap-4">
+              <div className="relative flex h-14 w-14 items-center justify-center rounded-full border-4 border-indigo-500 bg-indigo-50">
+                <span className="font-display text-lg font-bold text-indigo-700">{businessCredit?.score || "—"}</span>
+              </div>
+              <p className="text-xs text-slate-500">Business Credit Score (Demo)</p>
+            </div>
+          </div>
+
+        </div>
+
+        {/* Existing Metrics (Repositioned to secondary context) */}
+        <div className="flex justify-between items-center mb-4">
+          <h2 className="font-display text-lg font-bold text-slate-900">Collections Summary</h2>
+          <Button onClick={() => setCollect(true)} size="sm" className="bg-slate-900 text-white hover:bg-slate-800" data-testid="merchant-collect-btn">
+            <PlusCircle className="mr-1 h-4 w-4" /> Collect Payment
+          </Button>
+        </div>
+        <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
           <Metric icon={Wallet} tone="indigo" label="Today's Collection" value={loading ? "—" : inr(summary?.todays_collection)} delta={isDemo ? "12%" : null} />
           <Metric icon={ArrowLeftRight} tone="indigo" label="Total Transactions" value={loading ? "—" : (summary?.total_transactions ?? 0)} delta={isDemo ? "8%" : null} />
           <Metric icon={CheckCircle2} tone="green" label="Successful" value={loading ? "—" : (summary?.successful ?? 0)} delta={isDemo ? "6%" : null} />
           <Metric icon={AlertTriangle} tone="amber" label="Pending / Failed" value={loading ? "—" : (summary?.pending_failed ?? 0)} />
         </div>
+      </section>
 
-        {/* Chart */}
-        <div className="mt-4 grid gap-4 lg:grid-cols-3">
-          <div className="rounded-2xl border border-slate-100 bg-white p-5 soft-shadow lg:col-span-2">
-            <div className="mb-3 flex items-center justify-between">
-              <h3 className="font-display text-base font-bold text-slate-900">Transaction Activity</h3>
-              <span className="text-xs text-slate-400">This Week</span>
-            </div>
-            {activity.length === 0 ? (
-              <EmptyState icon={FileBarChart} title="No activity yet" desc="Your weekly transaction volume will appear here." />
-            ) : (
-              <div className="h-56">
-                <ResponsiveContainer width="100%" height="100%">
-                  <BarChart data={activity} margin={{ top: 8, right: 4, left: 4, bottom: 0 }}>
-                    <XAxis dataKey="day" axisLine={false} tickLine={false} tick={{ fontSize: 12, fill: "#94a3b8" }} />
-                    <Tooltip cursor={{ fill: "rgba(79,70,229,0.06)" }} formatter={(v) => [inr(v), "Collection"]} contentStyle={{ borderRadius: 12, border: "1px solid #e2e8f0", fontSize: 12 }} />
-                    <Bar dataKey="amount" radius={[6, 6, 0, 0]}>
-                      {activity.map((a, i) => (
-                        <Cell key={i} fill={a.amount >= maxA * 0.85 ? "#4f46e5" : "#a5b4fc"} />
-                      ))}
-                    </Bar>
-                  </BarChart>
-                </ResponsiveContainer>
+      {/* 2. Business Credit (Active Loans) */}
+      <section id="sec-business-credit" className="mt-12 scroll-mt-24">
+        <h2 className="mb-4 font-display text-lg font-bold text-slate-900">Active Facilities</h2>
+        
+        <div className="grid gap-6 md:grid-cols-2">
+          {activeLoans.map(loan => (
+            <div key={loan.id} className="rounded-2xl border border-slate-200 bg-white p-6 soft-shadow flex flex-col justify-between">
+              <div>
+                <div className="flex items-center justify-between mb-4">
+                  <div className="flex items-center gap-3">
+                    <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-slate-50">
+                      <Store className="h-5 w-5 text-slate-600" />
+                    </span>
+                    <div>
+                      <h3 className="font-bold text-slate-900">{loan.type}</h3>
+                      <p className="text-xs text-slate-500">ID: {loan.id}</p>
+                    </div>
+                  </div>
+                  <StatusPill status="Active" />
+                </div>
               </div>
-            )}
-          </div>
-          <div className="flex flex-col justify-between rounded-2xl border border-indigo-100 bg-indigo-50/60 p-5">
-            <div className="flex items-center gap-2">
-              <PlayCircle className="h-5 w-5 text-indigo-600" />
-              <p className="text-sm font-bold text-slate-900">Product Demo</p>
+              
+              <div className="mt-4 grid grid-cols-2 gap-4 border-t border-slate-100 pt-4">
+                <div>
+                  <p className="text-xs text-slate-500">Outstanding</p>
+                  <p className="font-bold text-slate-900">{inr(loan.outstanding)}</p>
+                </div>
+                <div>
+                  <p className="text-xs text-slate-500">Next EMI</p>
+                  <p className="font-bold text-slate-900">{inr(loan.nextEmi)}</p>
+                </div>
+              </div>
+              <Button className="mt-6 w-full bg-slate-100 text-slate-900 hover:bg-slate-200" onClick={() => setCollect(true)}>
+                Pay EMI / Dues
+              </Button>
             </div>
-            <p className="mt-2 text-xs text-slate-500">See how Samriddh Pay powers agri-merchants end to end.</p>
-            <Button onClick={() => setVideo(true)} size="sm" className="mt-3 w-fit bg-indigo-600 text-white hover:bg-indigo-700" data-testid="merchant-watch-demo-card">Watch 30s Demo</Button>
-          </div>
+          ))}
         </div>
       </section>
 
-      {/* Transactions */}
-      <section id="sec-transactions" className="mt-10 scroll-mt-24">
-        <h2 className="mb-3 font-display text-lg font-bold text-slate-900">Recent Transactions</h2>
-        <div className="overflow-hidden rounded-2xl border border-slate-100 bg-white soft-shadow">
-          {txns.length === 0 ? (
-            <EmptyState icon={Inbox} title="No transactions yet" desc="Payments collected from customers will appear here." />
+      {/* 3. Transaction Activity Chart */}
+      <section id="sec-transactions" className="mt-12 scroll-mt-24">
+        <div className="rounded-2xl border border-slate-100 bg-white p-6 soft-shadow">
+          <div className="mb-6 flex items-center justify-between">
+            <div>
+              <h3 className="font-display text-lg font-bold text-slate-900">Transaction Activity</h3>
+              <p className="text-sm text-slate-500">This helps lenders assess your business cash flow.</p>
+            </div>
+            <span className="text-xs text-slate-400">This Week</span>
+          </div>
+          {activity.length === 0 ? (
+            <EmptyState icon={FileBarChart} title="No activity yet" desc="Your weekly transaction volume will appear here." />
           ) : (
-            <>
-              {/* Desktop table */}
-              <table className="hidden w-full sm:table">
-                <thead>
-                  <tr className="border-b border-slate-100 text-left text-xs font-semibold text-slate-400">
-                    <th className="px-4 py-3">Customer</th><th className="px-4 py-3">Amount</th><th className="px-4 py-3">Date &amp; Time</th><th className="px-4 py-3">Reference</th><th className="px-4 py-3 text-right">Status</th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-slate-100">
-                  {txns.map((t) => (
-                    <tr key={t.id} data-testid={`merchant-txn-${t.id}`}>
-                      <td className="px-4 py-3 text-sm font-semibold text-slate-800">{t.customer_name}</td>
-                      <td className="px-4 py-3 font-mono text-sm font-bold text-slate-900">{inr(t.amount)}</td>
-                      <td className="px-4 py-3 text-xs text-slate-500">{fmt(t.created_at)}</td>
-                      <td className="px-4 py-3 font-mono text-xs text-slate-400">{t.reference}</td>
-                      <td className="px-4 py-3 text-right"><StatusPill status={t.status} /></td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-              {/* Mobile cards */}
-              <div className="divide-y divide-slate-100 sm:hidden">
-                {txns.map((t) => (
-                  <div key={t.id} className="flex items-center justify-between px-4 py-3">
-                    <div>
-                      <p className="text-sm font-semibold text-slate-800">{t.customer_name}</p>
-                      <p className="font-mono text-[0.7rem] text-slate-400">{fmt(t.created_at)}</p>
-                    </div>
-                    <div className="text-right">
-                      <p className="font-mono text-sm font-bold text-slate-900">{inr(t.amount)}</p>
-                      <StatusPill status={t.status} />
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </>
+            <div className="h-64">
+              <ResponsiveContainer width="100%" height="100%">
+                <BarChart data={activity} margin={{ top: 8, right: 4, left: 4, bottom: 0 }}>
+                  <XAxis dataKey="day" axisLine={false} tickLine={false} tick={{ fontSize: 12, fill: "#94a3b8" }} />
+                  <Tooltip cursor={{ fill: "rgba(79,70,229,0.06)" }} formatter={(v) => [inr(v), "Collection"]} contentStyle={{ borderRadius: 12, border: "1px solid #e2e8f0", fontSize: 12 }} />
+                  <Bar dataKey="amount" radius={[6, 6, 0, 0]}>
+                    {activity.map((a, i) => (
+                      <Cell key={i} fill={a.amount >= maxA * 0.85 ? "#4f46e5" : "#a5b4fc"} />
+                    ))}
+                  </Bar>
+                </BarChart>
+              </ResponsiveContainer>
+            </div>
           )}
         </div>
       </section>
 
-      {/* Payment Requests */}
-      <section id="sec-requests" className="mt-10 scroll-mt-24">
-        <div className="mb-3 flex items-center justify-between">
-          <h2 className="font-display text-lg font-bold text-slate-900">Payment Requests</h2>
-          <Button onClick={() => setCollect(true)} size="sm" variant="outline" className="border-indigo-200 text-indigo-700 hover:bg-indigo-50" data-testid="merchant-new-request"><Send className="h-3.5 w-3.5" /> New Request</Button>
-        </div>
-        <div className="grid gap-3 sm:grid-cols-2">
-          {requests.map((r) => (
-            <div key={r.id} className="flex items-center justify-between rounded-2xl border border-slate-100 bg-white p-4 soft-shadow">
-              <div>
-                <p className="text-sm font-semibold text-slate-800">{r.customer_name}</p>
-                <p className="font-mono text-xs text-slate-400">Requested {r.created_at}</p>
-              </div>
-              <div className="text-right">
-                <p className="font-mono text-sm font-bold text-slate-900">{inr(r.amount)}</p>
-                <StatusPill status={r.status} />
-              </div>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      {/* Settlements */}
-      <section id="sec-settlements" className="mt-10 scroll-mt-24">
-        <h2 className="mb-3 font-display text-lg font-bold text-slate-900">Settlement Status</h2>
-        <div className="overflow-hidden rounded-2xl border border-slate-100 bg-white soft-shadow">
-          <div className="divide-y divide-slate-100">
-            {settlements.map((s) => (
-              <div key={s.id} className="flex items-center justify-between px-4 py-3.5">
-                <div className="flex items-center gap-3">
-                  <span className="flex h-9 w-9 items-center justify-center rounded-full bg-indigo-50"><Landmark className="h-4 w-4 text-indigo-600" /></span>
-                  <div>
-                    <p className="text-sm font-semibold text-slate-800">Bank {s.bank}</p>
-                    <p className="font-mono text-[0.7rem] text-slate-400">{s.created_at}</p>
+      {/* 4. Settlements */}
+      <section id="sec-settlements" className="mt-12 scroll-mt-24">
+        <h2 className="mb-4 font-display text-lg font-bold text-slate-900">Recent Settlements</h2>
+        <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white soft-shadow">
+          {settlements.length === 0 ? (
+            <EmptyState icon={Landmark} title="No settlements" desc="Your bank settlements will appear here." />
+          ) : (
+            <div className="divide-y divide-slate-100">
+              {settlements.map((s) => (
+                <div key={s.id} className="flex items-center justify-between px-6 py-4">
+                  <div className="flex items-center gap-4">
+                    <span className="flex h-10 w-10 items-center justify-center rounded-full bg-slate-50">
+                      <Landmark className="h-4 w-4 text-slate-600" />
+                    </span>
+                    <div>
+                      <p className="font-semibold text-slate-900">Bank Settlement</p>
+                      <p className="text-xs text-slate-400">Account: {s.bank} · {(s.created_at || "").slice(0, 10)}</p>
+                    </div>
+                  </div>
+                  <div className="flex items-center gap-4">
+                    <span className="font-bold text-slate-900">{inr(s.amount)}</span>
+                    <StatusPill status={s.status} />
                   </div>
                 </div>
-                <div className="flex items-center gap-3">
-                  <span className="font-mono text-sm font-bold text-slate-900">{inr(s.amount)}</span>
-                  <StatusPill status={s.status} />
-                </div>
+              ))}
+            </div>
+          )}
+        </div>
+      </section>
+
+      {/* 5. Profile & Support */}
+      <div className="mt-12 grid gap-6 md:grid-cols-2">
+        <section id="sec-profile" className="scroll-mt-24">
+          <h2 className="mb-4 font-display text-lg font-bold text-slate-900">Business Profile</h2>
+          <div className="rounded-2xl border border-slate-200 bg-white p-6 soft-shadow">
+            <div className="flex items-center gap-4 mb-6">
+              <span className="flex h-14 w-14 items-center justify-center rounded-full bg-indigo-600 text-xl font-bold text-white">{name.slice(0, 1)}</span>
+              <div>
+                <p className="font-bold text-slate-900">{name}</p>
+                <p className="text-sm text-slate-500">Agri-Merchant Account</p>
               </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Reports */}
-      <section id="sec-reports" className="mt-10 scroll-mt-24">
-        <h2 className="mb-3 font-display text-lg font-bold text-slate-900">Reports</h2>
-        <div className="grid gap-3 sm:grid-cols-3">
-          {[["Daily Collection Report", "Today's transactions & totals"], ["Weekly Summary", "7-day performance overview"], ["Settlement Statement", "Bank settlement records"]].map(([t, d]) => (
-            <div key={t} className="rounded-2xl border border-slate-100 bg-white p-5 soft-shadow">
-              <FileBarChart className="h-5 w-5 text-indigo-600" />
-              <p className="mt-2 text-sm font-bold text-slate-900">{t}</p>
-              <p className="text-xs text-slate-500">{d}</p>
-              <button onClick={() => toast.success("Report exported (demo)")} className="mt-3 flex items-center gap-1 text-xs font-semibold text-indigo-600 hover:underline" data-testid={`report-${t.toLowerCase().replace(/\s+/g, "-")}`}><Download className="h-3.5 w-3.5" /> Export</button>
             </div>
-          ))}
-        </div>
-      </section>
-
-      {/* Business Profile */}
-      <section id="sec-profile" className="mt-10 scroll-mt-24">
-        <h2 className="mb-3 font-display text-lg font-bold text-slate-900">Business Profile</h2>
-        <div className="rounded-2xl border border-slate-100 bg-white p-6 soft-shadow">
-          <div className="flex items-center gap-4">
-            <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-indigo-600 text-xl font-bold text-white">{name.slice(0, 1)}</span>
-            <div>
-              <p className="font-display text-lg font-bold text-slate-900">{name}</p>
-              <p className="text-sm text-slate-500">Merchant / Agri-Business Account</p>
+            <div className="grid gap-4 sm:grid-cols-2">
+              <Field label="Mobile" value={isDemo ? "+91 98765 11111" : (user?.mobile || "—")} />
+              <Field label="GSTIN" value={isDemo ? "09AABCU9603R1ZM" : "—"} />
             </div>
           </div>
-          <div className="mt-5 grid gap-3 sm:grid-cols-2">
-            <Field label="Mobile" value={isDemo ? "90000 00002" : (user?.mobile || "—")} />
-            <Field label="Email" value={isDemo ? "sharma@samriddh.test" : (user?.email || "—")} />
-          </div>
-        </div>
-      </section>
+        </section>
 
-      {/* Support */}
-      <section id="sec-support" className="mt-10 mb-6 scroll-mt-24">
-        <h2 className="mb-3 font-display text-lg font-bold text-slate-900">Support</h2>
-        <div className="grid gap-3 sm:grid-cols-2">
-          <div className="rounded-2xl border border-slate-100 bg-white p-5 soft-shadow">
-            <Phone className="h-5 w-5 text-indigo-600" />
-            <p className="mt-2 text-sm font-bold text-slate-900">Business Support</p>
-            <p className="text-xs text-slate-500">Dedicated help for merchants. [INSERT VERIFIED PHONE]</p>
+        <section id="sec-support" className="scroll-mt-24">
+          <h2 className="mb-4 font-display text-lg font-bold text-slate-900">Support</h2>
+          <div className="rounded-2xl border border-slate-200 bg-white p-6 soft-shadow text-center">
+            <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-slate-50 mb-4">
+              <LifeBuoy className="h-6 w-6 text-slate-600" />
+            </div>
+            <h3 className="font-bold text-slate-900">Merchant Helpdesk</h3>
+            <p className="text-sm text-slate-500 mt-2 mb-6">Contact our team for queries related to settlements and working capital.</p>
+            <Button variant="outline" className="w-full border-indigo-200 text-indigo-700">Contact Support</Button>
           </div>
-          <div className="rounded-2xl border border-slate-100 bg-white p-5 soft-shadow">
-            <LifeBuoy className="h-5 w-5 text-green-600" />
-            <p className="mt-2 text-sm font-bold text-slate-900">Documentation</p>
-            <p className="text-xs text-slate-500">Guides on collections, settlements and reports.</p>
-          </div>
-        </div>
-      </section>
+        </section>
+      </div>
 
-      <PayModal open={collect} onOpenChange={setCollect} role="merchant" onComplete={completeCollect} />
-      <VideoModal open={video} onOpenChange={setVideo} />
+      <PayModal isOpen={collect} onClose={() => setCollect(false)} onComplete={completeCollect} />
+      <VideoModal isOpen={video} onClose={() => setVideo(false)} />
     </DashboardShell>
-  );
-}
-
-function fmt(iso) {
-  if (!iso) return "—";
-  const d = new Date(iso);
-  if (isNaN(d)) return String(iso).slice(0, 16).replace("T", " ");
-  return d.toLocaleString("en-IN", { day: "2-digit", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit" });
-}
-
-function Field({ label, value }) {
-  return (
-    <div className="rounded-xl bg-slate-50 p-3">
-      <p className="text-xs text-slate-400">{label}</p>
-      <p className="text-sm font-semibold text-slate-800">{value}</p>
-    </div>
-  );
-}
-
-function EmptyState({ icon: Icon, title, desc }) {
-  return (
-    <div className="flex flex-col items-center px-6 py-12 text-center">
-      <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-slate-50"><Icon className="h-7 w-7 text-slate-300" /></span>
-      <p className="mt-4 text-sm font-semibold text-slate-700">{title}</p>
-      <p className="mt-1 max-w-xs text-xs text-slate-400">{desc}</p>
-    </div>
   );
 }

@@ -160,10 +160,10 @@ export function KpiSection() {
 /* ------------------------------ IMPACT ------------------------------ */
 export function ImpactSection() {
   const items = [
-    { icon: Landmark, title: "Digital Financial Inclusion", desc: "Bringing more of the agricultural economy into the digital fold." },
-    { icon: TrendingUp, title: "Efficient Commerce", desc: "Faster, clearer payments between farmers and merchants." },
-    { icon: Users, title: "Stronger Rural Communities", desc: "Empowering rural businesses with modern tools." },
-    { icon: Leaf, title: "Sustainable Growth", desc: "Supporting a more transparent and resilient agri-economy." },
+    { icon: Landmark, title: "Fair Credit", desc: "Helping farmers get the right credit when they need it most." },
+    { icon: TrendingUp, title: "Easy Payments", desc: "Fast and clear payments between farmers and shopkeepers." },
+    { icon: Users, title: "Stronger Villages", desc: "Giving local farming communities modern and helpful tools." },
+    { icon: Leaf, title: "Better Harvests", desc: "Supporting farmers to focus on their crops, not their finances." },
   ];
   return (
     <Section>
@@ -175,9 +175,9 @@ export function ImpactSection() {
         </Reveal>
         <Reveal delay={120}>
           <div>
-            <Eyebrow>Impact</Eyebrow>
-            <h2 className="mt-4 font-display text-2xl font-bold text-slate-900 sm:text-3xl lg:text-4xl">Building a Stronger Agricultural Future</h2>
-            <p className="mt-4 text-base leading-relaxed text-slate-500">Enabling digital financial inclusion and powering rural prosperity.</p>
+            <Eyebrow>Our Impact</Eyebrow>
+            <h2 className="mt-4 font-display text-2xl font-bold text-slate-900 sm:text-3xl lg:text-4xl">Building a Better Future for Farmers</h2>
+            <p className="mt-4 text-base leading-relaxed text-slate-500">Working together to make agriculture easy, profitable, and worry-free.</p>
             <div className="mt-6 grid gap-4 sm:grid-cols-2">
               {items.map((it) => (
                 <div key={it.title} className="rounded-2xl border border-slate-100 bg-white p-5 soft-shadow">
@@ -197,25 +197,48 @@ export function ImpactSection() {
 /* ------------------------------ TEAM ------------------------------ */
 export function TeamSection() {
   const team = [
-    { role: "Founder & CEO", resp: "Product & Vision" },
-    { role: "Co-Founder & CTO", resp: "Technology & Engineering" },
-    { role: "Head of Operations", resp: "Field & Merchant Operations" },
-    { role: "Advisor", resp: "Agriculture & Rural Finance" },
+    { 
+      name: "Sahaj Jain", 
+      role: "Founder", 
+      image: "/assets/team/team1.jpg",
+      desc: "B.Sc. Agriculture student and founder of Samriddh Pay. Sahaj identified the challenges farmers and rural customers face with informal credit and is leading the development of the merchant-led rural checkout and financing model." 
+    },
+    { 
+      name: "Saksham Jain", 
+      role: "Co-Founder & Technology Lead", 
+      image: "/assets/team/team2.jpg",
+      desc: "Leads the technology and product development of Samriddh Pay, including the website and digital platform. Saksham focuses on turning the concept into a simple, reliable technology solution for merchants and rural customers." 
+    },
+    { 
+      name: "Harsh Jain", 
+      role: "Business & Strategy", 
+      image: "/assets/team/team3.jpg",
+      desc: "Contributes to business development, strategy, market research, and the development of relationships with merchants and potential partners." 
+    },
+    { 
+      name: "Govind Agrawal", 
+      role: "Agriculture & Crop-Input Advisor", 
+      image: "/assets/team/team4.jpg",
+      desc: "Brings practical knowledge of fertilizers, pesticides, and agricultural inputs, helping Samriddh Pay understand farmers' requirements and the products commonly purchased through local agri-input merchants." 
+    },
   ];
   return (
     <Section className="bg-slate-50">
-      <Reveal><SectionHeading eyebrow="Team" title="The People Building Samriddh Pay" subtitle="Details to be finalised. Placeholders shown below — no qualifications are invented." /></Reveal>
+      <Reveal><SectionHeading eyebrow="Team" title="The People Building Samriddh Pay" subtitle="A team combining agriculture knowledge, technology, business understanding, and practical knowledge of rural inputs." /></Reveal>
       <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
         {team.map((t, i) => (
-          <Reveal key={t.role} delay={i * 80}>
-            <div className="rounded-2xl border border-slate-100 bg-white p-6 text-center soft-shadow">
-              <span className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-gradient-to-br from-indigo-100 to-purple-100">
-                <Users className="h-7 w-7 text-indigo-600" />
-              </span>
-              <h3 className="mt-4 font-display text-base font-bold text-slate-900">[Founder Name]</h3>
-              <p className="text-sm font-semibold text-indigo-600">{t.role}</p>
-              <p className="mt-2 text-xs text-slate-500">[Experience]</p>
-              <p className="mt-1 text-xs text-slate-400">{t.resp}</p>
+          <Reveal key={t.name} delay={i * 80}>
+            <div className="flex h-full flex-col items-center rounded-2xl border border-slate-100 bg-white p-6 text-center soft-shadow">
+              {t.image ? (
+                <img src={t.image} alt={t.name} className="h-20 w-20 shrink-0 rounded-full object-cover shadow-sm ring-2 ring-indigo-50" />
+              ) : (
+                <span className="mx-auto flex h-20 w-20 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-indigo-100 to-purple-100">
+                  <Users className="h-8 w-8 text-indigo-600" />
+                </span>
+              )}
+              <h3 className="mt-5 font-display text-base font-bold text-slate-900">{t.name}</h3>
+              <p className="mt-1 text-sm font-semibold text-indigo-600">{t.role}</p>
+              <p className="mt-4 text-xs leading-relaxed text-slate-500">{t.desc}</p>
             </div>
           </Reveal>
         ))}

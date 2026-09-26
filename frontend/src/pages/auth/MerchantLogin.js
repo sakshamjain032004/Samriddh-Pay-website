@@ -6,7 +6,7 @@ import { IMG } from "@/data/demo";
 export default function MerchantLogin() {
   useEffect(() => { window.scrollTo(0, 0); }, []);
   return (
-    <AuthShell role="merchant" image={IMG.merchantStore} tagline="Grow Your Business with Every Payment.">
+    <AuthShell role="merchant" image="/assets/merchant-shop.jpg" tagline="Grow Your Business with Every Payment.">
       <LoginForm role="merchant" />
     </AuthShell>
   );

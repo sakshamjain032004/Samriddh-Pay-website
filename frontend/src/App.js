@@ -3,6 +3,7 @@ import React from "react";
 import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import { Toaster } from "@/components/ui/sonner";
 import { AuthProvider } from "@/context/AuthContext";
+import { LanguageProvider } from "@/context/LanguageContext";
 import { ProtectedRoute } from "@/components/ProtectedRoute";
 
 import Home from "@/pages/Home";
@@ -11,10 +12,12 @@ import HowItWorks from "@/pages/HowItWorks";
 import Solutions from "@/pages/Solutions";
 import Market from "@/pages/Market";
 import BusinessModel from "@/pages/BusinessModel";
-import Roadmap from "@/pages/Roadmap";
+import FuturePlan from "@/pages/FuturePlan";
 import Impact from "@/pages/Impact";
 import About from "@/pages/About";
 import Contact from "@/pages/Contact";
+import Investors from "@/pages/Investors";
+import PitchDeck from "@/pages/PitchDeck";
 
 import LoginGateway from "@/pages/auth/LoginGateway";
 import FarmerLogin from "@/pages/auth/FarmerLogin";
@@ -25,36 +28,54 @@ import ForgotPassword from "@/pages/auth/ForgotPassword";
 import FarmerDashboard from "@/pages/dashboard/FarmerDashboard";
 import MerchantDashboard from "@/pages/dashboard/MerchantDashboard";
 
+import EligibilityCheck from "@/pages/credit/EligibilityCheck";
+import LoanDiscovery from "@/pages/loans/LoanDiscovery";
+import LoanDetails from "@/pages/loans/LoanDetails";
+import LoanApplication from "@/pages/application/LoanApplication";
+
+import VoiceAssistant from "@/components/VoiceAssistant";
+
 function App() {
   return (
-    <AuthProvider>
-      <BrowserRouter>
-        <Routes>
-          <Route path="/" element={<Home />} />
-          <Route path="/products" element={<Products />} />
-          <Route path="/how-it-works" element={<HowItWorks />} />
-          <Route path="/solutions" element={<Solutions />} />
-          <Route path="/market" element={<Market />} />
-          <Route path="/business-model" element={<BusinessModel />} />
-          <Route path="/roadmap" element={<Roadmap />} />
-          <Route path="/impact" element={<Impact />} />
-          <Route path="/about" element={<About />} />
-          <Route path="/contact" element={<Contact />} />
+    <LanguageProvider>
+      <AuthProvider>
+        <BrowserRouter>
+          <VoiceAssistant />
+          <Routes>
+            <Route path="/" element={<Home />} />
+            <Route path="/products" element={<Products />} />
+            <Route path="/how-it-works" element={<HowItWorks />} />
+            <Route path="/solutions" element={<Solutions />} />
+            <Route path="/market" element={<Market />} />
+            <Route path="/business-model" element={<BusinessModel />} />
+            <Route path="/future-plan" element={<FuturePlan />} />
+            <Route path="/impact" element={<Impact />} />
+            <Route path="/about" element={<About />} />
+            <Route path="/contact" element={<Contact />} />
+            <Route path="/investors" element={<Investors />} />
+            <Route path="/pitch-deck" element={<PitchDeck />} />
 
-          <Route path="/login" element={<LoginGateway />} />
-          <Route path="/farmer/login" element={<FarmerLogin />} />
-          <Route path="/merchant/login" element={<MerchantLogin />} />
-          <Route path="/:role/register" element={<Register />} />
-          <Route path="/forgot-password" element={<ForgotPassword />} />
+            <Route path="/login" element={<LoginGateway />} />
+            <Route path="/farmer/login" element={<FarmerLogin />} />
+            <Route path="/merchant/login" element={<MerchantLogin />} />
+            <Route path="/:role/register" element={<Register />} />
+            <Route path="/forgot-password" element={<ForgotPassword />} />
 
-          <Route path="/farmer/dashboard" element={<ProtectedRoute role="farmer"><FarmerDashboard /></ProtectedRoute>} />
-          <Route path="/merchant/dashboard" element={<ProtectedRoute role="merchant"><MerchantDashboard /></ProtectedRoute>} />
+            {/* New Digital Credit Routes */}
+            <Route path="/check-eligibility" element={<EligibilityCheck />} />
+            <Route path="/loan-options" element={<LoanDiscovery />} />
+            <Route path="/loan/:id" element={<LoanDetails />} />
+            <Route path="/apply" element={<LoanApplication />} />
 
-          <Route path="*" element={<Navigate to="/" replace />} />
-        </Routes>
-      </BrowserRouter>
-      <Toaster position="top-center" richColors />
-    </AuthProvider>
+            <Route path="/farmer/dashboard" element={<ProtectedRoute role="farmer"><FarmerDashboard /></ProtectedRoute>} />
+            <Route path="/merchant/dashboard" element={<ProtectedRoute role="merchant"><MerchantDashboard /></ProtectedRoute>} />
+
+            <Route path="*" element={<Navigate to="/" replace />} />
+          </Routes>
+        </BrowserRouter>
+        <Toaster position="top-center" richColors />
+      </AuthProvider>
+    </LanguageProvider>
   );
 }
 
