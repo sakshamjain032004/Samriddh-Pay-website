@@ -272,33 +272,75 @@ export default function SoilTest() {
           {activeTab === "book" ? (
             <>
               {/* Stepper Wizard Indicator */}
-              <div className="mb-10 bg-white rounded-2xl p-4 sm:p-6 border border-slate-200/80 shadow-sm">
-                <div className="flex items-center justify-between relative overflow-x-auto pb-2 sm:pb-0">
-                  <div className="hidden sm:block absolute left-6 right-6 top-1/2 h-0.5 -translate-y-1/2 bg-slate-200 -z-0" />
-                  {[
-                    { s: 1, label: isHi ? "1. पैकेज चुनें" : "1. Choose Package" },
-                    { s: 2, label: isHi ? "2. खेत का विवरण (KYC)" : "2. Farm Details" },
-                    { s: 3, label: isHi ? "3. पिकअप स्लॉट" : "3. Free Pickup" },
-                    { s: 4, label: isHi ? "4. ऑर्डर समीक्षा" : "4. Review Order" },
-                    { s: 5, label: isHi ? "5. पिकअप ट्रैकिंग" : "5. Live Tracking" }
-                  ].map((st) => (
-                    <div key={st.s} className="flex flex-col items-center relative z-10 min-w-[100px]">
-                      <div className={`flex h-9 w-9 items-center justify-center rounded-full text-xs font-bold transition-all ${
-                        step > st.s 
-                          ? "bg-emerald-600 text-white shadow-sm"
-                          : step === st.s
-                          ? "bg-indigo-600 text-white ring-4 ring-indigo-50 shadow-md"
-                          : "bg-slate-100 text-slate-400 border border-slate-300"
-                      }`}>
-                        {step > st.s ? <Check className="h-4 w-4" /> : st.s}
-                      </div>
-                      <span className={`mt-2 text-xs font-semibold text-center whitespace-nowrap ${
-                        step === st.s ? "text-indigo-900 font-bold" : "text-slate-500"
-                      }`}>
-                        {st.label}
-                      </span>
-                    </div>
-                  ))}
+              <div className="mb-8 sm:mb-10 bg-white rounded-2xl sm:rounded-3xl p-4 sm:p-6 border border-slate-200/80 shadow-sm">
+                {/* Stepper Node Bar */}
+                <div className="relative">
+                  {/* Progress Line Track */}
+                  <div className="absolute left-4 right-4 sm:left-8 sm:right-8 top-4 sm:top-5 h-1 -translate-y-1/2 bg-slate-100 rounded-full -z-0">
+                    <div 
+                      className="h-full bg-gradient-to-r from-emerald-500 to-indigo-600 rounded-full transition-all duration-300"
+                      style={{ width: `${((step - 1) / 4) * 100}%` }}
+                    />
+                  </div>
+
+                  <div className="flex items-center justify-between relative z-10 w-full">
+                    {[
+                      { s: 1, title: isHi ? "पैकेज चुनें" : "Package", full: isHi ? "1. पैकेज चुनें" : "1. Choose Package" },
+                      { s: 2, title: isHi ? "खेत विवरण" : "Farm KYC", full: isHi ? "2. खेत का विवरण" : "2. Farm Details" },
+                      { s: 3, title: isHi ? "पिकअप स्लॉट" : "Pickup", full: isHi ? "3. पिकअप स्लॉट" : "3. Free Pickup" },
+                      { s: 4, title: isHi ? "समीक्षा" : "Review", full: isHi ? "4. ऑर्डर समीक्षा" : "4. Review Order" },
+                      { s: 5, title: isHi ? "ट्रैकिंग" : "Tracking", full: isHi ? "5. पिकअप ट्रैकिंग" : "5. Live Tracking" }
+                    ].map((st) => {
+                      const isCompleted = step > st.s;
+                      const isCurrent = step === st.s;
+                      const isClickable = isCompleted;
+
+                      return (
+                        <div 
+                          key={st.s} 
+                          onClick={() => isClickable && setStep(st.s)}
+                          className={`flex flex-col items-center group ${isClickable ? "cursor-pointer" : ""}`}
+                        >
+                          <div className={`flex h-8 w-8 sm:h-10 sm:w-10 items-center justify-center rounded-full text-xs sm:text-sm font-bold transition-all duration-200 ${
+                            isCompleted
+                              ? "bg-emerald-600 text-white shadow-sm ring-2 ring-emerald-100 group-hover:scale-105"
+                              : isCurrent
+                              ? "bg-indigo-600 text-white ring-4 ring-indigo-100 shadow-md scale-105"
+                              : "bg-white text-slate-400 border-2 border-slate-200"
+                          }`}>
+                            {isCompleted ? <Check className="h-4 w-4 stroke-[3]" /> : st.s}
+                          </div>
+
+                          {/* Desktop / Tablet Label */}
+                          <span className={`hidden sm:block mt-2 text-xs font-semibold text-center whitespace-nowrap transition-colors ${
+                            isCurrent 
+                              ? "text-indigo-900 font-bold" 
+                              : isCompleted 
+                              ? "text-emerald-800 font-medium" 
+                              : "text-slate-400"
+                          }`}>
+                            {st.full}
+                          </span>
+                        </div>
+                      );
+                    })}
+                  </div>
+                </div>
+
+                {/* Mobile Active Step Sub-Indicator */}
+                <div className="mt-3.5 pt-3 border-t border-slate-100 sm:hidden flex items-center justify-between text-xs">
+                  <span className="font-bold text-indigo-700 bg-indigo-50 px-2.5 py-1 rounded-full border border-indigo-100">
+                    {isHi ? `चरण ${step} / 5` : `Step ${step} of 5`}
+                  </span>
+                  <span className="font-semibold text-slate-700 truncate max-w-[220px]">
+                    {[
+                      isHi ? "1. पैकेज चुनें" : "1. Choose Package",
+                      isHi ? "2. खेत का विवरण (KYC)" : "2. Farm Details",
+                      isHi ? "3. पिकअप स्लॉट" : "3. Free Pickup",
+                      isHi ? "4. ऑर्डर समीक्षा" : "4. Review Order",
+                      isHi ? "5. पिकअप ट्रैकिंग" : "5. Live Tracking"
+                    ][step - 1]}
+                  </span>
                 </div>
               </div>
 
