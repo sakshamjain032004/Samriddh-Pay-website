@@ -58,6 +58,17 @@ class InMemoryCollection:
                 new_doc.update(update["$set"])
             await self.insert_one(new_doc)
 
+    async def delete_one(self, query: dict):
+        for i, d in enumerate(self.docs):
+            if self._matches(d, query):
+                self.docs.pop(i)
+                class Result:
+                    deleted_count = 1
+                return Result()
+        class Result:
+            deleted_count = 0
+        return Result()
+
     async def create_index(self, *args, **kwargs):
         pass
 
@@ -153,6 +164,14 @@ class ResilientCollectionProxy:
         except Exception as e:
             self._db_proxy._handle_error(e)
             return await self._db_proxy._mock_db[self.name].update_one(*args, **kwargs)
+
+    async def delete_one(self, *args, **kwargs):
+        coll = self._db_proxy._get_active_coll(self.name)
+        try:
+            return await coll.delete_one(*args, **kwargs)
+        except Exception as e:
+            self._db_proxy._handle_error(e)
+            return await self._db_proxy._mock_db[self.name].delete_one(*args, **kwargs)
 
     async def create_index(self, *args, **kwargs):
         coll = self._db_proxy._get_active_coll(self.name)

@@ -28,6 +28,14 @@ import ForgotPassword from "@/pages/auth/ForgotPassword";
 import FarmerDashboard from "@/pages/dashboard/FarmerDashboard";
 import MerchantDashboard from "@/pages/dashboard/MerchantDashboard";
 
+import FarmerLand from "@/pages/farmer/FarmerLand";
+import FarmerCrops from "@/pages/farmer/FarmerCrops";
+import FarmerNeeds from "@/pages/farmer/FarmerNeeds";
+import FarmerEligibility from "@/pages/farmer/FarmerEligibility";
+import FarmerApplications from "@/pages/farmer/FarmerApplications";
+import FarmerKYC from "@/pages/farmer/FarmerKYC";
+import FarmerNotifications from "@/pages/farmer/FarmerNotifications";
+
 import EligibilityCheck from "@/pages/credit/EligibilityCheck";
 import LoanDiscovery from "@/pages/loans/LoanDiscovery";
 import LoanDetails from "@/pages/loans/LoanDetails";
@@ -69,7 +77,16 @@ function App() {
             <Route path="/apply" element={<LoanApplication />} />
             <Route path="/soil-test" element={<SoilTest />} />
 
+            {/* Farmer 2.0 Protected Routes */}
             <Route path="/farmer/dashboard" element={<ProtectedRoute role="farmer"><FarmerDashboard /></ProtectedRoute>} />
+            <Route path="/farmer/land" element={<ProtectedRoute role="farmer"><FarmerLand /></ProtectedRoute>} />
+            <Route path="/farmer/crops" element={<ProtectedRoute role="farmer"><FarmerCrops /></ProtectedRoute>} />
+            <Route path="/farmer/farm-needs" element={<ProtectedRoute role="farmer"><FarmerNeeds /></ProtectedRoute>} />
+            <Route path="/farmer/eligibility" element={<ProtectedRoute role="farmer"><FarmerEligibility /></ProtectedRoute>} />
+            <Route path="/farmer/applications" element={<ProtectedRoute role="farmer"><FarmerApplications /></ProtectedRoute>} />
+            <Route path="/farmer/kyc" element={<ProtectedRoute role="farmer"><FarmerKYC /></ProtectedRoute>} />
+            <Route path="/farmer/notifications" element={<ProtectedRoute role="farmer"><FarmerNotifications /></ProtectedRoute>} />
+
             <Route path="/merchant/dashboard" element={<ProtectedRoute role="merchant"><MerchantDashboard /></ProtectedRoute>} />
 
             <Route path="*" element={<Navigate to="/" replace />} />

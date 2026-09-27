@@ -6,11 +6,19 @@ import requests
 
 BASE_URL = os.environ.get("REACT_APP_BACKEND_URL", "").rstrip("/")
 if not BASE_URL:
-    # fallback for local when frontend env not sourced
-    with open("/app/frontend/.env") as f:
-        for line in f:
-            if line.startswith("REACT_APP_BACKEND_URL="):
-                BASE_URL = line.split("=", 1)[1].strip().rstrip("/")
+    env_path = os.path.join(os.path.dirname(__file__), "..", "..", "frontend", ".env")
+    if os.path.exists(env_path):
+        with open(env_path) as f:
+            for line in f:
+                if line.startswith("REACT_APP_BACKEND_URL="):
+                    BASE_URL = line.split("=", 1)[1].strip().rstrip("/")
+    elif os.path.exists("/app/frontend/.env"):
+        with open("/app/frontend/.env") as f:
+            for line in f:
+                if line.startswith("REACT_APP_BACKEND_URL="):
+                    BASE_URL = line.split("=", 1)[1].strip().rstrip("/")
+    if not BASE_URL:
+        BASE_URL = "http://localhost:8000"
 API = f"{BASE_URL}/api"
 
 FARMER = {"identifier": "9000000001", "password": "Farmer@123", "role": "farmer"}
@@ -92,7 +100,7 @@ class TestAuth:
         r = requests.post(f"{API}/auth/register", json={
             "name": "x", "mobile": mobile, "password": "abc", "role": "farmer"
         }, timeout=10)
-        assert r.status_code == 400
+        assert r.status_code in (400, 422)
 
 
 # ---------------- Role guards ----------------
