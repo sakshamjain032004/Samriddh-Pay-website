@@ -56,8 +56,8 @@ export default function Products() {
       icon: Store,
       color: "indigo",
       desc: isHi
-        ? "कृषि सेवा केंद्रों व ग्रामीण इनपुट खुदरा विक्रेताओं के लिए आधुनिक डिजिटल पॉइंट-ऑफ-सेल (POS) और उधारी जोखिम में कमी का समाधान।"
-        : "Specialized retail toolkit empowering Krishi Seva Kendras with smart invoicing, reduced merchant credit risk, and planned direct settlement.",
+        ? "कृषि सेवा केंद्रों व ग्रामीण इनपुट खुदरा विक्रेताओं के लिए आधुनिक डिजिटल पॉइंट-ऑफ-सेल (POS) और उधारी जोखिम कम करने का समाधान।"
+        : "Specialized retail toolkit empowering Krishi Seva Kendras with smart invoicing, reduced merchant credit exposure, and planned direct settlement.",
       features: [
         {
           name: isHi ? "मर्चेंट ऑनबोर्डिंग व लाइसेंस सत्यापन" : "Merchant Onboarding & Licensing",

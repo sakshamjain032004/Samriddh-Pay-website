@@ -101,8 +101,8 @@ export function Footer() {
           </p>
           <p>
             {lang === "hi"
-              ? "समृद्ध पे एक प्रौद्योगिकी अवसंरचना प्लेटफॉर्म है। क्रेडिट और ऋण सेवाएं विनियमित ऋणदाता साझेदारों (बैंकों/एनबीएफसी) के माध्यम से प्रदान किए जाने हेतु लक्षित हैं, जो लागू विनियामक और संविदात्मक व्यवस्थाओं के अधीन होंगी। समृद्ध पे स्वयं बैंक या एनबीएफसी नहीं है और अपनी बैलेंस शीट से प्रत्यक्ष ऋण वितरित नहीं करता है। विनियामक कार्यान्वयन लागू आवश्यकताओं, ऋणदाता साझेदार व्यवस्थाओं और औपचारिक कानूनी/अनुपालन समीक्षा पर निर्भर करेगा।"
-              : "Samriddh Pay is a technology infrastructure platform. Credit and lending services are intended to be provided through appropriately regulated lending partners, subject to applicable regulatory and contractual arrangements. Samriddh Pay is not a banking company or NBFC and does not disburse loans on its own balance sheet. Regulatory implementation will depend on applicable requirements, regulated lending partner arrangements and formal legal/compliance review."}
+              ? "समृद्ध पे एक तकनीकी प्लेटफ़ॉर्म है, बैंक या एनबीएफसी नहीं। क्रेडिट उत्पाद, पात्रता, ऋण निर्णय, वितरण और पुनर्भुगतान लागू शर्तों तथा विनियमित ऋणदाता साझेदारों पर निर्भर होंगे। वेबसाइट पर दिखाए गए डेमो फीचर्स में प्रदर्शन डेटा का उपयोग किया जा सकता है।"
+              : "Samriddh Pay is a technology platform and is not a bank or NBFC. Credit products, eligibility, lending decisions, disbursement, and repayment are subject to applicable terms and regulated lending partners. Demonstration features shown on this website may use simulated data."}
           </p>
         </div>
 

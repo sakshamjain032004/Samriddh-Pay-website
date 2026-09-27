@@ -68,8 +68,8 @@ export default function HowItWorks() {
         ? "किसान नजदीकी सत्यापित कृषि सेवा केंद्र पर जाकर अपनी जरूरत के खाद, बीज, कीटनाशक या उपकरण चुनते हैं।"
         : "The farmer visits an authorized, geo-fenced Krishi Seva Kendra to select verified farming supplies.",
       details: isHi
-        ? ["केवल कृषि इनपुट तक सीमित (खाद, बीज)", "नकदी निकासी पूरी तरह प्रतिबंधित", "सत्यापित लाइसेंसी दुकानें"]
-        : ["Restricted to verified farm inputs", "Zero cash-out / no diversion", "Licensed retail merchant network"],
+        ? ["केवल कृषि इनपुट तक सीमित (खाद, बीज)", "बंद-लूप नियंत्रण (सीधी नकद निकासी नहीं)", "सत्यापित लाइसेंसी दुकानें"]
+        : ["Restricted to verified farm inputs", "Closed-loop controls (no cash payout)", "Licensed retail merchant network"],
       statusDesc: isHi ? "बंद-लूप कैटलॉग सुरक्षा" : "Closed-loop input protection"
     },
     {

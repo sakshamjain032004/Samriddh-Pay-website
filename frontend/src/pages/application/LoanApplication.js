@@ -60,8 +60,8 @@ export default function LoanApplication() {
             </div>
             <div className="mt-3 mx-auto max-w-xl rounded-xl bg-amber-50/90 border border-amber-200/80 px-3.5 py-2 text-xs text-amber-900 leading-snug">
               {lang === "hi"
-                ? "डेमो मोड: यह अनुभव प्रदर्शन डेटा का उपयोग करता है और किसी लाइव क्रेडिट निर्णय, ऋण स्वीकृति या वित्तीय लेनदेन का प्रतिनिधित्व नहीं करता है।"
-                : "Demo Mode: This experience uses demonstration data and does not represent a live credit decision, loan approval or financial transaction."}
+                ? "डेमो मोड: यह अनुभव प्रदर्शन डेटा का उपयोग करता है। यह वास्तविक क्रेडिट निर्णय, ऋण स्वीकृति, ऋण वितरण या वित्तीय लेनदेन का प्रतिनिधित्व नहीं करता।"
+                : "Demo Mode: This experience uses demonstration data and does not represent a live credit decision, loan approval, disbursement, or financial transaction."}
             </div>
           </div>
 

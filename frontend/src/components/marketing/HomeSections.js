@@ -112,8 +112,8 @@ export function Hero() {
             <AlertCircle className="h-4 w-4 text-amber-600 shrink-0" />
             <span>
               {isHi
-                ? "डेमो मोड: यह अनुभव प्रदर्शन डेटा का उपयोग करता है और किसी लाइव क्रेडिट निर्णय, ऋण स्वीकृति या वित्तीय लेनदेन का प्रतिनिधित्व नहीं करता है।"
-                : "Demo Mode: This experience uses demonstration data and does not represent a live credit decision, loan approval or financial transaction."}
+                ? "डेमो मोड: यह अनुभव प्रदर्शन डेटा का उपयोग करता है। यह वास्तविक क्रेडिट निर्णय, ऋण स्वीकृति, ऋण वितरण या वित्तीय लेनदेन का प्रतिनिधित्व नहीं करता।"
+                : "Demo Mode: This experience uses demonstration data and does not represent a live credit decision, loan approval, disbursement, or financial transaction."}
             </span>
           </div>
         </div>

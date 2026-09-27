@@ -151,8 +151,8 @@ export default function Investors() {
                   <span className="font-bold text-emerald-700 font-mono">25/25 Passing Tests</span>
                 </div>
                 <div className="flex items-center justify-between p-3.5 rounded-xl bg-slate-50 border border-slate-100">
-                  <span className="font-semibold text-slate-700">{isHi ? "लक्षित सीड फंडिंग:" : "Seed Grant Focus:"}</span>
-                  <span className="font-bold text-indigo-700 font-mono">₹5 Lakhs - ₹15 Lakhs (StartinUP)</span>
+                  <span className="font-semibold text-slate-700">{isHi ? "लक्षित फंडिंग आवश्यकता:" : "Target Funding Requirement:"}</span>
+                  <span className="font-bold text-indigo-700 font-mono">₹5L - ₹15L ({isHi ? "प्रस्तावित आवश्यकता" : "Planned Requirement"})</span>
                 </div>
                 <div className="flex items-center justify-between p-3.5 rounded-xl bg-slate-50 border border-slate-100">
                   <span className="font-semibold text-slate-700">{isHi ? "पायलट नेटवर्क लक्ष्य:" : "Pilot Network Target:"}</span>
@@ -214,10 +214,10 @@ export default function Investors() {
         <div>
           <div className="text-center max-w-2xl mx-auto mb-10">
             <span className="text-xs uppercase font-bold tracking-wider text-indigo-600 bg-indigo-50 px-3 py-1 rounded-full">
-              {isHi ? "अनुदान उपयोग योजना" : "Seed Grant Allocation Plan"}
+              {isHi ? "लक्षित आवंटन योजना" : "Planned Allocation Framework"}
             </span>
             <h3 className="mt-3 font-display text-2xl font-bold text-slate-900">
-              {isHi ? "सीड फंडिंग (₹5 लाख - ₹15 लाख) का नियोजित उपयोग" : "Planned Utilization of Seed Capital (₹5L - ₹15L Target)"}
+              {isHi ? "लक्षित फंडिंग (₹5 लाख - ₹15 लाख) का नियोजित आवंटन" : "Planned Allocation of Target Funding (₹5L - ₹15L Target)"}
             </h3>
             <p className="mt-2 text-sm text-slate-600">
               {isHi ? "पायलट फील्ड परिनियोजन, मर्चेंट सत्यापन और सुरक्षा अनुपालन पर केंद्रित।" : "Focused on field pilot deployment, retail POS integration, and compliance validation."}
