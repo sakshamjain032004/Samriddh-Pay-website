@@ -329,8 +329,8 @@ export default function SoilTest() {
                           onClick={() => setSelectedPkg(pkg.id)}
                           className={`relative rounded-3xl bg-white p-7 transition-all cursor-pointer flex flex-col justify-between ${
                             isSelected 
-                              ? "border-2 border-indigo-600 shadow-xl shadow-indigo-950/10 ring-2 ring-indigo-600/10 -translate-y-1" 
-                              : "border border-slate-200 hover:border-slate-300 hover:shadow-md"
+                              ? "border-2 border-indigo-600 shadow-xl shadow-indigo-950/10 ring-4 ring-indigo-600/10 -translate-y-1" 
+                              : "border-2 border-slate-200 hover:border-indigo-300 hover:shadow-md"
                           }`}
                         >
                           {pkg.popular && (
@@ -340,14 +340,33 @@ export default function SoilTest() {
                           )}
 
                           <div>
-                            <div className="flex items-center justify-between gap-2">
-                              <h3 className="font-display text-xl font-bold text-slate-900">{pkg.name}</h3>
-                              <span className={`text-[11px] font-bold px-2.5 py-0.5 rounded-full border ${pkg.badgeColor}`}>
-                                {pkg.badge}
-                              </span>
+                            {/* Card Header with Radio Indicator */}
+                            <div className="flex items-start justify-between gap-2">
+                              <div>
+                                <h3 className="font-display text-xl font-bold text-slate-900">{pkg.name}</h3>
+                                <span className={`text-[11px] font-bold px-2.5 py-0.5 rounded-full border ${pkg.badgeColor} mt-1.5 inline-block`}>
+                                  {pkg.badge}
+                                </span>
+                              </div>
+
+                              {/* Prominent Radio Selection Pill */}
+                              <div className={`flex items-center gap-1.5 px-3 py-1 rounded-full border transition-all ${
+                                isSelected 
+                                  ? "border-indigo-600 bg-indigo-50 text-indigo-700 font-bold" 
+                                  : "border-slate-200 bg-slate-50 text-slate-600 hover:border-slate-300"
+                              }`}>
+                                <div className={`flex h-4 w-4 items-center justify-center rounded-full border transition-all ${
+                                  isSelected ? "border-indigo-600 bg-indigo-600 text-white" : "border-slate-400 bg-white"
+                                }`}>
+                                  {isSelected && <Check className="h-3 w-3 stroke-[3]" />}
+                                </div>
+                                <span className="text-xs font-semibold">
+                                  {isSelected ? (isHi ? "चयनित" : "Selected") : (isHi ? "चुनें" : "Select")}
+                                </span>
+                              </div>
                             </div>
 
-                            <p className="mt-2 text-xs text-slate-500 leading-relaxed min-h-[36px]">
+                            <p className="mt-3 text-xs text-slate-500 leading-relaxed min-h-[36px]">
                               {pkg.description}
                             </p>
 
@@ -368,6 +387,7 @@ export default function SoilTest() {
                             </div>
                           </div>
 
+                          {/* Action Button on EVERY card */}
                           <div className="mt-8 pt-4 border-t border-slate-100">
                             <Button
                               type="button"
@@ -376,15 +396,15 @@ export default function SoilTest() {
                                 setSelectedPkg(pkg.id);
                                 setStep(2);
                               }}
-                              className={`w-full min-h-[44px] text-sm font-semibold rounded-xl transition-all ${
+                              className={`w-full min-h-[46px] text-sm font-bold rounded-xl transition-all shadow-sm ${
                                 isSelected 
-                                  ? "bg-indigo-600 text-white hover:bg-indigo-700 shadow-md"
-                                  : "bg-slate-100 text-slate-800 hover:bg-slate-200"
+                                  ? "bg-indigo-600 text-white hover:bg-indigo-700 shadow-indigo-600/20"
+                                  : "bg-white border-2 border-indigo-600 text-indigo-700 hover:bg-indigo-50 hover:text-indigo-800"
                               }`}
                             >
                               {isSelected 
-                                ? (isHi ? "पैकेज चुना गया (आगे बढ़ें) →" : "Continue with Selected Package →")
-                                : (isHi ? "यह पैकेज चुनें" : "Select Package")}
+                                ? (isHi ? `✓ ${pkg.name} चुना गया (आगे बढ़ें) →` : `✓ ${pkg.name} Selected (Continue) →`)
+                                : (isHi ? `यह ${pkg.name} पैकेज चुनें (${pkg.price})` : `Select ${pkg.name} (${pkg.price})`)}
                             </Button>
                           </div>
                         </div>
@@ -399,9 +419,14 @@ export default function SoilTest() {
                         <Truck className="h-6 w-6" />
                       </div>
                       <div>
-                        <h4 className="font-bold text-emerald-950 text-base">
-                          {isHi ? "मुफ़्त मिट्टी नमूना पिकअप गारंटी" : "Free Soil Sample Pickup Guarantee"}
-                        </h4>
+                        <div className="flex items-center gap-2 flex-wrap">
+                          <h4 className="font-bold text-emerald-950 text-base">
+                            {isHi ? "मुफ़्त मिट्टी नमूना पिकअप गारंटी" : "Free Soil Sample Pickup Guarantee"}
+                          </h4>
+                          <span className="text-xs font-bold text-indigo-700 bg-indigo-50 border border-indigo-200 px-2.5 py-0.5 rounded-full">
+                            {isHi ? `चयनित: ${currentPkgObj.name} (${currentPkgObj.price})` : `Selected: ${currentPkgObj.name} (${currentPkgObj.price})`}
+                          </span>
+                        </div>
                         <p className="text-xs sm:text-sm text-emerald-900/80 mt-0.5">
                           {isHi 
                             ? "कोई छिपा हुआ शुल्क नहीं। पिकअप आपके खेत/घर से पूरी तरह मुफ़्त शामिल है।"
@@ -411,9 +436,9 @@ export default function SoilTest() {
                     </div>
                     <Button 
                       onClick={() => setStep(2)}
-                      className="bg-emerald-700 hover:bg-emerald-800 text-white min-h-[44px] px-6 text-sm font-bold shadow-md whitespace-nowrap"
+                      className="bg-emerald-700 hover:bg-emerald-800 text-white min-h-[46px] px-6 text-sm font-bold shadow-md whitespace-nowrap"
                     >
-                      {isHi ? "खेत का विवरण भरें →" : "Proceed to Farm Details →"}
+                      {isHi ? `${currentPkgObj.name} के साथ आगे बढ़ें →` : `Proceed with ${currentPkgObj.name} →`}
                     </Button>
                   </div>
 
