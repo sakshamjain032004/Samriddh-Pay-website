@@ -115,20 +115,33 @@ export default function FarmerApplications() {
 
   const getStatusBadge = (status) => {
     switch (status) {
+      case "Draft":
+      case "DRAFT":
+        return { color: "bg-slate-100 text-slate-700 border-slate-200", label: isHi ? "ड्राफ्ट (Draft)" : "Draft" };
       case "Submitted":
+      case "SUBMITTED":
         return { color: "bg-blue-50 text-blue-700 border-blue-200", label: isHi ? "अनुरोध जमा (Submitted)" : "Submitted" };
       case "Under Review":
-        return { color: "bg-amber-50 text-amber-700 border-amber-200", label: isHi ? "समीक्षाधीन (Under Review)" : "Under Review" };
+      case "UNDER_REVIEW":
+        return { color: "bg-amber-50 text-amber-700 border-amber-200", label: isHi ? "समीक्षाधीन (Under Review)" : "Under Review (Pilot)" };
       case "Additional Information Required":
         return { color: "bg-orange-50 text-orange-700 border-orange-200", label: isHi ? "अतिरिक्त जानकारी आवश्यक" : "Info Required" };
       case "Indicative Eligibility Available":
-        return { color: "bg-indigo-50 text-indigo-700 border-indigo-200", label: isHi ? "संकेतात्मक पात्रता उपलब्ध" : "Indicative Available" };
+      case "INDICATIVE_ASSESSMENT":
+      case "OFFER_GENERATED":
+        return { color: "bg-indigo-50 text-indigo-700 border-indigo-200", label: isHi ? "सांकेतिक मूल्यांकन उपलब्ध" : "Indicative Assessment Available" };
       case "Partner Review":
-        return { color: "bg-purple-50 text-purple-700 border-purple-200", label: isHi ? "लेंडर पार्टनर समीक्षा" : "Partner Review" };
+      case "PARTNER_REVIEW":
+        return { color: "bg-purple-50 text-purple-700 border-purple-200", label: isHi ? "साझेदार समीक्षा (नियोजित)" : "Partner Review (Planned)" };
       case "Decision Pending":
-        return { color: "bg-slate-100 text-slate-700 border-slate-200", label: isHi ? "निर्णय लंबित" : "Decision Pending" };
+      case "DECISION_PENDING":
+        return { color: "bg-slate-100 text-slate-700 border-slate-200", label: isHi ? "निर्णय प्रतीक्षारत (पायलट)" : "Decision Pending (Pilot)" };
+      case "MERCHANT_LINKED":
+        return { color: "bg-purple-50 text-purple-700 border-purple-200", label: isHi ? "नियोजित व्यापारी मिलान (पायलट)" : "Planned Merchant Matching (Pilot)" };
       case "Completed":
-        return { color: "bg-emerald-50 text-emerald-700 border-emerald-200", label: isHi ? "पूर्ण" : "Completed" };
+      case "COMPLETED":
+      case "FULFILLED":
+        return { color: "bg-emerald-50 text-emerald-700 border-emerald-200", label: isHi ? "पूर्ण (डेमो रिकॉर्ड)" : "Completed (Demo Record)" };
       default:
         return { color: "bg-slate-100 text-slate-700 border-slate-200", label: status };
     }
@@ -226,8 +239,8 @@ export default function FarmerApplications() {
                       <div className="flex items-center gap-2">
                         <span className="text-xs font-mono font-bold text-slate-500">{app.id}</span>
                         {app.is_demo && (
-                          <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-100 text-slate-600">
-                            Demo Record
+                          <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-50 text-amber-800 border border-amber-200">
+                            {isHi ? "नमूना रिकॉर्ड (डेमो)" : "Sample Record (Demo)"}
                           </span>
                         )}
                       </div>
@@ -379,7 +392,7 @@ export default function FarmerApplications() {
                 {currentStep === 5 && (
                   <div className="space-y-3">
                     <p className="text-xs text-slate-500">
-                      {isHi ? "मृदा स्वास्थ्य जांच स्थिति (मुफ़्त पिकअप समर्थित)।" : "Soil health status (Free sample pickup linked)."}
+                      {isHi ? "मुफ़्त मिट्टी नमूना पिकअप। पिकअप की उपलब्धता सेवा क्षेत्र और पायलट संचालन पर निर्भर करती है।" : "Free Soil Sample Pickup. Pickup availability depends on the service area and pilot operations."}
                     </p>
                     <div className="p-4 bg-emerald-50 rounded-2xl border border-emerald-200 text-emerald-950 space-y-1">
                       <p className="font-bold flex items-center gap-1.5">

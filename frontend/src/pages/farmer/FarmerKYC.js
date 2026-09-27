@@ -29,35 +29,35 @@ export default function FarmerKYC() {
     {
       title: isHi ? "सरकारी पहचान पत्र (आधार कार्ड)" : "Government ID (Aadhaar Card)",
       maskedNumber: "XXXX-XXXX-8921",
-      status: isHi ? "नमूना रिकॉर्ड (सत्यापित)" : "Sample Record (Verified)",
+      status: isHi ? "नमूना रिकॉर्ड (डेमो सत्यापन)" : "Sample Record (Demo Verification)",
       type: "MANDATORY",
-      desc: isHi ? "पहचान एवं आवासीय सत्यापन हेतु" : "For identity and residential baseline verification"
+      desc: isHi ? "पहचान एवं आवासीय सत्यापन हेतु (नमूना रिकॉर्ड)" : "For identity and residential baseline verification (Sample Record)"
     },
     {
       title: isHi ? "पैन कार्ड (PAN Card)" : "PAN Card (Where Applicable)",
       maskedNumber: "ABCDE****F",
-      status: isHi ? "संलग्न (पायलट रिकॉर्ड)" : "Attached (Pilot Record)",
+      status: isHi ? "नमूना सत्यापन (डेमो)" : "Sample Verification (Demo)",
       type: "CONDITIONAL",
       desc: isHi ? "उच्च सीमा अथवा विनियमित लेंडर द्वारा आवश्यक होने पर" : "Required for higher credit limit evaluation"
     },
     {
       title: isHi ? "भू-अभिलेख (खतौनी / खसरा 248/1)" : "Land Record (Khatauni / Khasra 248/1)",
       maskedNumber: "UP-REV-2026-***104",
-      status: isHi ? "भूलेख संलग्न" : "Bhulekh Attached",
+      status: isHi ? "नमूना रिकॉर्ड (डेमो)" : "Sample Record (Demo)",
       type: "MANDATORY",
       desc: isHi ? "कृषि भूमि स्वामित्व एवं जोत का डिजिटल साक्ष्य" : "Digital proof of operational landholding"
     },
     {
       title: isHi ? "फसल व जोत साक्ष्य" : "Crop & Cultivation Proof",
       maskedNumber: "CROP-RABI-2026",
-      status: isHi ? "स्व-घोषणा दर्ज" : "Self-declared",
+      status: isHi ? "स्व-घोषणा (डेमो)" : "Self-declared (Demo)",
       type: "AGRICULTURAL",
       desc: isHi ? "वर्तमान में बोई गई गेंहू व सरसों फसल" : "Proof of active crop season"
     },
     {
       title: isHi ? "बैंक खाता साक्ष्य (कैंसिल चेक / पासबुक)" : "Bank Account Proof",
       maskedNumber: "••••••••4892 (State Bank of India)",
-      status: isHi ? "सत्यापित नमूना" : "Sample Verified",
+      status: isHi ? "नमूना सत्यापन (डेमो)" : "Sample Verification (Demo)",
       type: "CONDITIONAL",
       desc: isHi ? "प्रत्यक्ष लाभ या वाउचर मिलान हेतु" : "For direct input voucher settlement"
     }
@@ -91,20 +91,25 @@ export default function FarmerKYC() {
             </div>
           </div>
 
-          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200 shrink-0">
+          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-indigo-50 text-indigo-700 border border-indigo-200 shrink-0">
             <CheckCircle2 className="h-4 w-4" />
-            {isHi ? "डेमो स्तर: स्वीकृत" : "Sample Data Verified"}
+            {isHi ? "डेमो सत्यापन" : "Demo Verification"}
           </span>
         </div>
 
-        {/* Regulatory Disclaimer Mandatory */}
-        <div className="rounded-2xl border border-amber-200 bg-amber-50/80 p-5 text-xs text-amber-950 flex items-start gap-3">
-          <Info className="h-5 w-5 text-amber-700 shrink-0 mt-0.5" />
+        {/* Prominent Demo KYC Notice (Required by Fix #2) */}
+        <div className="rounded-2xl border border-amber-300 bg-amber-50/90 p-5 text-xs text-amber-950 flex items-start gap-3 shadow-sm">
+          <AlertTriangle className="h-5 w-5 text-amber-700 shrink-0 mt-0.5" />
           <div className="space-y-1">
             <p className="font-bold text-amber-950 text-sm">
-              {isHi ? "नियामक एवं गोपनीयता सूचना (Regulatory Notice):" : "Regulatory Notice on Required Documents:"}
+              {isHi ? "महत्वपूर्ण केवाईसी प्रकटीकरण (Demo Verification Only):" : "Important KYC Notice:"}
             </p>
-            <p className="leading-relaxed text-amber-900">
+            <p className="leading-relaxed text-amber-900 font-medium">
+              {isHi
+                ? "यह केवल डेमो सत्यापन है। किसी सरकारी संस्था, बैंक, क्रेडिट ब्यूरो या तीसरे पक्ष द्वारा वास्तविक KYC सत्यापन नहीं किया गया है।"
+                : "Demo verification only. No government, bank, credit bureau, or third-party KYC verification has been performed."}
+            </p>
+            <p className="leading-relaxed text-amber-900/80">
               {isHi
                 ? "आवश्यक दस्तावेज क्रेडिट उत्पाद और संबंधित विनियमित लेंडिंग पार्टनर (बैंक/NBFC) के आधार पर भिन्न हो सकते हैं। समृद्ध पे किसी भी वास्तविक आधार या पैन संख्या को असुरक्षित रूप से स्टोर नहीं करता है।"
                 : "Required documents may vary depending on the credit product and regulated lending partner. Sensitive document numbers are strictly masked and protected in compliance with privacy guidelines."}

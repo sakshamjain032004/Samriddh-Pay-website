@@ -53,7 +53,7 @@ class FarmerProfile(BaseModel):
     landholding_unit: Optional[str] = "Acres"
     crop_details: List[str] = Field(default_factory=lambda: ["Wheat", "Mustard"])
     
-    kyc_status: str = "SAMPLE_RECORD"  # "PENDING_VERIFICATION", "SUBMITTED", "SAMPLE_RECORD"
+    kyc_status: str = "SAMPLE_VERIFICATION"  # "PENDING_VERIFICATION", "SUBMITTED", "SAMPLE_VERIFICATION"
     profile_status: str = AccountStatus.ACTIVE.value
     created_at: str = Field(default_factory=lambda: datetime.now(timezone.utc).isoformat())
     updated_at: str = Field(default_factory=lambda: datetime.now(timezone.utc).isoformat())
@@ -74,7 +74,7 @@ class LandRecordCreate(BaseModel):
     irrigation_type: str = "Borewell / Tubewell"
     primary_crop: str = "Wheat"
     season: str = "Rabi"
-    verification_status: str = "Sample Record"  # Draft, Submitted, Under Review, Needs Correction, Sample Record
+    verification_status: str = "Sample Record (Demo)"  # Draft, Submitted, Under Review, Sample Record (Demo)
 
 
 class LandRecord(BaseModel):
@@ -93,7 +93,7 @@ class LandRecord(BaseModel):
     irrigation_type: str = "Borewell / Tubewell"
     primary_crop: str = "Wheat"
     season: str = "Rabi"
-    verification_status: str = "Sample Record"
+    verification_status: str = "Sample Record (Demo)"
     is_demo: bool = True
     created_at: str = Field(default_factory=lambda: datetime.now(timezone.utc).isoformat())
 
@@ -172,7 +172,7 @@ class FarmerApplication(BaseModel):
     crop_name: str
     land_area: float
     indicative_amount: float
-    status: str = "Submitted"  # Draft, Submitted, Under Review, Additional Information Required, Indicative Eligibility Available, Partner Review, Decision Pending, Completed, Closed
+    status: str = "Submitted"  # DRAFT, SUBMITTED, UNDER_REVIEW, INDICATIVE_ASSESSMENT, PARTNER_REVIEW, DECISION_PENDING, COMPLETED, CLOSED
     notes: Optional[str] = None
     is_demo: bool = True
     created_at: str = Field(default_factory=lambda: datetime.now(timezone.utc).isoformat())

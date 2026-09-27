@@ -205,8 +205,8 @@ export default function FarmerCrops() {
                           {crop.season} ({crop.cultivated_area} {crop.unit})
                         </span>
                         {crop.is_demo && (
-                          <span className="text-[10px] font-semibold text-slate-500 bg-slate-100 px-2 py-0.5 rounded-md">
-                            Demo Data
+                          <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-50 text-amber-800 border border-amber-200">
+                            {isHi ? "नमूना रिकॉर्ड (डेमो)" : "Sample Record (Demo)"}
                           </span>
                         )}
                       </div>

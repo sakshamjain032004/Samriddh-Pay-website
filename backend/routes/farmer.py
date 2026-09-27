@@ -468,6 +468,28 @@ async def delete_farmer_need(need_id: str, user: dict = Depends(require_role("fa
     return {"ok": True, "message": "Farm requirement removed / आवश्यकता हटाई गई"}
 
 
+# -------------------------------------------------------------------------
+# DEMO_ELIGIBILITY_RULES
+#
+# This calculation is for demonstration/pilot UX only and must not be treated
+# as production underwriting logic.
+#
+# Constraints:
+# - Does NOT connect to external credit bureaus (CIBIL/Experian).
+# - Does NOT implement a real credit scoring or underwriting model.
+# - Does NOT apply external lender rules.
+# - Does NOT guarantee, approve, sanction, or predict actual loan approvals.
+# - Samriddh Pay is a digital technology platform and does not approve loans.
+# -------------------------------------------------------------------------
+DEMO_ELIGIBILITY_RULES = {
+    "base_amount": 35000,
+    "per_acre_multiplier": 25000,
+    "min_ceiling": 45000,
+    "max_ceiling": 250000,
+    "default_acres": 2.5
+}
+
+
 # ------------------ Indicative Eligibility Assessment ------------------
 @router.get("/eligibility")
 async def get_indicative_eligibility(user: dict = Depends(require_role("farmer"))):
@@ -476,24 +498,24 @@ async def get_indicative_eligibility(user: dict = Depends(require_role("farmer")
     crop_records = await db.farmer_crops.find({"user_id": user_id}).to_list(100)
     need_records = await db.farmer_needs.find({"user_id": user_id}).to_list(100)
 
-    total_acres = sum(float(l.get("land_area", 0.0)) for l in land_records) if land_records else 2.5
+    total_acres = sum(float(l.get("land_area", 0.0)) for l in land_records) if land_records else DEMO_ELIGIBILITY_RULES["default_acres"]
     crop_count = len(crop_records) if crop_records else 2
     
-    # Deterministic calculation: base ₹35,000 + ₹25,000 per acre
-    base_indicative = 35000 + int(total_acres * 25000)
-    indicative_amount = min(max(base_indicative, 45000), 250000)
+    # Deterministic demo calculation: base ₹35,000 + ₹25,000 per acre (isolated demo logic)
+    base_indicative = DEMO_ELIGIBILITY_RULES["base_amount"] + int(total_acres * DEMO_ELIGIBILITY_RULES["per_acre_multiplier"])
+    indicative_amount = min(max(base_indicative, DEMO_ELIGIBILITY_RULES["min_ceiling"]), DEMO_ELIGIBILITY_RULES["max_ceiling"])
 
     return {
-        "status": "Indicative assessment available / संकेतात्मक मूल्यांकन उपलब्ध",
+        "status": "Demo Indicative Input Assessment Available / सांकेतिक मौसमी इनपुट मूल्यांकन उपलब्ध",
         "indicative_amount": indicative_amount,
         "indicative_amount_display": f"₹{indicative_amount:,}",
-        "assessment_type": "Deterministic Demo Assessment (Non-binding)",
+        "assessment_type": "Demo Indicative Seasonal Input Assessment (Non-binding)",
         "profile_completeness_factors": [
             {
                 "title": "Land Profile (भूमि प्रोफाइल)",
                 "status": "Completed" if land_records else "Pending",
                 "impact": "High Positive",
-                "detail": f"{total_acres} एकड़ कृषि भूमि व खसरा संख्या दर्ज।"
+                "detail": f"{total_acres} एकड़ कृषि भूमि व खसरा संख्या (नमूना रिकॉर्ड)।"
             },
             {
                 "title": "Crop Portfolio (फसल विवरण)",
@@ -505,7 +527,7 @@ async def get_indicative_eligibility(user: dict = Depends(require_role("farmer")
                 "title": "Soil Health Integration (मृदा स्वास्थ्य)",
                 "status": "Active Demo",
                 "impact": "Positive",
-                "detail": "मुफ़्त नमूना पिकअप सॉयल टेस्ट से मृदा गुणवत्ता समर्थित।"
+                "detail": "मुफ़्त मिट्टी नमूना पिकअप। पिकअप की उपलब्धता सेवा क्षेत्र और पायलट संचालन पर निर्भर करती है।"
             },
             {
                 "title": "Seasonal Inputs Requirement (मौसमी आवश्यकता)",
@@ -514,8 +536,8 @@ async def get_indicative_eligibility(user: dict = Depends(require_role("farmer")
                 "detail": f"{len(need_records)} कृषि इनपुट आवश्यकताएं दर्ज की गई हैं।"
             }
         ],
-        "disclaimer": "This is an indicative/demo assessment and is not a loan approval, sanction, guarantee, or commitment to provide credit. Credit decisioning is subject to formal verification and regulated lending partner policies.",
-        "disclaimer_hi": "यह एक संकेतात्मक/डेमो मूल्यांकन है और यह किसी भी प्रकार की लोन स्वीकृति, गारंटी या ऋण देने की प्रतिबद्धता नहीं है। अंतिम क्रेडिट निर्णय विनियमित लेंडिंग पार्टनर के सत्यापन व नियमों के अधीन है।"
+        "disclaimer": "This is a demo/indicative assessment based on sample platform rules. It is not a loan approval, sanction, credit guarantee, or commitment to provide financing. Final credit decisions, if applicable, depend on the applicable regulated lending partner, product criteria, document verification and underwriting process.",
+        "disclaimer_hi": "यह नमूना प्लेटफ़ॉर्म नियमों पर आधारित एक डेमो/सांकेतिक मूल्यांकन है। यह कोई ऋण स्वीकृति, मंज़ूरी, क्रेडिट गारंटी या वित्तपोषण प्रदान करने की प्रतिबद्धता नहीं है। अंतिम ऋण निर्णय, यदि लागू हो, संबंधित विनियमित ऋण भागीदार (बैंक/NBFC), उत्पाद मानदंडों, दस्तावेज़ सत्यापन और अंडरराइटिंग प्रक्रिया पर निर्भर करते हैं।"
     }
 
 
@@ -599,16 +621,16 @@ async def get_farmer_notifications(user: dict = Depends(require_role("farmer")))
             ),
             FarmerNotification(
                 user_id=user_id,
-                title="Free Soil Sample Pickup Available / मुफ़्त मिट्टी नमूना पिकअप",
-                message="Schedule free doorstep pickup for your farm plot 248/1 anytime this week.",
+                title="Free Soil Sample Pickup / मुफ़्त मिट्टी नमूना पिकअप",
+                message="Free Soil Sample Pickup. Pickup availability depends on the service area and pilot operations.",
                 type="UPDATE",
                 is_read=False,
                 action_url="/soil-test"
             ),
             FarmerNotification(
                 user_id=user_id,
-                title="Indicative Eligibility Available / संकेतात्मक पात्रता उपलब्ध",
-                message="Based on your 2.5 acre land and wheat crop, indicative seasonal input limit is assessed.",
+                title="Indicative Assessment Available / सांकेतिक मूल्यांकन उपलब्ध",
+                message="Based on your 2.5 acre sample land and wheat crop, indicative seasonal input limit is assessed.",
                 type="SUCCESS",
                 is_read=True,
                 action_url="#sec-eligibility"
@@ -684,20 +706,20 @@ async def get_farmer_journey_status(user: dict = Depends(require_role("farmer"))
         }
     elif not has_app:
         next_step = {
-            "title": "Check indicative eligibility & submit pilot request",
-            "title_hi": "संकेतात्मक पात्रता देखें व पायलट अनुरोध जमा करें",
-            "desc": "Review your transparent assessment and submit a seasonal inputs request.",
+            "title": "Check indicative assessment & submit pilot request",
+            "title_hi": "सांकेतिक मूल्यांकन देखें व पायलट अनुरोध जमा करें",
+            "desc": "Review your transparent demo assessment and submit a seasonal inputs request.",
             "desc_hi": "पारदर्शी मूल्यांकन की समीक्षा करें और मौसमी इनपुट अनुरोध दर्ज करें।",
-            "cta": "Check Indicative Eligibility",
-            "cta_hi": "संकेतात्मक पात्रता जांचें",
+            "cta": "Check Indicative Assessment",
+            "cta_hi": "सांकेतिक मूल्यांकन जांचें",
             "target": "#sec-eligibility"
         }
     else:
         next_step = {
-            "title": "Book a Free Soil Sample Pickup",
-            "title_hi": "मुफ़्त मिट्टी नमूना पिकअप बुक करें",
-            "desc": "Optimize fertilizer costs with a scientific NPK report and free farm gate pickup.",
-            "desc_hi": "वैज्ञानिक NPK रिपोर्ट और खेत से मुफ़्त पिकअप के साथ उर्वरक लागत कम करें।",
+            "title": "Free Soil Sample Pickup",
+            "title_hi": "मुफ़्त मिट्टी नमूना पिकअप",
+            "desc": "Free Soil Sample Pickup. Pickup availability depends on the service area and pilot operations.",
+            "desc_hi": "मुफ़्त मिट्टी नमूना पिकअप। पिकअप की उपलब्धता सेवा क्षेत्र और पायलट संचालन पर निर्भर करती है।",
             "cta": "Book Soil Test",
             "cta_hi": "सॉयल टेस्ट बुक करें",
             "target": "/soil-test"

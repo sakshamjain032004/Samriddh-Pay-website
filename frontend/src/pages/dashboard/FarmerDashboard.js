@@ -79,7 +79,7 @@ export default function FarmerDashboard() {
     farming_season: "Rabi / Kharif",
     landholding_area: 2.5,
     landholding_unit: "Acres",
-    kyc_status: "Sample Record (Verified)"
+    kyc_status: "Sample Verification (Demo)"
   });
 
   // Journey & Progress State
@@ -110,8 +110,8 @@ export default function FarmerDashboard() {
       { id: "crops", title: "Crops", title_hi: "फसलें", status: "completed", target: "/farmer/crops" },
       { id: "soil", title: "Soil Health", title_hi: "मृदा स्वास्थ्य", status: "completed", target: "/soil-test" },
       { id: "needs", title: "Farm Needs", title_hi: "कृषि आवश्यकता", status: "current", target: "/farmer/farm-needs" },
-      { id: "eligibility", title: "Indicative Eligibility", title_hi: "संकेतात्मक पात्रता", status: "current", target: "/farmer/eligibility" },
-      { id: "app", title: "Pilot Request", title_hi: "पायलट अनुरोध", status: "pending", target: "/farmer/applications" }
+      { id: "eligibility", title: "Indicative Assessment", title_hi: "सांकेतिक मूल्यांकन", status: "current", target: "/farmer/eligibility" },
+      { id: "app", title: "Pilot Input Request", title_hi: "पायलट इनपुट अनुरोध", status: "pending", target: "/farmer/applications" }
     ]
   });
 
@@ -236,8 +236,8 @@ export default function FarmerDashboard() {
     },
     {
       id: "NOTIF-02",
-      title: isHi ? "मुफ़्त मिट्टी नमूना पिकअप उपलब्ध" : "Free Soil Sample Pickup Available",
-      message: isHi ? "अपने भूखंड 248/1 के लिए मुफ़्त घर बैठे नमूना पिकअप शेड्यूल करें।" : "Schedule free doorstep pickup for your farm plot 248/1.",
+      title: isHi ? "मुफ़्त मिट्टी नमूना पिकअप" : "Free Soil Sample Pickup",
+      message: isHi ? "मुफ़्त मिट्टी नमूना पिकअप। पिकअप की उपलब्धता सेवा क्षेत्र और पायलट संचालन पर निर्भर करती है।" : "Free Soil Sample Pickup. Pickup availability depends on the service area and pilot operations.",
       type: "UPDATE",
       link: "/soil-test"
     }
@@ -321,29 +321,29 @@ export default function FarmerDashboard() {
                 {/* 4 Quick Status Badges */}
                 <div className="mt-4 flex flex-wrap items-center gap-2 text-xs">
                   <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-slate-100 text-slate-700 font-semibold border border-slate-200">
-                    <ShieldCheck className="h-3.5 w-3.5 text-emerald-600" />
-                    {isHi ? "केवाईसी: नमूना सत्यापित" : "KYC: Sample Verified"}
+                    <ShieldCheck className="h-3.5 w-3.5 text-indigo-600" />
+                    {isHi ? "केवाईसी: डेमो सत्यापन" : "KYC: Demo Verification"}
                   </span>
                   <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-slate-100 text-slate-700 font-semibold border border-slate-200">
                     <MapPin className="h-3.5 w-3.5 text-blue-600" />
-                    {isHi ? "भूमि: 2.5 एकड़ (खसरा 248/1)" : "Land: 2.5 Acres (Khasra 248/1)"}
+                    {isHi ? "भूमि: 2.5 एकड़ (खसरा 248/1) • नमूना" : "Land: 2.5 Acres (Khasra 248/1) • Demo"}
                   </span>
                   <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-slate-100 text-slate-700 font-semibold border border-slate-200">
                     <FlaskConical className="h-3.5 w-3.5 text-purple-600" />
-                    {isHi ? "मृदा स्वास्थ्य: मुफ़्त पिकअप लिंक्ड" : "Soil Health: Free Pickup Linked"}
+                    {isHi ? "मुफ़्त मिट्टी नमूना पिकअप" : "Free Soil Sample Pickup"}
                   </span>
                   <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-slate-100 text-slate-700 font-semibold border border-slate-200">
                     <Calculator className="h-3.5 w-3.5 text-indigo-600" />
-                    {isHi ? "संकेतात्मक सीमा: ₹97,500" : "Indicative Limit: ₹97,500"}
+                    {isHi ? "सांकेतिक सीमा: ₹97,500 (डेमो)" : "Indicative Limit: ₹97,500 (Demo)"}
                   </span>
                 </div>
               </div>
 
-              {/* Profile Completion Dial / Bar */}
-              <div className="bg-slate-50 p-5 rounded-2xl border border-slate-200/80 shrink-0 min-w-[240px]">
+              {/* Profile Completion Dial / Bar (Fix #6) */}
+              <div className="bg-slate-50 p-5 rounded-2xl border border-slate-200/80 shrink-0 min-w-[260px]">
                 <div className="flex items-center justify-between mb-2">
                   <span className="text-xs font-bold text-slate-700">
-                    {isHi ? "प्रोफ़ाइल पूर्णता" : "Profile Completion"}
+                    {isHi ? "किसान प्रोफ़ाइल और यात्रा पूर्णता" : "Farmer Profile & Journey Completion"}
                   </span>
                   <span className="text-sm font-extrabold text-indigo-700 font-display">
                     {journeyStatus.completion_percentage}%
@@ -356,9 +356,11 @@ export default function FarmerDashboard() {
                   />
                 </div>
                 <p className="mt-2 text-[11px] text-slate-500 leading-tight">
-                  {isHi
-                    ? "भूमि, फसल व मृदा डेटा दर्ज है। संकेतात्मक पात्रता सक्रिय है।"
-                    : "Land, crop & soil profiles completed for transparent assessment."}
+                  {journeyStatus.completion_percentage === 100
+                    ? (isHi ? "किसान यात्रा पूर्ण (Farmer journey completed)" : "Farmer journey completed")
+                    : (isHi
+                      ? "यह प्रगति आपकी प्रोफ़ाइल, कृषि विवरण और ऑनबोर्डिंग पूर्णता दर्शाती है। यह कोई ऋण स्वीकृति गारंटी नहीं है।"
+                      : "Measures profile, land & onboarding completion. Not a credit guarantee or loan approval probability.")}
                 </p>
               </div>
 
@@ -539,8 +541,8 @@ export default function FarmerDashboard() {
                       <span className="text-xs font-semibold text-slate-600">
                         खाता: {land.khata_number}
                       </span>
-                      <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-100 text-slate-600">
-                        {land.verification_status}
+                      <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-50 text-amber-800 border border-amber-200">
+                        {isHi ? "नमूना रिकॉर्ड (डेमो)" : "Sample Record (Demo)"}
                       </span>
                     </div>
                     <h4 className="text-base font-bold text-slate-900 mt-2">
@@ -591,9 +593,14 @@ export default function FarmerDashboard() {
                 {crops.map((c) => (
                   <div key={c.id} className="p-4 rounded-2xl border border-slate-100 bg-slate-50/70 hover:bg-white transition">
                     <div className="flex items-center justify-between">
-                      <span className="text-xs font-bold text-green-800 bg-green-50 border border-green-200 px-2 py-0.5 rounded-full">
-                        {c.season}
-                      </span>
+                      <div className="flex items-center gap-1.5">
+                        <span className="text-xs font-bold text-green-800 bg-green-50 border border-green-200 px-2 py-0.5 rounded-full">
+                          {c.season}
+                        </span>
+                        <span className="text-[10px] font-bold px-1.5 py-0.5 rounded bg-amber-50 text-amber-800 border border-amber-200">
+                          {isHi ? "नमूना" : "Demo"}
+                        </span>
+                      </div>
                       <span className="text-[11px] font-bold text-indigo-700">
                         {c.current_stage}
                       </span>
@@ -618,7 +625,7 @@ export default function FarmerDashboard() {
                         {isHi ? "मृदा स्वास्थ्य (Soil Health Dashboard)" : "Soil Health Dashboard"}
                       </h3>
                       <span className="inline-flex items-center gap-1 text-[10px] font-bold text-emerald-800 bg-emerald-100 px-2 py-0.5 rounded-full">
-                        <Truck className="h-3 w-3" /> Free Pickup
+                        <Truck className="h-3 w-3" /> {isHi ? "मुफ़्त पिकअप" : "Free Soil Pickup"}
                       </span>
                     </div>
                     <p className="text-xs text-slate-500">
@@ -660,11 +667,11 @@ export default function FarmerDashboard() {
                 </div>
               </div>
 
-              {/* Service Area Disclaimer */}
+              {/* Service Area Disclaimer (Fix #4) */}
               <p className="text-[11px] text-slate-500 italic">
                 {isHi
-                  ? "*पिकअप की उपलब्धता सेवा क्षेत्र और पायलट संचालन पर निर्भर करेगी। मृदा जांच रिपोर्ट आधारित उर्वरक सलाह का हिस्सा है।"
-                  : "*Pickup availability depends on the service area and pilot operations. Testing is non-binding demo."}
+                  ? "*मुफ़्त मिट्टी नमूना पिकअप। पिकअप की उपलब्धता सेवा क्षेत्र और पायलट संचालन पर निर्भर करती है।"
+                  : "*Free Soil Sample Pickup. Pickup availability depends on the service area and pilot operations."}
               </p>
             </section>
 
@@ -702,6 +709,11 @@ export default function FarmerDashboard() {
                           {item.category}
                         </span>
                         <span className="text-xs text-slate-500">{item.crop}</span>
+                        {item.is_demo && (
+                          <span className="text-[10px] font-bold px-1.5 py-0.5 rounded bg-amber-50 text-amber-800 border border-amber-200">
+                            {isHi ? "नमूना" : "Demo"}
+                          </span>
+                        )}
                       </div>
                       <h4 className="text-sm font-bold text-slate-900 mt-1">{item.product_name}</h4>
                       <p className="text-xs text-slate-500">{item.quantity} • {item.approx_requirement}</p>
@@ -726,7 +738,7 @@ export default function FarmerDashboard() {
               <div className="relative z-10 space-y-4">
                 <div>
                   <span className="text-[11px] font-bold text-indigo-200 uppercase tracking-wider">
-                    {isHi ? "संकेतात्मक मूल्यांकन (Non-binding)" : "Indicative Assessment"}
+                    {isHi ? "सांकेतिक मौसमी इनपुट मूल्यांकन (डेमो)" : "Demo Indicative Input Assessment"}
                   </span>
                   <p className="text-xs text-indigo-200 mt-1">{eligibility.status}</p>
                   <h3 className="text-4xl font-extrabold font-display text-white mt-1">
@@ -736,8 +748,8 @@ export default function FarmerDashboard() {
 
                 <p className="text-xs text-indigo-200/90 leading-relaxed border-t border-indigo-800 pt-3">
                   {isHi
-                    ? "यह एक संकेतात्मक/डेमो मूल्यांकन है और यह किसी भी प्रकार की लोन स्वीकृति, गारंटी या ऋण प्रतिबद्धता नहीं है।"
-                    : "This is an indicative/demo assessment and is not a loan approval, sanction, guarantee, or commitment to provide credit."}
+                    ? "यह नमूना प्लेटफ़ॉर्म नियमों पर आधारित एक डेमो/सांकेतिक मूल्यांकन है। यह कोई ऋण स्वीकृति, मंज़ूरी, क्रेडिट गारंटी या वित्तपोषण प्रदान करने की प्रतिबद्धता नहीं है।"
+                    : "This is a demo/indicative assessment based on sample platform rules. It is not a loan approval, sanction, credit guarantee, or commitment to provide financing."}
                 </p>
 
                 <Button
@@ -755,7 +767,7 @@ export default function FarmerDashboard() {
                 <div className="flex items-center gap-2">
                   <ShieldCheck className="h-5 w-5 text-indigo-600" />
                   <h3 className="font-bold font-display text-slate-900 text-base">
-                    {isHi ? "केवाईसी व दस्तावेज (KYC)" : "KYC & Documents"}
+                    {isHi ? "केवाईसी व दस्तावेज (डेमो सत्यापन)" : "KYC & Documents (Demo Verification)"}
                   </h3>
                 </div>
                 <Button
@@ -774,21 +786,25 @@ export default function FarmerDashboard() {
                     <Lock className="h-3.5 w-3.5 text-slate-400" />
                     <span>Aadhaar (मास्क): XXXX-XXXX-8921</span>
                   </div>
-                  <CheckCircle2 className="h-4 w-4 text-emerald-600" />
+                  <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-indigo-50 text-indigo-700 border border-indigo-200">
+                    {isHi ? "डेमो" : "Demo"}
+                  </span>
                 </div>
                 <div className="p-3 bg-slate-50 rounded-xl flex items-center justify-between">
                   <div className="flex items-center gap-2">
                     <FileText className="h-3.5 w-3.5 text-slate-400" />
                     <span>खतौनी / खसरा 248/1: संलग्न</span>
                   </div>
-                  <CheckCircle2 className="h-4 w-4 text-emerald-600" />
+                  <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-indigo-50 text-indigo-700 border border-indigo-200">
+                    {isHi ? "डेमो" : "Demo"}
+                  </span>
                 </div>
               </div>
 
               <p className="text-[11px] text-slate-500 italic">
                 {isHi
-                  ? "*आवश्यक दस्तावेज क्रेडिट उत्पाद व संबद्ध विनियमित लेंडर के अनुसार भिन्न हो सकते हैं।"
-                  : "*Required documents vary by credit product & partner."}
+                  ? "*यह केवल डेमो सत्यापन है। किसी सरकारी संस्था, बैंक, क्रेडिट ब्यूरो द्वारा वास्तविक KYC सत्यापन नहीं किया गया है।"
+                  : "*Demo verification only. No government, bank, or bureau KYC verification performed."}
               </p>
             </section>
 

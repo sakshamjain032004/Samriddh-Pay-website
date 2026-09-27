@@ -227,9 +227,16 @@ export default function FarmerNeeds() {
                   <div>
                     <div className="flex items-start justify-between gap-3 mb-4">
                       <div>
-                        <span className="text-[11px] font-bold text-indigo-700 bg-indigo-50 border border-indigo-200 px-2.5 py-0.5 rounded-full inline-block mb-1.5">
-                          {item.category}
-                        </span>
+                        <div className="flex items-center gap-2 mb-1.5 flex-wrap">
+                          <span className="text-[11px] font-bold text-indigo-700 bg-indigo-50 border border-indigo-200 px-2.5 py-0.5 rounded-full inline-block">
+                            {item.category}
+                          </span>
+                          {item.is_demo && (
+                            <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-50 text-amber-800 border border-amber-200">
+                              {isHi ? "नमूना रिकॉर्ड (डेमो)" : "Sample Record (Demo)"}
+                            </span>
+                          )}
+                        </div>
                         <h3 className="text-xl font-bold font-display text-slate-900">
                           {item.product_name}
                         </h3>

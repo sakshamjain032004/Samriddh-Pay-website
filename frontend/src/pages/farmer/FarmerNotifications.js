@@ -38,10 +38,10 @@ export default function FarmerNotifications() {
         },
         {
           id: "NOTIF-02",
-          title: isHi ? "मुफ़्त मिट्टी नमूना पिकअप उपलब्ध" : "Free Soil Sample Pickup Available",
+          title: isHi ? "मुफ़्त मिट्टी नमूना पिकअप" : "Free Soil Sample Pickup",
           message: isHi
-            ? "अपने भूखंड 248/1 के लिए इस सप्ताह किसी भी दिन मुफ़्त घर बैठे नमूना पिकअप शेड्यूल करें।"
-            : "Schedule free doorstep pickup for your farm plot 248/1 anytime this week.",
+            ? "मुफ़्त मिट्टी नमूना पिकअप। पिकअप की उपलब्धता सेवा क्षेत्र और पायलट संचालन पर निर्भर करती है।"
+            : "Free Soil Sample Pickup. Pickup availability depends on the service area and pilot operations.",
           type: "UPDATE",
           is_read: false,
           action_url: "/soil-test",

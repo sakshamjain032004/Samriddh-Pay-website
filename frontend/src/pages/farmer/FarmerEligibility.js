@@ -46,17 +46,17 @@ export default function FarmerEligibility() {
               title: isHi ? "मृदा स्वास्थ्य स्थिति" : "Soil Health Assessment",
               status: "Active Demo",
               impact: "Positive",
-              detail: isHi ? "मुफ़्त नमूना पिकअप जांच समर्थित मृदा प्रोफाइल।" : "Soil test profile linked with free doorstep sample pickup."
+              detail: isHi ? "मुफ़्त मिट्टी नमूना पिकअप। पिकअप की उपलब्धता सेवा क्षेत्र और पायलट संचालन पर निर्भर करती है।" : "Free Soil Sample Pickup. Pickup availability depends on the service area and pilot operations."
             },
             {
               title: isHi ? "मौसमी कृषि इनपुट मांग" : "Seasonal Farm Requirement",
               status: "Active",
               impact: "Direct Input Match",
-              detail: isHi ? "खाद एवं बीज मांग वाउचर मैपिंग उपलब्ध।" : "Fertilizer & seed demand mapped to indicative voucher."
+              detail: isHi ? "खाद एवं बीज मांग वाउचर मैपिंग उपलब्ध (नमूना रिकॉर्ड)।" : "Fertilizer & seed demand mapped to indicative voucher (Sample Record)."
             }
           ],
-          disclaimer: "This is an indicative/demo assessment and is not a loan approval, sanction, guarantee, or commitment to provide credit. Credit decisioning is subject to formal verification and regulated lending partner policies.",
-          disclaimer_hi: "यह एक संकेतात्मक/डेमो मूल्यांकन है और यह किसी भी प्रकार की लोन स्वीकृति, गारंटी या ऋण देने की प्रतिबद्धता नहीं है। अंतिम क्रेडिट निर्णय विनियमित लेंडिंग पार्टनर के सत्यापन व नियमों के अधीन है।"
+          disclaimer: "This is a demo/indicative assessment based on sample platform rules. It is not a loan approval, sanction, credit guarantee, or commitment to provide financing. Final credit decisions, if applicable, depend on the applicable regulated lending partner, product criteria, document verification and underwriting process.",
+          disclaimer_hi: "यह नमूना प्लेटफ़ॉर्म नियमों पर आधारित एक डेमो/सांकेतिक मूल्यांकन है। यह कोई ऋण स्वीकृति, मंज़ूरी, क्रेडिट गारंटी या वित्तपोषण प्रदान करने की प्रतिबद्धता नहीं है। अंतिम ऋण निर्णय, यदि लागू हो, संबंधित विनियमित ऋण भागीदार (बैंक/NBFC), उत्पाद मानदंडों, दस्तावेज़ सत्यापन और अंडरराइटिंग प्रक्रिया पर निर्भर करते हैं।"
         });
       } finally {
         setLoading(false);
@@ -85,24 +85,31 @@ export default function FarmerEligibility() {
             <div>
               <h1 className="text-xl sm:text-2xl font-bold font-display text-slate-900 flex items-center gap-2">
                 <Calculator className="h-6 w-6 text-indigo-600" />
-                {isHi ? "संकेतात्मक पात्रता (Indicative Assessment)" : "Indicative Eligibility Assessment"}
+                {isHi ? "सांकेतिक मौसमी इनपुट मूल्यांकन (Demo Assessment)" : "Demo Indicative Input Assessment"}
               </h1>
               <p className="text-xs sm:text-sm text-slate-500">
-                {isHi ? "भूमि, फसल व इनपुट डेटा पर आधारित पारदर्शी संकेतात्मक सीमा" : "Transparent, non-binding assessment based on land, crops & input needs"}
+                {isHi ? "नमूना प्लेटफ़ॉर्म नियमों पर आधारित पारदर्शी गैर-बाध्यकारी मूल्यांकन" : "Transparent, non-binding demo assessment based on sample platform rules"}
               </p>
             </div>
           </div>
         </div>
 
         {/* Regulatory & Non-Binding Notice */}
-        <div className="rounded-2xl border border-indigo-200 bg-indigo-50/80 p-5 text-xs text-indigo-950 flex items-start gap-3">
-          <Info className="h-5 w-5 text-indigo-700 shrink-0 mt-0.5" />
-          <div className="space-y-1">
-            <p className="font-bold text-indigo-950 text-sm">
-              {isHi ? "महत्वपूर्ण नियामक प्रकटीकरण (Non-Binding Assessment Notice):" : "Important Assessment Notice:"}
+        <div className="rounded-2xl border border-amber-300 bg-amber-50/90 p-5 text-xs text-amber-950 flex items-start gap-3 shadow-sm">
+          <AlertTriangle className="h-5 w-5 text-amber-700 shrink-0 mt-0.5" />
+          <div className="space-y-1.5">
+            <p className="font-bold text-amber-950 text-sm">
+              {isHi ? "महत्वपूर्ण प्रकटीकरण (Demo Indicative Notice):" : "Important Assessment Disclosure:"}
             </p>
-            <p className="leading-relaxed text-indigo-900">
-              {isHi ? data?.disclaimer_hi : data?.disclaimer}
+            <p className="leading-relaxed text-amber-900 font-medium">
+              {isHi
+                ? "यह नमूना प्लेटफ़ॉर्म नियमों पर आधारित एक डेमो/सांकेतिक मूल्यांकन है। यह कोई ऋण स्वीकृति, मंज़ूरी, क्रेडिट गारंटी या वित्तपोषण प्रदान करने की प्रतिबद्धता नहीं है।"
+                : "This is a demo/indicative assessment based on sample platform rules. It is not a loan approval, sanction, credit guarantee, or commitment to provide financing."}
+            </p>
+            <p className="leading-relaxed text-amber-900/90">
+              {isHi
+                ? "अंतिम ऋण निर्णय, यदि लागू हो, संबंधित विनियमित ऋण भागीदार (बैंक/NBFC), उत्पाद मानदंडों, दस्तावेज़ सत्यापन और अंडरराइटिंग प्रक्रिया पर निर्भर करते हैं।"
+                : "Final credit decisions, if applicable, depend on the applicable regulated lending partner, product criteria, document verification and underwriting process."}
             </p>
           </div>
         </div>
@@ -114,18 +121,18 @@ export default function FarmerEligibility() {
             <div>
               <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-white/10 text-indigo-200 border border-white/10 mb-3">
                 <FileCheck className="h-3.5 w-3.5 text-emerald-400" />
-                {isHi ? "संकेतात्मक मूल्यांकन स्थिति: उपलब्ध" : "Status: Indicative Assessment Available"}
+                {isHi ? "डेमो मूल्यांकन: गैर-बाध्यकारी" : "Status: Demo Indicative Assessment (Non-binding)"}
               </span>
               <p className="text-sm text-indigo-200 font-medium">
-                {isHi ? "संभावित मौसमी इनपुट सीमा (अनुमानित):" : "Indicative Seasonal Input Limit (Estimate):"}
+                {isHi ? "सांकेतिक मौसमी इनपुट मूल्यांकन (अनुमानित सीमा):" : "Indicative Seasonal Input Assessment (Estimate):"}
               </p>
               <h2 className="text-4xl sm:text-5xl font-extrabold font-display tracking-tight text-white mt-1">
                 {data?.indicative_amount_display || "₹97,500"}
               </h2>
               <p className="text-xs text-indigo-200/80 mt-2 max-w-md leading-relaxed">
                 {isHi 
-                  ? "यह राशि आपकी 2.5 एकड़ भूमि, रबी फसल आवश्यकताओं और सॉयल हेल्थ डेटा के आधार पर गणना की गई है। यह कोई स्वीकृत ऋण नहीं है।"
-                  : "Assessed based on 2.5 acre landholding, Rabi input requirements, and soil profile. Not a sanctioned loan."}
+                  ? "यह राशि आपकी 2.5 एकड़ भूमि और रबी फसल इनपुट आवश्यकताओं के आधार पर नमूना नियमों द्वारा आकलित की गई है। यह ऋण स्वीकृति नहीं है।"
+                  : "Assessed based on 2.5 acre sample landholding and seasonal input rules. Not a credit approval or loan sanction."}
               </p>
             </div>
 
@@ -151,7 +158,7 @@ export default function FarmerEligibility() {
         <div className="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200/80 shadow-sm space-y-6">
           <div>
             <h3 className="text-lg font-bold font-display text-slate-900">
-              {isHi ? "पात्रता मूल्यांकन के आधार (Transparent Breakdown)" : "How This Indicative Value Was Assessed"}
+              {isHi ? "मूल्यांकन के पारदर्शी आधार (Transparent Breakdown)" : "How This Indicative Value Was Assessed"}
             </h3>
             <p className="text-xs sm:text-sm text-slate-500 mt-0.5">
               {isHi 
@@ -185,12 +192,12 @@ export default function FarmerEligibility() {
           <ShieldAlert className="h-6 w-6 text-slate-400 shrink-0 mt-0.5" />
           <div className="text-xs text-slate-600 space-y-1">
             <h4 className="font-bold text-slate-900 text-sm">
-              {isHi ? "पारदर्शिता एवं गैर-गारंटी संकल्प" : "Zero False Claims & Transparency Commitment"}
+              {isHi ? "पारदर्शिता एवं गैर-ऋणदाता प्रकटीकरण" : "Non-Lender & Zero False Claims Disclosure"}
             </h4>
             <p className="leading-relaxed">
               {isHi
-                ? "समृद्ध पे (Samriddh Pay) कोई गैर-विनियमित ऋणदाता नहीं है और न ही बिना बैंक/एनबीएफसी मूल्यांकन के ऋण गारंटी प्रदान करता है। क्रेडिट वाउचर केवल पायलट पार्टनर ऋणदाताओं की औपचारिक सहमति व सत्यापन के बाद ही जारी हो सकते हैं।"
-                : "Samriddh Pay is a digital infrastructure platform and does not issue unregulated loans or guarantee approvals. Formal credit decisions are solely made by regulated lending institutions subject to KYC, risk evaluation, and RBI guidelines."}
+                ? "समृद्ध पे (Samriddh Pay) कोई बैंक या एनबीएफसी नहीं है और स्वयं ऋण स्वीकृत या वितरित नहीं करता है। सभी औपचारिक क्रेडिट निर्णय पूरी तरह से संबंधित विनियमित ऋणदाता साझेदारों के विवेकाधिकार, केवाईसी और औपचारिक अंडरराइटिंग प्रक्रिया पर निर्भर करते हैं।"
+                : "Samriddh Pay is a digital technology platform and not a bank or NBFC. Samriddh Pay does not approve or disburse credit. Final credit decisions rest exclusively with regulated lending partners subject to document verification and underwriting."}
             </p>
           </div>
         </div>

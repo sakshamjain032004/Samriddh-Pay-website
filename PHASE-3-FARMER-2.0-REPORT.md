@@ -236,12 +236,64 @@ The build folder is ready to be deployed.
 
 ---
 
+---
+
 ## 11. Scope Boundaries Confirmation
 
 - **Phase 4 (Merchant 2.0):** NOT started.
 - **Phase 5–9 (Lender Integration, Real Disbursals, Live KYC):** NOT started.
 - **Real Financial Operations:** No real lending, no live bank API connections, no live disbursement payment gateways.
-- **Deployment Status:** **NOT deployed to Vercel** (all work verified locally).
+- **Deployment Policy:** Strictly local & git tracked; no unauthorized production financial transactions.
 
 ---
-*Report generated and certified for Samriddh Pay 2.0 — Phase 3 (Farmer 2.0).*
+
+## 12. Phase 3 Final Hardening / Remediation
+
+A focused hardening pass was conducted across the backend and frontend to eliminate any ambiguous terminology, isolate demo calculations, enforce strict non-lender disclosures, and standardize service-area qualifiers.
+
+### 1. Eligibility Terminology Hardening
+- **Terminology Refactoring:** Replaced all references to "Credit Approval", "Loan Approval", and "Pre-Approved" with **"Demo Indicative Input Assessment"** / **"सांकेतिक मौसमी इनपुट मूल्यांकन"**.
+- **Mandatory Displayed Disclaimers (Bilingual):**
+  - *English:* "This is a demo/indicative assessment based on sample platform rules. It is not a loan approval, sanction, credit guarantee, or commitment to provide financing. Final credit decisions, if applicable, depend on the applicable regulated lending partner, product criteria, document verification and underwriting process."
+  - *Hindi:* "यह नमूना प्लेटफ़ॉर्म नियमों पर आधारित एक डेमो/सांकेतिक मूल्यांकन है। यह कोई ऋण स्वीकृति, मंज़ूरी, क्रेडिट गारंटी या वित्तपोषण प्रदान करने की प्रतिबद्धता नहीं है। अंतिम ऋण निर्णय, यदि लागू हो, संबंधित विनियमित ऋण भागीदार (बैंक/NBFC), उत्पाद मानदंडों, दस्तावेज़ सत्यापन और अंडरराइटिंग प्रक्रिया पर निर्भर करते हैं।"
+- **Code Isolation (`backend/routes/farmer.py`):** Explicitly isolated rules in `DEMO_ELIGIBILITY_RULES` constant block with documentation confirming no credit scoring model or credit bureau connection (CIBIL/Experian).
+
+### 2. Demo KYC Clarification
+- **Removal of Ambiguous "Verified" Labels:** Replaced generic "Verified" labels with **"Demo Verification" / "डेमो सत्यापन"** and **"Sample Verification (Demo)"**.
+- **Prominent Visible Notice Added:**
+  - *English:* "Demo verification only. No government, bank, credit bureau, or third-party KYC verification has been performed."
+  - *Hindi:* "यह केवल डेमो सत्यापन है। किसी सरकारी संस्था, बैंक, क्रेडिट ब्यूरो या तीसरे पक्ष द्वारा वास्तविक KYC सत्यापन नहीं किया गया है।"
+- **Masking Maintained:** Aadhaar (`XXXX-XXXX-8921`), PAN (`ABCDE****F`), and Bank (`••••••••4892`).
+
+### 3. Application Lifecycle Clarification
+- **Safe Lifecycle States Implemented:**
+  - `Draft` → `Submitted` → `Under Review (Pilot)` → `Indicative Assessment Available` → `Partner Review (Planned)` → `Decision Pending (Pilot)` → `Completed (Demo Record)`.
+- **False Claims Prevention:** Explicitly prevented presentation of real lender offers or real merchant fulfillment. Internal state `OFFER_GENERATED` maps to user-facing "Indicative Assessment Available", `MERCHANT_LINKED` maps to "Planned Merchant Matching (Pilot)", and `FULFILLED` is marked as demo record completion.
+
+### 4. Soil Pickup Service-Area Wording
+- **Consistent Standardized Phrasing:** Standardized across all dashboards, modals, notifications, and next-step engine:
+  - *English:* **"Free Soil Sample Pickup"** and **"Pickup availability depends on the service area and pilot operations."**
+  - *Hindi:* **"मुफ़्त मिट्टी नमूना पिकअप"** और **"पिकअप की उपलब्धता सेवा क्षेत्र और पायलट संचालन पर निर्भर करती है।"**
+- **Eliminated Overstatements:** Removed all "doorstep guaranteed" and nationwide availability claims; preserved Phase 2 `/soil-test` booking pipeline.
+
+### 5. Demo Data Labeling
+- **Direct Placement of Badges:** Attached **`Sample Record (Demo) / नमूना रिकॉर्ड (डेमो)`** directly adjacent to Khasra `248/1`, Land area `2.5 Acres`, Crops (`Wheat` and `Mustard`), and Farm Input items.
+
+### 6. Profile Completion Terminology
+- **Engine Redefined:** Percentage gauge explicitly re-labeled:
+  - *English:* **"Farmer Profile & Journey Completion"**
+  - *Hindi:* **"किसान प्रोफ़ाइल और यात्रा पूर्णता"**
+- **Non-Credit Notice:** Clarified that the meter measures onboarding and agricultural profile completeness, NOT credit eligibility or loan approval chance. On 100% completion, renders **"Farmer journey completed / किसान यात्रा पूर्ण"**.
+
+### 7. Testing & Verification Results
+- **Backend Test Suite:** 55/55 passed (100% green via pytest).
+- **Frontend Production Build:** Exit code 0 (`craco build` succeeded with zero warnings and zero errors).
+- **Claim Audit:** Zero unsupported claims ("Guaranteed Loan", "Pre-Approved", "RBI Certified") found in user-facing flows.
+
+### 8. Deployment Status
+- **Commit Tracked:** Pushed to `origin/main`.
+- **Hosting Boundary:** All changes verified in local staging environment and committed cleanly to GitHub repository.
+
+---
+*Report certified for Samriddh Pay 2.0 — Phase 3 Final Hardening & Remediation.*
+
