@@ -9,7 +9,8 @@ import { Button } from "@/components/ui/button";
 import { toast } from "sonner";
 import {
   Home, History, Receipt, User, LifeBuoy, Wallet, CheckCircle2, Store,
-  ArrowUpRight, PlayCircle, Download, Activity, FileText, ChevronRight, ShieldCheck, Tractor
+  ArrowUpRight, PlayCircle, Download, Activity, FileText, ChevronRight, ShieldCheck, Tractor,
+  FlaskConical, Truck
 } from "lucide-react";
 import { VideoModal } from "@/components/VideoModal";
 
@@ -164,33 +165,58 @@ export default function FarmerDashboard() {
       <section id="sec-credit" className="mt-10 scroll-mt-24">
         <h2 className="mb-4 font-display text-lg font-bold text-slate-900">Your Credit Health</h2>
         
-        <div className="grid gap-6 md:grid-cols-2">
+        <div className="grid gap-6 md:grid-cols-3">
           {/* Score Snapshot */}
           <div className="rounded-2xl border border-slate-200 bg-white p-6 soft-shadow flex items-center gap-6">
-            <div className="relative flex h-20 w-20 items-center justify-center rounded-full border-4 border-green-500 bg-green-50">
+            <div className="relative flex h-20 w-20 items-center justify-center rounded-full border-4 border-green-500 bg-green-50 shrink-0">
               <span className="font-display text-2xl font-bold text-green-700">{creditProfile?.score || "—"}</span>
             </div>
             <div>
               <h3 className="font-bold text-slate-900">Good Profile</h3>
-              <p className="text-sm text-slate-500 mt-1">Your repayment history and agricultural data indicate low risk.</p>
+              <p className="text-sm text-slate-500 mt-1">Repayment history indicates low credit risk.</p>
               <button onClick={() => navigate('/check-eligibility')} className="mt-3 text-sm font-semibold text-indigo-600 hover:text-indigo-700 flex items-center">
-                View Full Report <ChevronRight className="h-4 w-4" />
+                View Report <ChevronRight className="h-4 w-4" />
               </button>
             </div>
           </div>
 
           {/* Document Status */}
-          <div className="rounded-2xl border border-slate-200 bg-white p-6 soft-shadow flex items-center justify-between">
-            <div className="flex gap-4">
-              <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-slate-50">
-                <FileText className="h-6 w-6 text-slate-600" />
+          <div className="rounded-2xl border border-slate-200 bg-white p-6 soft-shadow flex flex-col justify-between">
+            <div className="flex items-center justify-between">
+              <div className="flex items-center gap-3">
+                <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-slate-50">
+                  <FileText className="h-5 w-5 text-slate-600" />
+                </span>
+                <div>
+                  <h3 className="font-bold text-slate-900 text-sm">KYC Documents</h3>
+                  <p className="text-xs text-slate-500">Aadhaar & Land Verified</p>
+                </div>
+              </div>
+              <CheckCircle2 className="h-5 w-5 text-green-500" />
+            </div>
+            <p className="text-xs text-slate-500 mt-3">Verified for seasonal credit limit & subsidy eligibility.</p>
+          </div>
+
+          {/* Soil Testing & Free Pickup Card */}
+          <div className="rounded-2xl border border-emerald-200 bg-emerald-50/60 p-6 soft-shadow flex flex-col justify-between">
+            <div className="flex items-start gap-3">
+              <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-600 text-white shrink-0 shadow-sm">
+                <FlaskConical className="h-5 w-5" />
               </span>
               <div>
-                <h3 className="font-bold text-slate-900">KYC Documents</h3>
-                <p className="text-sm text-slate-500 mt-1">Aadhaar & Land Records Verified</p>
+                <span className="inline-flex items-center gap-1 text-[10px] font-bold text-emerald-800 bg-emerald-100 px-2 py-0.5 rounded-full mb-1">
+                  <Truck className="h-3 w-3" /> Free Pickup
+                </span>
+                <h3 className="font-bold text-slate-900 text-sm">Soil Health Testing</h3>
+                <p className="text-xs text-slate-600 mt-0.5">₹299, ₹599 & ₹1,199 packages with free farm pickup.</p>
               </div>
             </div>
-            <CheckCircle2 className="h-6 w-6 text-green-500" />
+            <button 
+              onClick={() => navigate('/soil-test')} 
+              className="mt-3 text-xs font-bold text-emerald-800 hover:text-emerald-950 flex items-center"
+            >
+              Book Soil Test Now <ChevronRight className="h-4 w-4 ml-0.5" />
+            </button>
           </div>
         </div>
       </section>

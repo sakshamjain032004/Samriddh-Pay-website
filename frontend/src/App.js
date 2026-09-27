@@ -32,6 +32,7 @@ import EligibilityCheck from "@/pages/credit/EligibilityCheck";
 import LoanDiscovery from "@/pages/loans/LoanDiscovery";
 import LoanDetails from "@/pages/loans/LoanDetails";
 import LoanApplication from "@/pages/application/LoanApplication";
+import SoilTest from "@/pages/SoilTest";
 
 import VoiceAssistant from "@/components/VoiceAssistant";
 
@@ -66,6 +67,7 @@ function App() {
             <Route path="/loan-options" element={<LoanDiscovery />} />
             <Route path="/loan/:id" element={<LoanDetails />} />
             <Route path="/apply" element={<LoanApplication />} />
+            <Route path="/soil-test" element={<SoilTest />} />
 
             <Route path="/farmer/dashboard" element={<ProtectedRoute role="farmer"><FarmerDashboard /></ProtectedRoute>} />
             <Route path="/merchant/dashboard" element={<ProtectedRoute role="merchant"><MerchantDashboard /></ProtectedRoute>} />
