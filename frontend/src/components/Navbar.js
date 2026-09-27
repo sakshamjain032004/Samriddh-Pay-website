@@ -49,6 +49,12 @@ export function Navbar() {
           desc: isHi ? "किसान, व्यापारी व लेंडर समाधान" : "Explore stakeholder-focused solutions",
           testId: "nav-solutions",
         },
+        {
+          label: isHi ? "मिट्टी परीक्षण" : "Soil Testing",
+          to: "/soil-test",
+          desc: isHi ? "घर बैठे मुफ़्त पिकअप व वैज्ञानिक रिपोर्ट" : "Doorstep sample pickup & soil health card",
+          testId: "nav-soil-test",
+        },
       ],
     },
     {

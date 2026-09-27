@@ -59,6 +59,7 @@ export function Footer() {
                 <li><Link to="/products" className="hover:text-indigo-600 transition">{lang === "hi" ? "उत्पाद विवरण" : "Products"}</Link></li>
                 <li><Link to="/how-it-works" className="hover:text-indigo-600 transition">{lang === "hi" ? "प्रक्रिया" : "How It Works"}</Link></li>
                 <li><Link to="/solutions" className="hover:text-indigo-600 transition">{lang === "hi" ? "समाधान" : "Solutions"}</Link></li>
+                <li><Link to="/soil-test" className="hover:text-indigo-600 transition">{lang === "hi" ? "मिट्टी परीक्षण (सॉयल टेस्ट)" : "Soil Testing"}</Link></li>
                 <li><Link to="/check-eligibility" className="hover:text-indigo-600 transition">{lang === "hi" ? "पात्रता जांच" : "Check Eligibility"}</Link></li>
               </ul>
             </div>
