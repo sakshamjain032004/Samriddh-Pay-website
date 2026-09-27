@@ -201,7 +201,7 @@ export default function FarmerDashboard() {
     {
       id: "ST-DEMO-001",
       packageName: isHi ? "एडवांस्ड सॉयल एनालिसिस" : "Advanced Soil Analysis",
-      price: "₹599",
+      price: "₹1,999",
       pickupFee: "FREE (₹0)",
       pickupStatus: isHi ? "पिकअप निर्धारित" : "Pickup Scheduled",
       sampleStatus: isHi ? "नमूना जांच प्रक्रियाधीन" : "Sample In Lab",

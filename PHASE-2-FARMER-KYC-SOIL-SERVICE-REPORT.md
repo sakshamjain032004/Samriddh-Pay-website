@@ -20,16 +20,16 @@ All three testing packages include **Free Soil Sample Pickup** directly from the
 
 | Package | Testing Fee | Sample Pickup Fee | Total Payable | Key Scope & Analysis |
 | :--- | :--- | :--- | :--- | :--- |
-| **Normal** | ₹299 | **FREE (₹0)** | **₹299** | Basic soil health check (pH, EC, Organic Carbon) + digital soil report. |
-| **Advanced (Popular)** | ₹599 | **FREE (₹0)** | **₹599** | Expanded NPK + 5 micronutrients overview + crop-oriented recommendations. |
-| **Premium Accurate** | ₹1,199 | **FREE (₹0)** | **₹1,199** | Comprehensive 14+ chemical & physical parameters + fertilizer planning guidance. |
+| **Normal** | ₹799 | **FREE (₹0)** | **₹799** | Basic soil health check (pH, EC, Organic Carbon) + digital soil report. |
+| **Advanced (Popular)** | ₹1,999 | **FREE (₹0)** | **₹1,999** | Expanded NPK + 5 micronutrients overview + crop-oriented recommendations. |
+| **Premium Accurate** | ₹3,999 | **FREE (₹0)** | **₹3,999** | Comprehensive 14+ chemical & physical parameters + fertilizer planning guidance. |
 
 > **Non-Misleading Positioning:** The packages contain zero unsupported claims of "100% Accurate", "Guaranteed Yield", or "Guaranteed Crop Improvement".
 
 ---
 
 ### 3. Pickup Workflow (7-Step Journey)
-1. **Select Package (पैकेज चुनें):** Choose between Normal (₹299), Advanced (₹599), or Premium Accurate (₹1,199).
+1. **Select Package (पैकेज चुनें):** Choose between Normal (₹799), Advanced (₹1,999), or Premium Accurate (₹3,999).
 2. **Farm Details & KYC (खेत का विवरण):** Farmer name, mobile, State, District, Tehsil, Village, Gram Panchayat, and Khasra Number (`248/1`).
 3. **Choose Sample Pickup (नमूना पिकअप चुनें):** Selection of pickup location type (`Farm Gate`, `Village Residence`, or `Nearby Krishi Seva Kendra`) with 1-click `"Use Land Location"` auto-fill.
 4. **Schedule Pickup (पिकअप शेड्यूल करें):** Preferred date picker and time slot selector:
@@ -63,9 +63,9 @@ The system models 7 standardized lifecycle statuses:
 
 ### 6. Order Summary & Zero Hidden Charges
 - Explicitly presents:
-  - **Testing Fee:** ₹299 / ₹599 / ₹1,199
+  - **Testing Fee:** ₹799 / ₹1,999 / ₹3,999
   - **Sample Pickup:** FREE
-  - **Total:** ₹299 / ₹599 / ₹1,199
+  - **Total:** ₹799 / ₹1,999 / ₹3,999
   - Zero logistics charges, zero delivery charges, zero hidden administrative markups.
 - Confirmation Card shows farmer location, Khasra, selected date/time slot, and initial status (`Demo Pickup Request`).
 
