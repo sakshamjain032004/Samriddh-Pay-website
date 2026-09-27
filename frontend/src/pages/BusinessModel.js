@@ -22,9 +22,9 @@ export default function BusinessModel() {
       tag: "पार्टनर-आधारित",
       desc: "विनियमित ऋणदाता साझेदारों (बैंकों/एनबीएफसी) से डिजिटल ऑनबोर्डिंग, अंतिम-उपयोग सत्यापन और तकनीकी सेवा प्रदाता (LSP) के रूप में सुविधा शुल्क।",
       points: [
-        "आरबीआई डिजिटल लेंडिंग फ्रेमवर्क के अनुरूप",
+        "लागू डिजिटल लेंडिंग सिद्धांतों के अनुरूप",
         "सत्यापित इनपुट इनवॉइस पर ओरिजिनेशन व सर्विसिंग शुल्क",
-        "शून्य नकदी रिसाव से ऋणदाता के एनपीए नियंत्रण में सहायक"
+        "नकदी रिसाव में कमी से ऋणदाता के जोखिम नियंत्रण में सहायक"
       ]
     },
     {
@@ -35,7 +35,7 @@ export default function BusinessModel() {
       points: [
         "सब्सिडाइज्ड यूरिया/डीएपी पर 0% शुल्क (किसान हितैषी नीति)",
         "प्रमाणित कीटनाशक व बीजों की डिजिटल बिक्री पर 1.5%–2.5% ट्रेड मार्जिन",
-        "दुकानदारों के लिए उधारी जोखिम पूरी तरह समाप्त"
+        "दुकानदारों के लिए उधारी जोखिम में कमी"
       ]
     },
     {
@@ -65,11 +65,11 @@ export default function BusinessModel() {
       icon: Coins,
       title: "1. Partner-Led Lending Technology Fee (LSP)",
       tag: "Partner-Led",
-      desc: "Technology origination, profile verification, and end-use monitoring fees from regulated banking/NBFC partners under RBI LSP guidelines.",
+      desc: "Technology origination, profile verification, and end-use monitoring facilitation fees from regulated lending partners.",
       points: [
-        "Fully aligned with RBI digital lending regulations",
+        "Designed with applicable digital lending principles in mind",
         "Fee earned on verified input purchase originations",
-        "Assists lenders in drastically reducing rural credit default risks"
+        "Assists lenders in improving end-use visibility and managing credit risks"
       ]
     },
     {
@@ -80,7 +80,7 @@ export default function BusinessModel() {
       points: [
         "0% platform fee on regulated subsidized fertilizers",
         "1.5%–2.5% trade margin on specialty inputs, seeds & equipment",
-        "Merchants gain 100% elimination of unsecured credit defaults"
+        "Merchants reduce unsecured informal credit exposure"
       ]
     },
     {
@@ -143,8 +143,8 @@ export default function BusinessModel() {
         eyebrow={isHi ? "बिजनेस मॉडल" : "Business Model"} 
         title={isHi ? "टिकाऊ, पारदर्शी और साझेदारी-आधारित अर्थशास्त्र" : "A Sustainable, Partner-Led Economic Model"} 
         subtitle={isHi 
-          ? "विनियमित ऋणदाता साझेदारी, शून्य उधारी जोखिम और पारदर्शी मर्चेंट व्यापार सुविधा पर आधारित।" 
-          : "Built around regulated lender technology enablement, merchant trade empowerment, and zero cash diversion."} 
+          ? "विनियमित ऋणदाता साझेदारी, उधारी जोखिम में कमी और पारदर्शी मर्चेंट व्यापार सुविधा पर आधारित।" 
+          : "Built around regulated lender technology enablement, reduced merchant credit risk, and structured input controls."} 
       />
 
       {/* Regulatory Demarcation Banner */}

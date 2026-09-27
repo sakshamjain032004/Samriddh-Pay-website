@@ -53,10 +53,15 @@ export default function LoanApplication() {
 
           <div className="text-center mb-8">
             <h1 className="font-display text-2xl sm:text-3xl font-extrabold text-slate-900">
-              {lang === "hi" ? "डिजिटल लोन आवेदन" : "Digital Loan Application"}
+              {lang === "hi" ? "डिजिटल क्रेडिट मूल्यांकन सिमुलेशन" : "Indicative Credit Assessment"}
             </h1>
             <div className="mt-3 inline-flex items-center gap-2 rounded-full bg-indigo-50 px-3.5 py-1 text-xs font-semibold text-indigo-700 border border-indigo-100">
-              <Activity className="h-3.5 w-3.5" /> {lang === "hi" ? "सरल डिजिटल प्रक्रिया" : "DEMO SIMULATION"}
+              <Activity className="h-3.5 w-3.5 text-indigo-600" /> {lang === "hi" ? "डेमो मूल्यांकन मोड" : "DEMO SIMULATION"}
+            </div>
+            <div className="mt-3 mx-auto max-w-xl rounded-xl bg-amber-50/90 border border-amber-200/80 px-3.5 py-2 text-xs text-amber-900 leading-snug">
+              {lang === "hi"
+                ? "डेमो मोड: यह अनुभव प्रदर्शन डेटा का उपयोग करता है और किसी लाइव क्रेडिट निर्णय, ऋण स्वीकृति या वित्तीय लेनदेन का प्रतिनिधित्व नहीं करता है।"
+                : "Demo Mode: This experience uses demonstration data and does not represent a live credit decision, loan approval or financial transaction."}
             </div>
           </div>
 

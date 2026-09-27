@@ -12,7 +12,7 @@ export function AuthShell({ children, role = "farmer", tagline, image }) {
   const isHindi = lang === "hi";
 
   const badges = [
-    [ShieldCheck, isHindi ? "100% सुरक्षित भुगतान" : "Secure Payments"],
+    [ShieldCheck, isHindi ? "सुरक्षित डिजिटल भुगतान" : "Secure Digital Transactions"],
     [Zap, isHindi ? "आसान और तेज़ क्रेडिट" : "Faster & Simpler"],
     [Signal, isHindi ? "ग्रामीण भारत के लिए निर्मित" : "Built for Rural India"],
   ];
@@ -38,7 +38,7 @@ export function AuthShell({ children, role = "farmer", tagline, image }) {
               ))}
             </div>
           </div>
-          <p className="text-xs text-white/60">© {new Date().getFullYear()} Samriddh Pay — RBI LSP & GoUP StartinUP Compliant.</p>
+          <p className="text-xs text-white/60">© {new Date().getFullYear()} Samriddh Pay — Designed for alignment with applicable digital lending principles & StartinUP requirements.</p>
         </div>
       </div>
 

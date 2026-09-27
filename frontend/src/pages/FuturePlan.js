@@ -90,11 +90,11 @@ export default function FuturePlan() {
       deliverables: isHi ? [
         "कृषि सेवा केंद्र डिजिटल पॉइंट-ऑफ-सेल (POS) बिलिंग कंसोल",
         "उर्वरक/कीटनाशक सरकारी लाइसेंस सत्यापन वर्कफ़्लो",
-        "ग्राहक बहीखाता (Customer Ledger) और T+1 सेटलमेंट मॉनिटर"
+        "ग्राहक बहीखाता (Customer Ledger) और नियोजित डायरेक्ट सेटलमेंट मॉनिटर"
       ] : [
         "Krishi Seva Kendra specialized digital POS billing interface",
         "Fertilizer & agro-chemical license verification workflow",
-        "Digital customer ledger ('udhaari-free') and T+1 settlement monitor"
+        "Digital customer ledger and planned direct settlement monitor"
       ]
     },
     {
@@ -108,11 +108,11 @@ export default function FuturePlan() {
       tag: "PLANNED",
       deliverables: isHi ? [
         "मर्चेंट ऑनबोर्डिंग अनुमोदन कतार व भौतिक सत्यापन",
-        "सिस्टम-स्तरीय ऑडिट लॉग्स और सुरक्षा उल्लंघन अलर्ट",
+        "सिस्टम-स्तरीय ऑडिट ट्रांजैक्शन लॉग्स और सुरक्षा अलर्ट",
         "जिलेवार पायलट प्रदर्शन टेलीमेट्री और पोर्टफोलियो दृश्यता"
       ] : [
         "Merchant verification and physical KYC approval queue",
-        "System-wide immutable audit trail and security incident alerts",
+        "System-wide auditable transaction trail and security incident alerts",
         "District-wise pilot operations telemetry and performance console"
       ]
     },
@@ -128,11 +128,11 @@ export default function FuturePlan() {
       deliverables: isHi ? [
         "विनियमित ऋणदाता अंडरराइटिंग एपीआई (Lender Adapter Integration)",
         "गतिशील क्रेडिट सीमा और फसल मौसमी चक्र एल्गोरिदम",
-        "आरबीआई डिजिटल लेंडिंग अनुपालन रिपोर्टिंग मॉड्यूल"
+        "डिजिटल लेंडिंग सिद्धांतों के अनुरूप रिपोर्टिंग मॉड्यूल"
       ] : [
         "Regulated lending partner underwriting API adapter integration",
         "Dynamic credit limit modeling based on crop economics",
-        "RBI digital lending compliance and key fact statement (KFS) generation"
+        "Digital lending guidelines alignment and key fact statement (KFS) generation"
       ]
     },
     {

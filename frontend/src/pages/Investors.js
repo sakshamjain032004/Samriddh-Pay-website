@@ -19,20 +19,20 @@ export default function Investors() {
     {
       title: isHi ? "समस्या (The Friction)" : "The Structural Friction",
       desc: isHi 
-        ? "बुवाई के समय किसानों के पास नकदी की कमी, साहूकारों की 36%–60% दरें, और पारंपरिक नकद ऋणों में 40%+ तक गैर-कृषि उपभोग में रिसाव।" 
-        : "Severe seasonal cash deficits during sowing, 36%–60% informal moneylender rates, and unmonitored cash loan diversion."
+        ? "बुवाई के समय किसानों के पास मौसमी नकदी की कमी, अनौपचारिक साहूकारों की अत्यधिक ब्याज लागत, और अनियंत्रित नकद ऋणों में गैर-कृषि उपभोग का रिसाव।" 
+        : "Severe seasonal cash deficits during sowing, high informal borrowing costs, and unmonitored cash loan diversion."
     },
     {
       title: isHi ? "समाधान (The Solution)" : "The Closed-Loop Solution",
       desc: isHi 
-        ? "बंद-लूप स्मार्ट इनवॉइसिंग: क्रेडिट सीधे मर्चेंट के खाते में अधिकृत इनपुट खरीद पर जाता है, जिससे नकदी रिसाव 0% हो जाता है।" 
-        : "Smart Invoicing: Credit flows directly to verified Krishi Kendras against itemized agricultural supplies, eliminating diversion."
+        ? "बंद-लूप स्मार्ट इनवॉइसिंग: क्रेडिट सीधे मर्चेंट के खाते में अधिकृत इनपुट खरीद पर संरेखित होता है, जिससे नकदी रिसाव पर अंकुश लगता है।" 
+        : "Smart Invoicing: Credit flows directly to verified Krishi Kendras against itemized agricultural supplies, reducing diversion."
     },
     {
       title: isHi ? "लक्षित हितधारक (Stakeholders)" : "Target Beneficiaries",
       desc: isHi 
-        ? "उत्तर प्रदेश के छोटे व सीमांत किसान (2.3 करोड़+ आधार), 50,000+ लाइसेंसी कृषि सेवा केंद्र, और विनियमित बैंक व एनबीएफसी।" 
-        : "Smallholder farmers (<2 ha), 50,000+ registered input dealers across Uttar Pradesh, and partner regulated lending entities."
+        ? "उत्तर प्रदेश के छोटे व सीमांत किसान, लाइसेंसी कृषि सेवा केंद्र, और विनियमित बैंक व एनबीएफसी साझेदार।" 
+        : "Smallholder farmers (<2 ha), licensed agri-input retailers across Uttar Pradesh, and partner regulated lending entities."
     },
     {
       title: isHi ? "बिजनेस मॉडल (Unit Economics)" : "Partner-Led Economics",
@@ -52,12 +52,12 @@ export default function Investors() {
       desc: isHi ? "कस्टमर, मर्चेंट और एडमिन के लिए स्वतंत्र ऑथेंटिकेशन और टोकन सुरक्षा।" : "Role-based dependency injection preventing unauthorized cross-role access."
     },
     {
-      title: isHi ? "अपरिवर्तनीय ऑडिट व आईडेम्पोटेंसी" : "Immutable Audit & Idempotency",
+      title: isHi ? "ऑडिट योग्य ट्रांजैक्शन व आईडेम्पोटेंसी" : "Auditable Transaction Logs & Idempotency",
       desc: isHi ? "प्रत्येक वित्तीय और इनवॉइस इवेंट का क्रिप्टोग्राफिक व समय-अंकित ऑडिट ट्रेल।" : "Full request deduplication and tamper-evident system event logging."
     },
     {
       title: isHi ? "15 डोमेन मॉडल व टेस्ट सूट" : "15 Domain Models & 25 Tests",
-      desc: isHi ? "मजबूत डेटा स्कीमा और स्वचालित टेस्ट सूट (25/25 टेस्ट पास)।" : "Pydantic-validated models with 100% passing automated test coverage."
+      desc: isHi ? "मजबूत डेटा स्कीमा और स्वचालित टेस्ट सूट (25/25 टेस्ट पास)।" : "Pydantic-validated models with automated test suite coverage (25/25 passing)."
     }
   ];
 
@@ -101,8 +101,8 @@ export default function Investors() {
               </span>
               <h2 className="mt-4 font-display text-3xl font-extrabold text-slate-900 leading-tight">
                 {isHi 
-                  ? "उत्तर प्रदेश स्टार्टअप नीति (StartinUP) सीड फंडिंग संरेखण" 
-                  : "UP Startup Policy (StartinUP) Seed Funding Readiness"}
+                  ? "उत्तर प्रदेश स्टार्टअप नीति (StartinUP) आवश्यकताओं के अनुरूप रूपरेखा" 
+                  : "Designed for Alignment with StartinUP Policy Framework"}
               </h2>
               <p className="mt-4 text-slate-600 leading-relaxed text-sm sm:text-base">
                 {isHi 

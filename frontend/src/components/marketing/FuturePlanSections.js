@@ -486,7 +486,7 @@ export function TrustSection() {
     { title: "Secure Authentication", icon: UserCheck, desc: "Multi-factor authentication and secure digital identity." },
     { title: "Risk Monitoring", icon: Activity, desc: "Continuous monitoring for unusual patterns or anomalies." },
     { title: "Data Privacy", icon: ShieldAlert, desc: "Strict adherence to data protection and consent frameworks." },
-    { title: "Audit Trails", icon: LineChart, desc: "Transparent, immutable records of all financial transactions." }
+    { title: "Audit Trails", icon: LineChart, desc: "Transparent, auditable transaction logs of all financial transactions." }
   ];
 
   return (

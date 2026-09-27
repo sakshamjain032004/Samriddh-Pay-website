@@ -83,12 +83,12 @@ export default function HowItWorks() {
         : "Merchant generates an itemized smart invoice. Farmer reviews items and authorizes via secure OTP.",
       details: isHi
         ? ["मर्चेंट पीओएस / स्मार्ट बिलिंग", "ओटीपी आधारित दोहरी सहमति", "डिजिटल रसीद दोनों पक्षों को उपलब्ध"]
-        : ["Itemized smart bill creation", "Dual OTP confirmation", "Instant digital ledger receipts"],
+        : ["Itemized smart bill creation", "Dual OTP confirmation", "Digital ledger receipts"],
       statusDesc: isHi ? "आईडेम्पोटेंसी व ऑडिट लॉग्स सुरक्षित" : "Audit-ready transaction protocol"
     },
     {
       num: "06",
-      badge: isHi ? "नियोजित (फेज 6-7)" : "Planned (Phase 6-7)",
+      badge: isHi ? "नियोजित" : "Planned",
       badgeColor: "bg-purple-50 text-purple-700 border-purple-200",
       icon: Banknote,
       title: isHi ? "चरण 6: प्रत्यक्ष सेटलमेंट व पुनर्भुगतान" : "Step 6: Settlement & Repayment Visibility",
@@ -96,8 +96,8 @@ export default function HowItWorks() {
         ? "विनियमित बैंकिंग चैनल द्वारा दुकानदार को सीधा बैंक सेटलमेंट; किसान फसल कटाई उपरांत आसान किस्तों में भुगतान करते हैं।"
         : "Regulated rails settle directly into merchant's bank account; farmer manages harvest-linked repayments.",
       details: isHi
-        ? ["दुकानदार को सीधा बैंक ट्रांसफर (T+1)", "फसल कटाई के बाद पारदर्शी पुनर्भुगतान", "समय पर भुगतान से भविष्य में बड़ी सीमा"]
-        : ["Direct T+1 merchant settlement", "Harvest-linked farmer repayment", "Credit history builds future limits"],
+        ? ["नियोजित सीधा मर्चेंट बैंक सेटलमेंट", "फसल कटाई के बाद पारदर्शी पुनर्भुगतान", "समय पर भुगतान से भविष्य में ऋण सीमा विस्तार"]
+        : ["Planned direct merchant settlement", "Harvest-linked farmer repayment", "Credit history builds future limits"],
       statusDesc: isHi ? "विनियमित बैंकिंग एकीकरण आगामी" : "Production rails in later phase"
     }
   ];
@@ -189,8 +189,8 @@ export default function HowItWorks() {
                 </h3>
                 <p className="mt-3 text-slate-300 text-sm sm:text-base leading-relaxed">
                   {isHi
-                    ? "पारंपरिक नकद ऋण में यह तय नहीं होता कि पैसा वास्तव में खाद-बीज पर ही खर्च हुआ या नहीं। समृद्ध पे में क्रेडिट सीधे मर्चेंट के खाते में अधिकृत इनपुट इनवॉइस के विरुद्ध जाता है। इससे किसान साहूकारों के कर्जजाल से बचता है और बैंकों के एनपीए का जोखिम 2% से भी कम रहता है।"
-                    : "Unlike unmonitored cash loans that frequently divert into non-farm consumption, Samriddh Pay locks credit directly to verified agricultural supplies at authorized Krishi Kendras. Farmers receive genuine inputs, merchants get instant digital sales, and lending partners obtain 100% end-use verification."}
+                    ? "पारंपरिक नकद ऋण में यह तय नहीं होता कि पैसा वास्तव में खाद-बीज पर ही खर्च हुआ या नहीं। समृद्ध पे में क्रेडिट सीधे मर्चेंट के खाते में अधिकृत इनपुट इनवॉइस के विरुद्ध संरेखित करने हेतु डिज़ाइन किया गया है। इससे किसान अनौपचारिक कर्जजाल से बचता है और ऋणदाता को संरचित खरीद दृश्यता प्राप्त होती है।"
+                    : "Unlike unmonitored cash loans that can divert into non-farm consumption, Samriddh Pay is designed to channel credit directly to verified agricultural supplies at authorized Krishi Kendras. Farmers receive genuine inputs, merchants process structured digital sales, and lending partners benefit from structured end-use controls."}
                 </p>
               </div>
 

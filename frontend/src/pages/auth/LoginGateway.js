@@ -40,11 +40,11 @@ export default function LoginGateway() {
       title: isHindi ? "खाद-बीज विक्रेता / मर्चेंट" : "Merchant / Business",
       image: IMG.merchantStore,
       desc: isHindi
-        ? "वर्किंग कैपिटल प्राप्त करें, उधारी जोखिम शून्य करें और अपना कृषि व्यवसाय बढ़ाएं।"
-        : "Access business credit, manage working capital and grow your enterprise.",
+        ? "वर्किंग कैपिटल विकल्पों को समझें, उधारी जोखिम कम करें और अपना कृषि व्यवसाय बढ़ाएं।"
+        : "Explore working capital options, reduce credit exposure, and manage your enterprise.",
       points: isHindi
-        ? ["बिजनेस क्रेडिट प्रोफाइल", "तत्काल T+1 बैंक सेटलमेंट", "उधारी का 0% जोखिम", "दुकान की डिजिटल बिक्री"]
-        : ["Check business credit", "Working capital options", "Monitor applications", "Track growth"],
+        ? ["बिजनेस क्रेडिट प्रोफाइल", "नियोजित प्रत्यक्ष बैंक सेटलमेंट", "उधारी जोखिम में कमी", "दुकान की डिजिटल बिक्री"]
+        : ["Check business credit", "Planned direct settlement", "Reduced credit risk", "Track store growth"],
       accent: "indigo",
     },
   ];

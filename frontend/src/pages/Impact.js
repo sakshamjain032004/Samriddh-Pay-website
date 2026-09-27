@@ -38,10 +38,10 @@ export default function Impact() {
       badgeColor: "bg-emerald-50 text-emerald-700 border-emerald-200",
       targetValue: isHi ? "100 - 500 सत्यापित कृषि केंद्र" : "100 - 500 Verified Krishi Kendras",
       desc: isHi
-        ? "स्थानीय खाद-बीज विक्रेताओं को डिजिटल बिलिंग और शून्य उधारी जोखिम वाले सुरक्षित बंद-लूप नेटवर्क पर लाना।"
-        : "Enrolling licensed retail input dealers onto digital smart invoicing to eliminate informal credit defaults.",
+        ? "स्थानीय खाद-बीज विक्रेताओं को डिजिटल बिलिंग और उधारी जोखिम में कमी वाले सुरक्षित बंद-लूप नेटवर्क पर लाना।"
+        : "Enrolling licensed retail input dealers onto digital smart invoicing to reduce informal credit defaults.",
       measurement: isHi 
-        ? "मापन पद्धति: सक्रिय व्यापारी ऑनबोर्डिंग, दैनिक बिलिंग वॉल्यूम और T+1 सेटलमेंट सफलता।" 
+        ? "मापन पद्धति: सक्रिय व्यापारी ऑनबोर्डिंग, दैनिक बिलिंग वॉल्यूम और नियोजित सेटलमेंट विश्वसनीयता।" 
         : "Measurement Method: Active merchant POS transactions and direct settlement reliability."
     },
     {
@@ -50,7 +50,7 @@ export default function Impact() {
       title: isHi ? "3. कृषि खरीद सशक्तीकरण (Purchase Enablement)" : "3. Agricultural Purchase Enablement",
       badge: isHi ? "मूल्यांकन किया जाना है (To be measured)" : "To be measured",
       badgeColor: "bg-amber-50 text-amber-700 border-amber-200",
-      targetValue: isHi ? "बुवाई के समय 100% समयबद्ध इनपुट आपूर्ति" : "100% Timely Sowing Input Fulfillment",
+      targetValue: isHi ? "बुवाई के समय समयबद्ध इनपुट आपूर्ति" : "Timely Seasonal Sowing Input Fulfillment",
       desc: isHi
         ? "समय पर बीज और उर्वरक उपलब्ध होने से बुवाई में होने वाली देरी को रोकना और प्रति हेक्टेयर फसल उत्पादकता में सुधार करना।"
         : "Quantifying how timely seasonal input access prevents critical sowing delays and elevates crop harvest yields.",
@@ -64,13 +64,13 @@ export default function Impact() {
       title: isHi ? "4. डिजिटल लेनदेन दृश्यता (Transaction Visibility)" : "4. Digital Transaction Visibility & Audit",
       badge: isHi ? "पायलट लक्ष्य (Pilot Target)" : "Pilot Target",
       badgeColor: "bg-indigo-50 text-indigo-700 border-indigo-200",
-      targetValue: isHi ? "100% बंद-लूप अंतिम-उपयोग सत्यापन" : "100% End-Use Verification (0% Cash Leakage)",
+      targetValue: isHi ? "संरचित बंद-लूप अंतिम-उपयोग नियंत्रण" : "Structured End-Use Controls & Traceability",
       desc: isHi
-        ? "सभी क्रेडिट लेनदेन को प्रमाणित डिजिटल इनवॉइस से जोड़ना, ताकि नकदी रिसाव या गैर-कृषि उपभोग शून्य हो सके।"
+        ? "सभी क्रेडिट लेनदेन को प्रमाणित डिजिटल इनवॉइस से जोड़ना, ताकि नकदी रिसाव या गैर-कृषि उपभोग में कमी लाई जा सके।"
         : "Ensuring every rupee of credit maps to itemized certified farm supplies with dual-party OTP validation.",
       measurement: isHi 
         ? "मापन पद्धति: इनवॉइस-लिंक्ड चेकआउट प्रतिशत और सिस्टम ऑडिट लॉग्स की प्रामाणिकता।" 
-        : "Measurement Method: Invoice-level audit completeness and zero cash diversion rate."
+        : "Measurement Method: Invoice-level audit completeness and cash diversion reduction rate."
     },
     {
       id: "financial-inclusion",
@@ -78,10 +78,10 @@ export default function Impact() {
       title: isHi ? "5. ब्याज लागत में कमी व समावेशन (Cost Reduction)" : "5. Rural Inclusion & Interest Relief",
       badge: isHi ? "लक्षित प्रभाव (Target Impact)" : "Target Impact",
       badgeColor: "bg-purple-50 text-purple-700 border-purple-200",
-      targetValue: isHi ? "60%+ ब्याज लागत में राहत" : "60%+ Interest Cost Reduction vs Moneylenders",
+      targetValue: isHi ? "पायलट केपीआई: ब्याज लागत में महत्वपूर्ण कमी" : "Pilot KPI: Substantial Borrowing Cost Relief",
       desc: isHi
-        ? "किसानों को अनौपचारिक साहूकारों के 36%–60% वार्षिक ब्याज चक्र से मुक्त कर विनियमित संस्थागत दरों से जोड़ना।"
-        : "Transitioning rural borrowers from extortionate 36%–60% local moneylender rates to institutional financing.",
+        ? "किसानों को अनौपचारिक साहूकारों की अत्यधिक ब्याज दरों के चक्र से मुक्त कर विनियमित संस्थागत दरों से जोड़ना।"
+        : "Transitioning rural borrowers from informal credit carrying high borrowing costs to institutional financing.",
       measurement: isHi 
         ? "मापन पद्धति: किसानों द्वारा बचाई गई ब्याज राशि और औपचारिक क्रेडिट इतिहास निर्माण।" 
         : "Measurement Method: Estimated borrowing cost savings and formal credit history creation."
@@ -95,7 +95,7 @@ export default function Impact() {
         title={isHi ? "वास्तविक ग्रामीण अर्थव्यवस्था पर मापने योग्य प्रभाव" : "Measurable Impact on the Rural Economy"} 
         subtitle={isHi 
           ? "काल्पनिक दावों के स्थान पर साक्ष्य-आधारित पायलट केपीआई (KPIs) और स्पष्ट मूल्यांकन मेट्रिक्स।" 
-          : "Evidence-grounded pilot benchmarks engineered to evaluate farmer welfare, merchant resilience, and zero cash diversion."} 
+          : "Evidence-grounded pilot benchmarks engineered to evaluate farmer welfare, merchant resilience, and structured input controls."} 
       />
 
       {/* Transparency Banner */}

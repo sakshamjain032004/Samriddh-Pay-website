@@ -23,21 +23,21 @@ export default function Solutions() {
       subtitle: isHi ? "बुवाई के समय समयबद्ध व पारदर्शी वित्तीय सहायता" : "Timely, fair financing during critical sowing seasons",
       question: isHi ? "समृद्ध पे मेरे लिए क्या समस्या हल करता है?" : "What problem does Samriddh Pay solve for me?",
       problemList: isHi ? [
-        "साहूकारों की 36%–60% वार्षिक ब्याज दरों का भारी कर्जजाल।",
+        "अनौपचारिक साहूकारों की अत्यधिक ब्याज दरों का भारी कर्जजाल।",
         "बैंक शाखाओं के हफ्तों चलने वाले चक्कर और कागजी औपचारिकताएं।",
         "बुवाई के सही समय पर नकदी न होने से फसल चक्र में देरी व कम पैदावार।"
       ] : [
-        "Exploitative 36%–60% interest rates from local informal moneylenders.",
+        "Informal agricultural credit carrying high borrowing costs from local moneylenders.",
         "Weeks of paperwork delays at bank branches during narrow sowing windows.",
         "Inability to purchase quality seeds and fertilizers on time, hurting yields."
       ],
       solutionList: isHi ? [
-        "भूमि व फसल चक्र के आधार पर तत्काल डिजिटल पात्रता मूल्यांकन।",
+        "भूमि व फसल चक्र के आधार पर डिजिटल सांकेतिक पात्रता मूल्यांकन।",
         "नजदीकी सत्यापित कृषि सेवा केंद्र पर प्रमाणित खाद-बीज की सुरक्षित खरीद।",
         "फसल कटाई के बाद आसान और पारदर्शी पुनर्भुगतान की सुविधा।"
       ] : [
-        "Instant digital pre-qualification based on land and crop season.",
-        "Guaranteed access to authentic inputs at verified Krishi Seva Kendras.",
+        "Indicative credit eligibility discovery based on land and crop season.",
+        "Reliable access to authentic inputs at verified Krishi Seva Kendras.",
         "Harvest-linked, transparent repayment schedules with zero hidden charges."
       ],
       ctaText: isHi ? "अपनी पात्रता जांचें" : "Check Eligibility",
@@ -47,7 +47,7 @@ export default function Solutions() {
       id: "merchants",
       icon: Store,
       title: isHi ? "खाद-बीज विक्रेताओं के लिए (For Retail Merchants)" : "For Krishi Seva Kendras & Merchants",
-      subtitle: isHi ? "उधारी जोखिम से मुक्ति और कार्यशील पूंजी का त्वरित चक्र" : "Eliminate informal credit risk and accelerate working capital",
+      subtitle: isHi ? "उधारी जोखिम में कमी और कार्यशील पूंजी का स्पष्ट चक्र" : "Reduce informal credit risk and improve working capital",
       question: isHi ? "समृद्ध पे मेरी दुकान के लिए क्या लाभ पहुंचाता है?" : "What problem does Samriddh Pay solve for my shop?",
       problemList: isHi ? [
         "किसानों को अनौपचारिक उधारी देने पर पूंजी का महीनों तक अटकना।",
@@ -55,17 +55,17 @@ export default function Solutions() {
         "सीमित कार्यशील पूंजी के कारण सीजन में नई इन्वेंट्री खरीदने में असमर्थता।"
       ] : [
         "Unsecured informal ledger ('udhaari') freezes working capital for months.",
-        "Merchants absorb 100% of bad debt defaults from their own retail margins.",
+        "Merchants absorb informal debt defaults from their own retail margins.",
         "Trapped working capital prevents purchasing fresh inventory during peak season."
       ],
       solutionList: isHi ? [
-        "किसानों को क्रेडिट पर स्मार्ट इनवॉइस बिलिंग; उधारी का जोखिम 0%।",
-        "प्रत्येक अधिकृत बिक्री का T+1 में सीधा बैंक खाते में सुरक्षित सेटलमेंट।",
-        "डिजिटल खाता बही और सीजन में बिक्री में 25%–35% तक संभावित वृद्धि।"
+        "किसानों को क्रेडिट पर स्मार्ट इनवॉइस बिलिंग; उधारी जोखिम में कमी।",
+        "प्रत्येक अधिकृत बिक्री का नियोजित प्रत्यक्ष बैंक सेटलमेंट।",
+        "डिजिटल खाता बही और पायलट केपीआई: मर्चेंट लेनदेन में वृद्धि।"
       ] : [
-        "Smart invoice checkout sponsored by regulated partners with zero merchant credit risk.",
-        "Automated T+1 direct settlement directly into the merchant's verified bank account.",
-        "Itemized digital billing and increased customer retention during peak sowing."
+        "Smart invoice checkout designed to reduce merchant credit exposure through regulated lending flow.",
+        "Planned direct merchant settlement directly into the verified bank account, subject to partner rails.",
+        "Itemized digital billing and pilot KPI: merchant transaction growth."
       ],
       ctaText: isHi ? "मर्चेंट ऑनबोर्डिंग विवरण" : "Merchant Onboarding",
       ctaTo: "/merchant/login"
@@ -74,25 +74,25 @@ export default function Solutions() {
       id: "lenders",
       icon: Building2,
       title: isHi ? "विनियमित वित्तीय संस्थानों के लिए (For Lending Partners)" : "For Regulated Lending Partners",
-      subtitle: isHi ? "100% अंतिम-उपयोग सत्यापन और एनपीए जोखिम का समाधान" : "100% end-use verification and institutional fraud prevention",
+      subtitle: isHi ? "संरचित अंतिम-उपयोग नियंत्रण और एनपीए जोखिम प्रबंधन" : "Structured end-use controls and institutional risk management",
       question: isHi ? "समृद्ध पे बैंक या एनबीएफसी के लिए क्यों अनिवार्य है?" : "What problem does Samriddh Pay solve for lenders?",
       problemList: isHi ? [
-        "ग्रामीण नकद ऋणों में 40%+ तक नकदी का गैर-कृषि उपभोग में रिसाव।",
+        "ग्रामीण नकद ऋणों में अनियंत्रित नकदी का गैर-कृषि उपभोग में रिसाव।",
         "दूरदराज के ग्रामीण क्षेत्रों में उच्च परिचालन व ग्राहक अधिग्रहण लागत।",
         "फसल कटाई पर ऋण वसूली में पारदर्शिता और डेटा की भारी कमी।"
       ] : [
-        "High cash diversion: cash disbursed often leaks into non-farm consumption.",
+        "High cash diversion: unmonitored cash credit can divert into non-farm consumption.",
         "Prohibitive last-mile operational and physical underwriting costs in rural areas.",
         "Lack of granular, auditable transaction and repayment telemetry."
       ],
       solutionList: isHi ? [
-        "बंद-लूप स्मार्ट इनवॉइस: पैसा केवल सत्यापित कृषि इनपुट पर खर्च होता है।",
+        "बंद-लूप स्मार्ट इनवॉइस: पैसा केवल सत्यापित कृषि इनपुट पर संरेखित होता है।",
         "जियो-टैग्ड मर्चेंट नेटवर्क और दोहरी सहमति सुरक्षा (Dual-Party OTP)।",
-        "आरबीआई दिशा-निर्देशों के अनुरूप अपरिवर्तनीय ऑडिट ट्रेल और <2% लक्षित एनपीए।"
+        "डिजिटल लेंडिंग सिद्धांतों के अनुरूप ऑडिट योग्य लॉग्स; पायलट केपीआई: पोर्टफोलियो गुणवत्ता।"
       ] : [
-        "Closed-loop invoicing guarantees funds flow only to authorized farm inputs.",
+        "Closed-loop invoicing is designed to channel funds exclusively to authorized farm inputs.",
         "Geo-fenced merchant verification and dual-party authorization shield against fraud.",
-        "Tamper-evident audit logs and pilot infrastructure targeting <2% NPAs."
+        "Auditable transaction logs and pilot KPI: portfolio quality measured after field deployment."
       ],
       ctaText: isHi ? "लेंडर पार्टनरशिप चर्चा" : "Lender Partnership",
       ctaTo: "/contact"

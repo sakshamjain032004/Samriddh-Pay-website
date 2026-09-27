@@ -99,11 +99,21 @@ export function Hero() {
           <div className="mt-6 flex flex-wrap items-center gap-4 text-xs sm:text-sm text-slate-500">
             <span className="flex items-center gap-1.5 text-slate-700 font-medium">
               <ShieldCheck className="h-4 w-4 text-emerald-600" />
-              {isHi ? "100% बंद-लूप खरीद सत्यापन" : "100% Closed-Loop Input Verification"}
+              {isHi ? "संरचित बंद-लूप खरीद नियंत्रण" : "Structured Closed-Loop Input Controls"}
             </span>
             <span className="flex items-center gap-1.5 text-slate-700 font-medium">
               <Building2 className="h-4 w-4 text-indigo-600" />
               {isHi ? "विनियमित ऋणदाता साझेदारी" : "Partner-Led Regulated Credit"}
+            </span>
+          </div>
+
+          {/* Demo Mode Notice */}
+          <div className="mt-4 flex items-center gap-2 rounded-xl bg-amber-50/90 border border-amber-200/80 px-3.5 py-2 text-xs text-amber-900 leading-snug max-w-xl">
+            <AlertCircle className="h-4 w-4 text-amber-600 shrink-0" />
+            <span>
+              {isHi
+                ? "डेमो मोड: यह अनुभव प्रदर्शन डेटा का उपयोग करता है और किसी लाइव क्रेडिट निर्णय, ऋण स्वीकृति या वित्तीय लेनदेन का प्रतिनिधित्व नहीं करता है।"
+                : "Demo Mode: This experience uses demonstration data and does not represent a live credit decision, loan approval or financial transaction."}
             </span>
           </div>
         </div>
@@ -147,8 +157,8 @@ export function TrustStrip() {
   const items = [
     { 
       icon: ShieldCheck, 
-      title: isHi ? "यूपी स्टार्टअप नीति (StartinUP)" : "UP Startup Policy (StartinUP)", 
-      desc: isHi ? "सीड फंडिंग व एग्रीटेक मूल्यांकन संरेखित" : "Seed Evaluation & AgriTech Aligned" 
+      title: isHi ? "StartinUP संरेखित" : "StartinUP Aligned", 
+      desc: isHi ? "स्टार्टअप कार्यक्रम आवश्यकताओं के अनुरूप रूपरेखा" : "Designed for startup policy framework alignment" 
     },
     { 
       icon: Store, 
@@ -157,8 +167,8 @@ export function TrustStrip() {
     },
     { 
       icon: Signal, 
-      title: isHi ? "आरबीआई डिजिटल लेंडिंग अनुपालन" : "RBI Digital Lending Principles", 
-      desc: isHi ? "विनियमित ऋणदाता एवं प्रत्यक्ष प्रवाह" : "Regulated Lending Partner Integration" 
+      title: isHi ? "डिजिटल लेंडिंग सिद्धांत" : "Digital Lending Principles", 
+      desc: isHi ? "लागू डिजिटल लेंडिंग सिद्धांतों के अनुरूप" : "Designed with applicable lending principles" 
     },
     { 
       icon: Users, 
@@ -194,8 +204,8 @@ export function ProblemSection() {
   const cards = isHi ? [
     { 
       icon: Workflow, 
-      title: "साहूकारों पर निर्भरता (36%–60% ब्याज)", 
-      desc: "बुवाई के समय तत्काल नकदी न होने पर किसान अनौपचारिक साहूकारों से अत्यधिक ब्याज पर कर्ज लेने को मजबूर होते हैं।" 
+      title: "साहूकारों पर निर्भरता (अत्यधिक ब्याज लागत)", 
+      desc: "बुवाई के समय तत्काल नकदी न होने पर किसान अनौपचारिक साहूकारों से उच्च ब्याज लागत पर कर्ज लेने को मजबूर होते हैं।" 
     },
     { 
       icon: Layers, 
@@ -215,8 +225,8 @@ export function ProblemSection() {
   ] : [
     { 
       icon: Workflow, 
-      title: "Informal Moneylenders (36%–60% Rates)", 
-      desc: "Lack of quick seasonal liquidity forces smallholders into expensive local moneylender cycles during critical sowing seasons." 
+      title: "Informal Agricultural Credit", 
+      desc: "Lack of timely seasonal liquidity forces smallholders into informal credit carrying high borrowing costs during sowing windows." 
     },
     { 
       icon: Layers, 
@@ -288,13 +298,13 @@ export function SolutionSection() {
       num: "03",
       title: "बंद-लूप कृषि खरीद (Closed-Loop)",
       what: "क्रेडिट केवल सत्यापित स्मार्ट इनवॉइस के माध्यम से सीधे अधिकृत कृषि उत्पादों पर खर्च होता है।",
-      why: "नकदी रिसाव 0% हो जाता है और ऋणदाता को 100% अंतिम-उपयोग (End-Use) प्रमाण मिलता है।"
+      why: "अनियंत्रित नकद रिसाव में कमी आती है और संरचित एंड-यूज़ ट्रेसिबिलिटी सुनिश्चित होती है।"
     },
     {
       num: "04",
       title: "पारदर्शी सेटलमेंट व पुनर्भुगतान अवसंरचना",
-      what: "व्यापारियों के बैंक खाते में सीधा T+1 भुगतान और किसान के लिए फसल कटाई उपरांत स्पष्ट पुनर्भुगतान।",
-      why: "व्यापारियों की उधारी का जोखिम समाप्त होता है और गैर-निष्पादित परिसंपत्ति (NPA) दर नियंत्रित रहती है।"
+      what: "विनियमित भुगतान प्रणालियों के माध्यम से नियोजित प्रत्यक्ष मर्चेंट सेटलमेंट और पारदर्शी पुनर्भुगतान ट्रैकिंग।",
+      why: "मर्चेंट के अनौपचारिक उधारी जोखिम को कम करने और स्पष्ट क्रेडिट चक्र बनाए रखने हेतु डिज़ाइन किया गया।"
     }
   ] : [
     {
@@ -307,19 +317,19 @@ export function SolutionSection() {
       num: "02",
       title: "Verified Merchant Network",
       what: "Geo-tagged, licensed Krishi Seva Kendras integrated into a secure retail transaction ecosystem.",
-      why: "Farmers gain guaranteed access to authentic seeds, subsidized fertilizers, and fair pricing."
+      why: "Farmers gain reliable access to authentic seeds, certified fertilizers, and transparent pricing."
     },
     {
       num: "03",
       title: "Closed-Loop Agricultural Purchases",
       what: "Credit is locked strictly to smart invoices for verified farm inputs; direct cash payout is prevented.",
-      why: "Zero cash diversion ensures funds directly drive farm productivity and harvest yields."
+      why: "Structured input controls help prevent cash diversion and ensure funds directly support farming activities."
     },
     {
       num: "04",
       title: "Transparent Settlement & Repayment",
-      what: "Automated direct bank settlements for merchants and harvest-linked repayment tracking for farmers.",
-      why: "Eliminates informal merchant default risk and creates auditable transaction health for lenders."
+      what: "Planned direct merchant settlement through regulated payment rails, subject to partner integration.",
+      why: "Designed to reduce merchant credit exposure and provide auditable transaction tracking for lending partners."
     }
   ];
 
@@ -616,8 +626,8 @@ export function RoleExperienceSection() {
     : ["Eligibility Discovery", "Crop-Linked Credit Limit", "Smart Invoice Approval", "Digital Purchase Receipts", "Harvest Repayment Tracking", "Local Language Support"];
 
   const merchant = isHi
-    ? ["कृषि सेवा केंद्र बिलिंग", "डिजिटल खाद-बीज बिक्री", "T+1 सीधा बैंक सेटलमेंट", "ग्राहक खाता रजिस्टर", "उधारी जोखिम से मुक्ति", "व्यापारी डैशबोर्ड"]
-    : ["Krishi Kendra POS Billing", "Digital Input Ledger", "T+1 Direct Bank Settlement", "Customer Transaction Ledger", "Zero Informal Credit Risk", "Merchant Console"];
+    ? ["कृषि सेवा केंद्र बिलिंग", "डिजिटल खाद-बीज बिक्री", "नियोजित प्रत्यक्ष बैंक सेटलमेंट", "ग्राहक खाता रजिस्टर", "उधारी जोखिम में कमी", "व्यापारी डैशबोर्ड"]
+    : ["Krishi Kendra POS Billing", "Digital Input Ledger", "Planned Direct Settlement", "Customer Transaction Ledger", "Reduced Merchant Credit Risk", "Merchant Console"];
 
   return (
     <Section className="bg-slate-50 border-t border-slate-100">
@@ -675,14 +685,14 @@ export function RoleExperienceSection() {
                   {isHi ? "व्यापारी पोर्टल (कृषि सेवा केंद्र)" : "Merchant Portal (Krishi Seva Kendra)"}
                 </h3>
                 <p className="text-sm text-slate-500">
-                  {isHi ? "डिजिटल बिलिंग, शून्य उधारी जोखिम और सीधा बैंक ट्रांसफर" : "Smart invoicing, zero credit risk, and bank settlements"}
+                  {isHi ? "डिजिटल बिलिंग, उधारी जोखिम में कमी और नियोजित बैंक सेटलमेंट" : "Smart invoicing, reduced credit risk, and planned direct settlement"}
                 </p>
               </div>
             </div>
             <p className="mt-4 text-sm leading-relaxed text-slate-600">
               {isHi
-                ? "किसानों को स्मार्ट इनवॉइस पर क्रेडिट बिक्री करें, अपनी उधारी का जोखिम समाप्त करें और बैंक खाते में सुरक्षित T+1 सेटलमेंट प्राप्त करें।"
-                : "Create itemized smart bills, authorize credit checkouts via farmer OTP, and receive timely direct settlements."}
+                ? "किसानों को स्मार्ट इनवॉइस पर क्रेडिट बिक्री करें, अपनी उधारी जोखिम को कम करें और नियोजित प्रत्यक्ष बैंक सेटलमेंट की सुविधा पाएं।"
+                : "Create itemized smart bills, authorize credit checkouts via farmer OTP, and benefit from planned direct bank settlements."}
             </p>
             <ul className="mt-5 grid grid-cols-2 gap-2.5">
               {merchant.map((f) => (

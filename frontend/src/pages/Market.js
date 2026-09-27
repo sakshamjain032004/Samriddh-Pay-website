@@ -29,12 +29,12 @@ export default function Market() {
     { 
       icon: Store, 
       title: "कृषि इनपुट खुदरा घनत्व", 
-      desc: "उत्तर प्रदेश में 50,000+ पंजीकृत कृषि सेवा केंद्र और उर्वरक खुदरा विक्रेता, जो किसानों के पहले संपर्क बिंदु हैं।" 
+      desc: "उत्तर प्रदेश में व्यापक रूप से फैले पंजीकृत कृषि सेवा केंद्र और उर्वरक खुदरा विक्रेता, जो किसानों के प्राथमिक वाणिज्यिक संपर्क बिंदु हैं।" 
     },
     { 
       icon: ShieldCheck, 
-      title: "आरबीआई डिजिटल लेंडिंग नीति", 
-      desc: "नियामक ढांचे द्वारा विनियमित ऋणदाताओं और तकनीकी सेवा प्रदाताओं (LSP) के बीच पारदर्शी बंद-लूप साझेदारी को प्रोत्साहन।" 
+      title: "डिजिटल लेंडिंग सिद्धांत", 
+      desc: "लागू नियामक ढांचे द्वारा विनियमित ऋणदाताओं और तकनीकी प्रदाताओं के बीच पारदर्शी साझेदारी सिद्धांतों को प्रोत्साहन।" 
     },
   ] : [
     { 
@@ -50,12 +50,12 @@ export default function Market() {
     { 
       icon: Store, 
       title: "High Retail Input Density", 
-      desc: "50,000+ licensed Krishi Seva Kendras and input retailers across Uttar Pradesh acting as grassroots commerce hubs." 
+      desc: "Widespread licensed Krishi Seva Kendras and input retailers across Uttar Pradesh acting as grassroots commerce hubs." 
     },
     { 
       icon: ShieldCheck, 
-      title: "Regulatory Tailwinds (RBI LSP)", 
-      desc: "Clear guidelines fostering technology-led lending facilitation with 100% auditable end-use tracking." 
+      title: "Digital Lending Principles", 
+      desc: "Applicable principles fostering technology-led lending facilitation with structured and auditable transaction tracking." 
     },
   ];
 
@@ -118,8 +118,8 @@ export default function Market() {
               </h2>
               <p className="mt-4 text-slate-600 leading-relaxed text-sm sm:text-base">
                 {isHi 
-                  ? "कृषि जनगणना के अनुसार उत्तर प्रदेश में 2.3 करोड़ से अधिक भूमिधारक किसान परिवार हैं, जिनमें से 85% से अधिक छोटे और सीमांत किसान (2 हेक्टेयर से कम भूमि) हैं। प्रत्येक बुवाई सीजन (रबी एवं खरीफ) में बीज, डीएपी, यूरिया और कृषि-रसायनों की तत्काल खरीद के लिए नकदी की गंभीर चुनौती उत्पन्न होती है।"
-                  : "According to official Agricultural Census data, Uttar Pradesh is home to over 2.3 Crore landholding farming families, of which over 85% are small and marginal farmers (<2 hectares). During narrow sowing cycles (Kharif and Rabi), immediate liquidity constraints force reliance on high-interest informal loans or delayed sowing."}
+                  ? "उत्तर प्रदेश भारत के सबसे बड़े कृषि राज्यों में से एक है, जहाँ बहुसंख्यक आबादी छोटे और सीमांत किसानों (2 हेक्टेयर से कम भूमि) की है। प्रत्येक बुवाई सीजन (रबी एवं खरीफ) में बीज, डीएपी, यूरिया और कृषि-रसायनों की तत्काल खरीद के लिए नकदी की गंभीर चुनौती उत्पन्न होती है।"
+                  : "Uttar Pradesh represents one of India's largest agrarian states, predominantly characterized by small and marginal farmers (<2 hectares). During narrow sowing cycles (Kharif and Rabi), immediate liquidity constraints force reliance on high-cost informal credit or delayed sowing."}
               </p>
               
               <div className="mt-6 space-y-3 border-t border-slate-100 pt-6">

@@ -97,12 +97,12 @@ export function Footer() {
         {/* Regulatory Disclosure Banner */}
         <div className="mt-10 rounded-2xl bg-slate-50 border border-slate-200/80 p-5 text-xs text-slate-600 leading-relaxed">
           <p className="font-semibold text-slate-800 mb-1">
-            {lang === "hi" ? "नियामक एवं तकनीकी प्रकटीकरण (Regulatory & Product Disclaimer):" : "Regulatory & Infrastructure Notice:"}
+            {lang === "hi" ? "नियामक एवं तकनीकी प्रकटीकरण (Regulatory & Product Notice):" : "Regulatory & Infrastructure Notice:"}
           </p>
           <p>
             {lang === "hi"
-              ? "समृद्ध पे एक प्रौद्योगिकी अवसंरचना (Technology Service Provider) है, जो किसानों, सत्यापित कृषि सेवा केंद्रों और विनियमित ऋणदाता साझेदारों (बैंकों/एनबीएफसी) के बीच बंद-लूप कृषि क्रेडिट और वाणिज्य समन्वय की सुविधा प्रदान करता है। समृद्ध पे स्वयं बैंक या एनबीएफसी नहीं है और अपनी बैलेंस शीट से प्रत्यक्ष ऋण वितरित नहीं करता है। सभी क्रेडिट सुविधाएं विनियमित वित्तीय साझेदारों के अनुमोदन और आरबीआई डिजिटल लेंडिंग दिशा-निर्देशों के अधीन हैं।"
-              : "Samriddh Pay operates as a specialized financial technology service provider connecting farmers, verified agri-input retailers, and regulated lending institutions (Banks/NBFCs). Samriddh Pay is not a banking company or NBFC and does not disburse loans on its own balance sheet. All financing decisions, underwriting, and loan disbursements are governed by partner regulated financial institutions under applicable RBI digital lending guidelines."}
+              ? "समृद्ध पे एक प्रौद्योगिकी अवसंरचना प्लेटफॉर्म है। क्रेडिट और ऋण सेवाएं विनियमित ऋणदाता साझेदारों (बैंकों/एनबीएफसी) के माध्यम से प्रदान किए जाने हेतु लक्षित हैं, जो लागू विनियामक और संविदात्मक व्यवस्थाओं के अधीन होंगी। समृद्ध पे स्वयं बैंक या एनबीएफसी नहीं है और अपनी बैलेंस शीट से प्रत्यक्ष ऋण वितरित नहीं करता है। विनियामक कार्यान्वयन लागू आवश्यकताओं, ऋणदाता साझेदार व्यवस्थाओं और औपचारिक कानूनी/अनुपालन समीक्षा पर निर्भर करेगा।"
+              : "Samriddh Pay is a technology infrastructure platform. Credit and lending services are intended to be provided through appropriately regulated lending partners, subject to applicable regulatory and contractual arrangements. Samriddh Pay is not a banking company or NBFC and does not disburse loans on its own balance sheet. Regulatory implementation will depend on applicable requirements, regulated lending partner arrangements and formal legal/compliance review."}
           </p>
         </div>
 
@@ -116,7 +116,7 @@ export function Footer() {
         </div>
 
         <div className="mt-6 flex flex-col items-center justify-between gap-3 border-t border-slate-100 pt-6 sm:flex-row text-xs text-slate-500">
-          <p>© 2026 {lang === "hi" ? "समृद्ध पे" : "Samriddh Pay"}. {lang === "hi" ? "सर्वाधिकार सुरक्षित। यूपी स्टार्टअप नीति व डिजिटल इंडिया संरेखित।" : "All rights reserved. Aligned with UP Startup Policy & Digital India."}</p>
+          <p>© 2026 {lang === "hi" ? "समृद्ध पे" : "Samriddh Pay"}. {lang === "hi" ? "सर्वाधिकार सुरक्षित। लागू यूपी स्टार्टअप (StartinUP) कार्यक्रम आवश्यकताओं और डिजिटल इंडिया सिद्धांतों के संरेखण में संरचित।" : "All rights reserved. Designed for alignment with applicable StartInUP startup program requirements and Digital India principles."}</p>
           <div className="flex gap-4">
             <Link to="/about" className="hover:text-indigo-600">{lang === "hi" ? "गोपनीयता नीति" : "Privacy Policy"}</Link>
             <Link to="/about" className="hover:text-indigo-600">{lang === "hi" ? "नियम एवं शर्तें" : "Terms & Conditions"}</Link>

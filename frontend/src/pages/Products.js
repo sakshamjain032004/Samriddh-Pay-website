@@ -20,7 +20,7 @@ export default function Products() {
     {
       id: "farmer",
       title: isHi ? "किसान सूट (Farmer Product Suite)" : "Farmer Product Suite",
-      badge: isHi ? "प्रोटोटाइप लाइव" : "Current Prototype",
+      badge: isHi ? "वर्तमान डेमो" : "CURRENT DEMO",
       badgeColor: "bg-emerald-50 text-emerald-800 border-emerald-200",
       icon: Wheat,
       color: "emerald",
@@ -51,13 +51,13 @@ export default function Products() {
     {
       id: "merchant",
       title: isHi ? "व्यापारी सूट (Merchant Product Suite)" : "Merchant Product Suite",
-      badge: isHi ? "पायलट आर्किटेक्चर" : "Pilot Architecture",
+      badge: isHi ? "पायलट आर्किटेक्चर" : "PILOT ARCHITECTURE",
       badgeColor: "bg-indigo-50 text-indigo-800 border-indigo-200",
       icon: Store,
       color: "indigo",
       desc: isHi
-        ? "कृषि सेवा केंद्रों व ग्रामीण इनपुट खुदरा विक्रेताओं के लिए आधुनिक डिजिटल पॉइंट-ऑफ-सेल (POS) और उधारी-मुक्त समाधान।"
-        : "Specialized retail toolkit empowering Krishi Seva Kendras with smart invoicing, zero informal credit risk, and bank settlements.",
+        ? "कृषि सेवा केंद्रों व ग्रामीण इनपुट खुदरा विक्रेताओं के लिए आधुनिक डिजिटल पॉइंट-ऑफ-सेल (POS) और उधारी जोखिम में कमी का समाधान।"
+        : "Specialized retail toolkit empowering Krishi Seva Kendras with smart invoicing, reduced merchant credit risk, and planned direct settlement.",
       features: [
         {
           name: isHi ? "मर्चेंट ऑनबोर्डिंग व लाइसेंस सत्यापन" : "Merchant Onboarding & Licensing",
@@ -68,12 +68,12 @@ export default function Products() {
           desc: isHi ? "डिजिटल बिलिंग, आइटम-वार इनपुट प्रविष्टि और ग्राहक के ओटीपी द्वारा त्वरित अनुमोदन।" : "Itemized billing, product verification, and customer OTP authorization."
         },
         {
-          name: isHi ? "उधारी-मुक्त बहीखाता (Zero Risk Ledger)" : "Collection & Risk Ledger",
-          desc: isHi ? "पारंपरिक असुरक्षित उधारी का जोखिम समाप्त; सभी लेनदेन का पारदर्शी डिजिटल रिकॉर्ड।" : "Eliminates unsecured farmer credit risk from merchant's working capital."
+          name: isHi ? "उधारी जोखिम नियंत्रण बहीखाता" : "Collection & Risk Ledger",
+          desc: isHi ? "पारंपरिक असुरक्षित उधारी जोखिम को कम करना; सभी लेनदेन का पारदर्शी डिजिटल रिकॉर्ड।" : "Designed to reduce unsecured merchant credit exposure from working capital."
         },
         {
-          name: isHi ? "सीधा बैंक सेटलमेंट दृश्यता" : "Direct Settlement Visibility",
-          desc: isHi ? "T+1 बैंक ट्रांसफर ट्रैकिंग, दैनिक संकलन और कार्यशील पूंजी प्रबंधन।" : "Automated T+1 bank settlement tracking and daily reconciliation ledger."
+          name: isHi ? "प्रत्यक्ष बैंक सेटलमेंट दृश्यता" : "Direct Settlement Visibility",
+          desc: isHi ? "नियोजित प्रत्यक्ष बैंक ट्रांसफर ट्रैकिंग, दैनिक संकलन और कार्यशील पूंजी प्रबंधन।" : "Planned direct merchant settlement tracking and daily reconciliation ledger."
         }
       ],
       ctaText: isHi ? "व्यापारी पोर्टल देखें" : "Explore Merchant Experience",
@@ -82,13 +82,13 @@ export default function Products() {
     {
       id: "partner",
       title: isHi ? "साझेदार व लेंडर सूट (Partner & Lender Suite)" : "Partner & Lender Suite",
-      badge: isHi ? "पायलट फाउंडेशन तैयार" : "Pilot Foundation Ready",
+      badge: isHi ? "पायलट आर्किटेक्चर" : "PILOT ARCHITECTURE",
       badgeColor: "bg-purple-50 text-purple-800 border-purple-200",
       icon: Building2,
       color: "purple",
       desc: isHi
-        ? "विनियमित बैंकों व एनबीएफसी के लिए 100% अंतिम-उपयोग सत्यापन और ऑडिट-रेडी डिजिटल ऋण वितरण इंफ्रास्ट्रक्चर।"
-        : "Institutional technology rails connecting regulated lenders to rural agricultural credit with zero cash diversion.",
+        ? "विनियमित वित्तीय साझेदारों के लिए संरचित अंतिम-उपयोग नियंत्रण और ऑडिट-रेडी डिजिटल ऋण वितरण इंफ्रास्ट्रक्चर।"
+        : "Institutional technology rails designed to connect regulated lenders to agricultural credit with structured end-use controls.",
       features: [
         {
           name: isHi ? "विनियमित ऋणदाता एडेप्टर (Lender Adapter)" : "Regulated Lender Adapter API",
@@ -96,11 +96,11 @@ export default function Products() {
         },
         {
           name: isHi ? "बंद-लूप लेनदेन इंफ्रास्ट्रक्चर" : "Closed-Loop Transaction Protocol",
-          desc: isHi ? "नकद निकासी का 0% जोखिम; फंड केवल अधिकृत मर्चेंट को सत्यापित इनवॉइस पर जाता है।" : "Restricts capital disbursement exclusively to licensed input invoices."
+          desc: isHi ? "नकद रिसाव में कमी; फंड केवल अधिकृत मर्चेंट को सत्यापित इनवॉइस पर संरेखित होता है।" : "Restricts capital disbursement exclusively to licensed input invoices."
         },
         {
-          name: isHi ? "अपरिवर्तनीय ऑडिट व सुरक्षा लॉग्स" : "Immutable Audit & Idempotency Logs",
-          desc: isHi ? "आरबीआई डिजिटल लेंडिंग दिशा-निर्देशों के अनुरूप प्रत्येक इवेंट का संपूर्ण समय-अंकित रिकॉर्ड।" : "Tamper-evident system activity logging compliant with RBI guidelines."
+          name: isHi ? "ऑडिट योग्य ट्रांजैक्शन व सुरक्षा लॉग्स" : "Auditable Transaction & Idempotency Logs",
+          desc: isHi ? "लागू डिजिटल लेंडिंग सिद्धांतों के अनुरूप प्रत्येक इवेंट का समय-अंकित रिकॉर्ड।" : "Auditable system activity logging designed with applicable digital lending principles."
         },
         {
           name: isHi ? "पायलट एनालिटिक्स व पोर्टफोलियो स्वास्थ्य" : "Pilot Analytics & Portfolio Health",
