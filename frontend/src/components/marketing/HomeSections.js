@@ -39,16 +39,16 @@ export function Hero() {
           <h1 className="mt-5 font-display text-3xl sm:text-5xl lg:text-6xl font-black leading-[1.15] tracking-tight text-slate-900">
             {isHi ? (
               <>
-                किसान के लिए आसान क्रेडिट,{" "}
-                <span className="bg-gradient-to-r from-indigo-600 via-indigo-700 to-purple-700 bg-clip-text text-transparent">
-                  कृषि जरूरतों के लिए सही खरीद।
+                किसानों के लिए समर्पित कृषि समाधान,{" "}
+                <span className="bg-gradient-to-r from-emerald-600 via-indigo-600 to-indigo-700 bg-clip-text text-transparent">
+                  We’re Farming Solutions for Farmers.
                 </span>
               </>
             ) : (
               <>
-                Smarter Agricultural Credit,{" "}
-                <span className="bg-gradient-to-r from-indigo-600 via-indigo-700 to-purple-700 bg-clip-text text-transparent">
-                  Built Around the Farmer.
+                We’re Farming Solutions{" "}
+                <span className="bg-gradient-to-r from-emerald-600 via-indigo-600 to-indigo-700 bg-clip-text text-transparent">
+                  for Farmers.
                 </span>
               </>
             )}
@@ -57,8 +57,8 @@ export function Hero() {
           {/* Subtitle */}
           <p className="mt-5 max-w-xl text-base leading-relaxed text-slate-600 sm:text-lg">
             {isHi
-              ? "समृद्ध पे किसानों, सत्यापित कृषि सेवा केंद्रों और विनियमित ऋणदाता साझेदारों को एक पारदर्शी बंद-लूप नेटवर्क में जोड़ता है — जिससे बुवाई के समय खाद, बीज और उपकरणों की खरीद बिना किसी नकदी रिसाव के सुनिश्चित होती है।"
-              : "Samriddh Pay connects farmers, verified agri-retailers, and regulated lending partners into a transparent closed-loop network — ensuring seasonal inputs like seeds, fertilizers, and machinery are financed directly at the shop without cash diversion."}
+              ? "हम किसानों को विश्वसनीय कृषि-विक्रेताओं और विनियमित ऋणदाता साझेदारों से जोड़ते हैं, जिससे उन्हें आवश्यक बीज, उर्वरक और कृषि उपकरण सही समय पर आसानी से उपलब्ध हो सकें।"
+              : "We connect farmers with trusted agri-retailers and regulated lending partners, making it easier to access the seeds, fertilizers, and farm essentials they need, right when they need them."}
           </p>
 
           {/* CTAs */}

@@ -25,7 +25,7 @@ export default function LoginGateway() {
       key: "farmer",
       icon: Wheat,
       title: isHindi ? "किसान / ग्राहक" : "Farmer / Customer",
-      image: IMG.farmerPortrait,
+      image: "/assets/farmer-login-hero.jpg",
       desc: isHindi
         ? "अपनी क्रेडिट प्रोफाइल चेक करें, बीज व खाद के लिए फाइनेंसिंग खोजें और आवेदन ट्रैक करें।"
         : "Check your credit profile, discover financing options and track applications.",
@@ -38,7 +38,7 @@ export default function LoginGateway() {
       key: "merchant",
       icon: Building2,
       title: isHindi ? "खाद-बीज विक्रेता / मर्चेंट" : "Merchant / Business",
-      image: IMG.merchantStore,
+      image: "/assets/merchant-login-hero.jpg",
       desc: isHindi
         ? "वर्किंग कैपिटल विकल्पों को समझें, उधारी जोखिम कम करें और अपना कृषि व्यवसाय बढ़ाएं।"
         : "Explore working capital options, reduce credit exposure, and manage your enterprise.",

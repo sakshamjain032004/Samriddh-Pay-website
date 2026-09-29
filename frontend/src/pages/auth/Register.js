@@ -12,7 +12,7 @@ export default function Register() {
   return (
     <AuthShell
       role={role}
-      image={isFarmer ? IMG.farmerPortrait2 : IMG.merchantVeg}
+      image={isFarmer ? "/assets/farmer-login-hero.jpg" : "/assets/merchant-login-hero.jpg"}
       tagline={isFarmer ? "Join a Smarter Way to Pay." : "Take Your Business Digital."}
     >
       <RegisterForm role={role} />
