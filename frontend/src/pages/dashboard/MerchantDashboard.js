@@ -57,8 +57,39 @@ export default function MerchantDashboard() {
           estimated_inventory_value: 362400.0,
           todays_indicative_collection: 18500.0
         },
-        recent_requests: [],
-        inventory_alerts: []
+        recent_requests: [
+          {
+            id: "REQ-MR-101",
+            farmer_masked_name: "Rajesh K•••• (Farmer)",
+            product_name: "IFFCO DAP 50kg Bags",
+            quantity: "20 Bags",
+            indicative_amount: 27000.0,
+            status: "New",
+            village: "Rampur Grant",
+            created_at: "2026-09-28T09:30:00Z"
+          },
+          {
+            id: "REQ-MR-102",
+            farmer_masked_name: "Suresh P•••• (Farmer)",
+            product_name: "Certified HD-2967 Wheat Seed",
+            quantity: "10 Bags (40kg each)",
+            indicative_amount: 16000.0,
+            status: "Under Review",
+            village: "Maholi",
+            created_at: "2026-09-27T14:15:00Z"
+          }
+        ],
+        inventory_alerts: [
+          {
+            id: "PRD-SP-003",
+            product_name: "Chlorpyrifos 20% EC (1 Litre)",
+            stock_status: "Low Stock",
+            available_stock: 6,
+            min_stock_alert: 10,
+            sku: "PROT-CHL-1L",
+            unit: "1 Litre Bottle"
+          }
+        ]
       });
     } finally {
       setLoading(false);

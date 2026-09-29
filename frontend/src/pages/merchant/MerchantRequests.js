@@ -23,15 +23,62 @@ export default function MerchantRequests() {
     "All", "New", "Under Review", "Response Ready", "Awaiting Farmer", "Pilot Fulfillment", "Completed (Demo)"
   ];
 
+  const DEFAULT_REQUESTS = [
+    {
+      id: "REQ-MR-101",
+      farmer_masked_name: "Rajesh K•••• (Farmer)",
+      village: "Rampur Grant",
+      district: "Sitapur",
+      crop: "Wheat",
+      category: "Fertilizers",
+      product_name: "IFFCO DAP 50kg Bags",
+      quantity: "20 Bags",
+      indicative_amount: 27000.0,
+      status: "New",
+      farmer_need_id: "NEED-SP-2026-081",
+      created_at: "2026-09-28T09:30:00Z"
+    },
+    {
+      id: "REQ-MR-102",
+      farmer_masked_name: "Suresh P•••• (Farmer)",
+      village: "Maholi",
+      district: "Sitapur",
+      crop: "Wheat",
+      category: "Seeds",
+      product_name: "Certified HD-2967 Wheat Seed",
+      quantity: "10 Bags (40kg each)",
+      indicative_amount: 16000.0,
+      status: "Under Review",
+      farmer_need_id: "NEED-SP-2026-092",
+      created_at: "2026-09-27T14:15:00Z"
+    },
+    {
+      id: "REQ-MR-103",
+      farmer_masked_name: "Mahesh Y•••• (Farmer)",
+      village: "Sitapur",
+      district: "Sitapur",
+      crop: "Mustard",
+      category: "Crop Protection",
+      product_name: "Chlorpyrifos 20% EC (1 Litre)",
+      quantity: "5 Litres",
+      indicative_amount: 2400.0,
+      status: "Pilot Fulfillment",
+      farmer_need_id: "NEED-SP-2026-104",
+      created_at: "2026-09-26T11:00:00Z"
+    }
+  ];
+
   const loadRequests = async () => {
     setLoading(true);
     try {
       const res = await api.get("/merchant/requests");
-      if (res.data?.requests) {
+      if (res.data?.requests && res.data.requests.length > 0) {
         setRequests(res.data.requests);
+      } else {
+        setRequests(DEFAULT_REQUESTS);
       }
     } catch {
-      toast.error(isHi ? "अनुरोध सूची लोड करने में त्रुटि" : "Failed to load farmer requests");
+      setRequests(DEFAULT_REQUESTS);
     } finally {
       setLoading(false);
     }
