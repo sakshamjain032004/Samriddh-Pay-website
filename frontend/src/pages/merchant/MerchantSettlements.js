@@ -15,13 +15,51 @@ export default function MerchantSettlements() {
   const [loading, setLoading] = useState(true);
   const [disclaimer, setDisclaimer] = useState({ en: "", hi: "" });
 
+  const DEFAULT_SETTLEMENTS = [
+    {
+      id: "SETTL-DEMO-01",
+      transaction_id: "TXN-SP-2026-0925-110",
+      indicative_order_value: 42800.0,
+      indicative_merchant_amount: 42800.0,
+      status: "Pilot",
+      expected_timeline: "T+1 Morning Pilot Batch",
+      bank_mask: "•••• 4471",
+      created_at: "2026-09-28",
+      is_demo: true
+    },
+    {
+      id: "SETTL-DEMO-02",
+      transaction_id: "TXN-SP-2026-0926-204",
+      indicative_order_value: 38200.0,
+      indicative_merchant_amount: 38200.0,
+      status: "Planned",
+      expected_timeline: "T+1 Morning Pilot Batch",
+      bank_mask: "•••• 4471",
+      created_at: "2026-09-29",
+      is_demo: true
+    },
+    {
+      id: "SETTL-DEMO-03",
+      transaction_id: "TXN-SP-2026-0924-089",
+      indicative_order_value: 51600.0,
+      indicative_merchant_amount: 51600.0,
+      status: "Demo Completed",
+      expected_timeline: "Completed (Simulated Record)",
+      bank_mask: "•••• 4471",
+      created_at: "2026-09-26",
+      is_demo: true
+    }
+  ];
+
   useEffect(() => {
     async function loadSettlements() {
       setLoading(true);
       try {
         const res = await api.get("/merchant/settlements");
-        if (res.data?.settlements) {
+        if (res.data?.settlements && res.data.settlements.length > 0) {
           setSettlements(res.data.settlements);
+        } else {
+          setSettlements(DEFAULT_SETTLEMENTS);
         }
         if (res.data?.disclaimer_en) {
           setDisclaimer({
@@ -30,12 +68,13 @@ export default function MerchantSettlements() {
           });
         }
       } catch {
-        // fallback
+        setSettlements(DEFAULT_SETTLEMENTS);
       } finally {
         setLoading(false);
       }
     }
     loadSettlements();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   const totalCompleted = settlements

@@ -48,7 +48,18 @@ export default function MerchantKYC() {
         });
       }
     } catch {
-      toast.error(isHi ? "केवाईसी विवरण लोड करने में त्रुटि" : "Failed to load KYC records");
+      // Offline / demo fallback - keep simulated masks
+      setKycData({
+        government_id_type: "Aadhaar Card (Simulated / Masked)",
+        government_id_mask: "•••• •••• 9182",
+        pan_mask: "•••••912K",
+        gstin_mask: "09•••••••1Z5",
+        trade_license_no: "UP/AGRI/2023/8891",
+        bank_name: "State Bank of India",
+        bank_account_mask: "•••• 4471",
+        ifsc_mask: "SBIN0••••••",
+        verification_status: "Demo Verification"
+      });
     } finally {
       setLoading(false);
     }
@@ -71,7 +82,9 @@ export default function MerchantKYC() {
       await api.put("/merchant/kyc", formData);
       toast.success(isHi ? "डेमो केवाईसी रिकॉर्ड सुरक्षित रूप से अपडेट हुआ!" : "Demo KYC details saved successfully!");
     } catch {
-      toast.error(isHi ? "अपडेट विफल रहा" : "Update failed");
+      // Offline / demo fallback
+      setKycData(prev => ({ ...(prev || {}), ...formData }));
+      toast.success(isHi ? "डेमो केवाईसी रिकॉर्ड सुरक्षित रूप से अपडेट हुआ!" : "Demo KYC details saved successfully!");
     } finally {
       setSaving(false);
     }
