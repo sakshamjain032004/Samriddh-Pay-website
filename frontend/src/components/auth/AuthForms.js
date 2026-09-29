@@ -80,24 +80,18 @@ export function LoginForm({ role }) {
       <p className="mt-2 text-sm sm:text-base text-slate-500 leading-normal">
         {isFarmer
           ? isHindi
-            ? "अपने समृद्ध पे अकाउंट में प्रवेश करें और अपनी किसान यात्रा प्रबंधित करें।"
-            : "Access your Samriddh Pay account and manage your farm journey."
+            ? "अपने समृद्ध पे अकाउंट में प्रवेश करें और अपनी यात्रा जारी रखें।"
+            : "Access your Samriddh Pay account and continue your journey."
           : isHindi
-          ? "अपने समृद्ध पे अकाउंट में प्रवेश करें और अपना बिज़नेस वर्कस्पेस प्रबंधित करें।"
-          : "Access your Samriddh Pay account and manage your business workspace."}
+          ? "अपने बिज़नेस वर्कस्पेस में प्रवेश करें और अपनी दुकान प्रबंधित करें।"
+          : "Access your business workspace and manage your store."}
       </p>
 
       {/* Main Authentication Form */}
       <form onSubmit={submit} className="mt-7 space-y-4 sm:space-y-4.5" data-testid={`${role}-login-form`}>
         <div>
           <Label htmlFor="ident" className="text-xs sm:text-sm font-semibold text-slate-700">
-            {isFarmer
-              ? isHindi
-                ? "मोबाइल नंबर"
-                : "Mobile Number"
-              : isHindi
-              ? "मोबाइल नंबर या ईमेल"
-              : "Mobile Number / Email"}
+            {isHindi ? "मोबाइल नंबर" : "Mobile Number"}
           </Label>
           <Input
             id="ident"
@@ -109,15 +103,7 @@ export function LoginForm({ role }) {
                 ? "focus:border-emerald-500 focus:ring-emerald-500/20"
                 : "focus:border-indigo-500 focus:ring-indigo-500/20"
             }`}
-            placeholder={
-              isFarmer
-                ? isHindi
-                  ? "+91 मोबाइल नंबर"
-                  : "+91 Mobile Number"
-                : isHindi
-                ? "ईमेल या मोबाइल नंबर"
-                : "Email or Mobile Number"
-            }
+            placeholder={isHindi ? "+91 मोबाइल नंबर" : "+91 Mobile Number"}
             data-testid={`${role}-login-identifier`}
           />
         </div>
@@ -159,7 +145,7 @@ export function LoginForm({ role }) {
         <Button
           type="submit"
           disabled={loading}
-          className={`group/btn w-full h-13 sm:h-14 rounded-xl font-semibold text-base text-white shadow-sm hover:shadow-md cursor-pointer active:scale-[0.99] transition-all flex items-center justify-center gap-2 focus:ring-2 focus:ring-offset-2 ${
+          className={`group/btn w-full h-13 sm:h-14 rounded-xl font-semibold text-base text-white shadow-sm hover:shadow-md cursor-pointer active:scale-[0.99] transition-all flex items-center justify-center gap-1.5 focus:ring-2 focus:ring-offset-2 ${
             isFarmer
               ? "bg-emerald-600 hover:bg-emerald-700 focus:ring-emerald-500 hover:shadow-emerald-600/20"
               : "bg-indigo-600 hover:bg-indigo-700 focus:ring-indigo-500 hover:shadow-indigo-600/20"
@@ -170,7 +156,8 @@ export function LoginForm({ role }) {
             <Loader2 className="h-5 w-5 animate-spin" />
           ) : (
             <>
-              <span>{isHindi ? "लॉगिन →" : "Login →"}</span>
+              <span>{isHindi ? "लॉगिन" : "Login"}</span>
+              <span className="inline-block transition-transform duration-200 group-hover/btn:translate-x-1">→</span>
             </>
           )}
         </Button>
@@ -225,24 +212,24 @@ export function LoginForm({ role }) {
       <div className="mt-5 pt-4 border-t border-slate-100 text-center text-xs sm:text-sm text-slate-500">
         {isFarmer ? (
           <span>
-            {isHindi ? "क्या आप एक मर्चेंट हैं? " : "Are you a merchant? "}
+            {isHindi ? "क्या आप मर्चेंट हैं? " : "Are you a merchant? "}
             <Link
               to="/merchant/login"
               className="font-bold text-slate-800 hover:text-indigo-600 transition-colors inline-flex items-center gap-0.5"
               data-testid={`${role}-switch-role`}
             >
-              <span>{isHindi ? "मर्चेंट के रूप में लॉगिन करें →" : "Login as Merchant →"}</span>
+              <span>{isHindi ? "मर्चेंट लॉगिन करें →" : "Login as Merchant →"}</span>
             </Link>
           </span>
         ) : (
           <span>
-            {isHindi ? "क्या आप एक किसान हैं? " : "Are you a farmer? "}
+            {isHindi ? "क्या आप किसान हैं? " : "Are you a farmer? "}
             <Link
               to="/farmer/login"
               className="font-bold text-slate-800 hover:text-emerald-700 transition-colors inline-flex items-center gap-0.5"
               data-testid={`${role}-switch-role`}
             >
-              <span>{isHindi ? "किसान के रूप में लॉगिन करें →" : "Login as Farmer →"}</span>
+              <span>{isHindi ? "किसान लॉगिन करें →" : "Login as Farmer →"}</span>
             </Link>
           </span>
         )}
@@ -260,6 +247,7 @@ export function LoginForm({ role }) {
     </div>
   );
 }
+
 
 export function RegisterForm({ role }) {
   const isFarmer = role === "farmer";
