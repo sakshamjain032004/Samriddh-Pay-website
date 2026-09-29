@@ -42,6 +42,16 @@ import LoanDetails from "@/pages/loans/LoanDetails";
 import LoanApplication from "@/pages/application/LoanApplication";
 import SoilTest from "@/pages/SoilTest";
 
+import MerchantProfile from "@/pages/merchant/MerchantProfile";
+import MerchantShop from "@/pages/merchant/MerchantShop";
+import MerchantKYC from "@/pages/merchant/MerchantKYC";
+import MerchantProducts from "@/pages/merchant/MerchantProducts";
+import MerchantInventory from "@/pages/merchant/MerchantInventory";
+import MerchantRequests from "@/pages/merchant/MerchantRequests";
+import MerchantRequestDetail from "@/pages/merchant/MerchantRequestDetail";
+import MerchantSettlements from "@/pages/merchant/MerchantSettlements";
+import MerchantNotifications from "@/pages/merchant/MerchantNotifications";
+
 import VoiceAssistant from "@/components/VoiceAssistant";
 
 function App() {
@@ -87,7 +97,17 @@ function App() {
             <Route path="/farmer/kyc" element={<ProtectedRoute role="farmer"><FarmerKYC /></ProtectedRoute>} />
             <Route path="/farmer/notifications" element={<ProtectedRoute role="farmer"><FarmerNotifications /></ProtectedRoute>} />
 
+            {/* Merchant 2.0 Protected Routes */}
             <Route path="/merchant/dashboard" element={<ProtectedRoute role="merchant"><MerchantDashboard /></ProtectedRoute>} />
+            <Route path="/merchant/profile" element={<ProtectedRoute role="merchant"><MerchantProfile /></ProtectedRoute>} />
+            <Route path="/merchant/shop" element={<ProtectedRoute role="merchant"><MerchantShop /></ProtectedRoute>} />
+            <Route path="/merchant/kyc" element={<ProtectedRoute role="merchant"><MerchantKYC /></ProtectedRoute>} />
+            <Route path="/merchant/products" element={<ProtectedRoute role="merchant"><MerchantProducts /></ProtectedRoute>} />
+            <Route path="/merchant/inventory" element={<ProtectedRoute role="merchant"><MerchantInventory /></ProtectedRoute>} />
+            <Route path="/merchant/requests" element={<ProtectedRoute role="merchant"><MerchantRequests /></ProtectedRoute>} />
+            <Route path="/merchant/requests/:id" element={<ProtectedRoute role="merchant"><MerchantRequestDetail /></ProtectedRoute>} />
+            <Route path="/merchant/settlements" element={<ProtectedRoute role="merchant"><MerchantSettlements /></ProtectedRoute>} />
+            <Route path="/merchant/notifications" element={<ProtectedRoute role="merchant"><MerchantNotifications /></ProtectedRoute>} />
 
             <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>

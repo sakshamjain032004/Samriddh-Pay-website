@@ -1,330 +1,526 @@
 import React, { useEffect, useState, useCallback } from "react";
-import { useNavigate } from "react-router-dom";
-import { DashboardShell, StatusPill } from "@/components/dashboard/DashboardShell";
-import { PayModal } from "@/components/dashboard/PayModal";
+import { useNavigate, Link } from "react-router-dom";
 import { useAuth } from "@/context/AuthContext";
+import { useLanguage } from "@/context/LanguageContext";
 import { api, inr } from "@/lib/api";
 import { MERCHANT_DEMO } from "@/data/demo";
 import { Button } from "@/components/ui/button";
 import { toast } from "sonner";
-import { VideoModal } from "@/components/VideoModal";
+import { PayModal } from "@/components/dashboard/PayModal";
+import { MerchantNav } from "@/components/merchant/MerchantNav";
 import {
-  BarChart, Bar, ResponsiveContainer, XAxis, Tooltip, Cell,
-} from "recharts";
-import {
-  Home, ArrowLeftRight, Landmark, Building2, LifeBuoy,
-  TrendingUp, Wallet, CheckCircle2, AlertTriangle, PlusCircle,
-  Inbox, Activity, ChevronRight, Store, FileText
+  Store, Building2, ShieldCheck, Package, Boxes, Inbox,
+  Landmark, Bell, TrendingUp, AlertTriangle, CheckCircle2,
+  PlusCircle, ChevronRight, ArrowRight, RefreshCw, Clock,
+  MapPin, HelpCircle, ShieldAlert
 } from "lucide-react";
-
-const NAV = [
-  { id: "dashboard", label: "Overview", icon: Home },
-  { id: "business-credit", label: "Business Credit", icon: Activity },
-  { id: "transactions", label: "Transactions", icon: ArrowLeftRight },
-  { id: "settlements", label: "Settlements", icon: Landmark },
-  { id: "profile", label: "Business Profile", icon: Building2 },
-  { id: "support", label: "Support", icon: LifeBuoy },
-];
-
-function Metric({ icon: Icon, label, value, delta, tone }) {
-  const tones = { indigo: "bg-indigo-50 text-indigo-600", green: "bg-green-50 text-green-600", amber: "bg-amber-50 text-amber-600", red: "bg-red-50 text-red-600" };
-  return (
-    <div className="rounded-2xl border border-slate-100 bg-white p-4 soft-shadow">
-      <div className="flex items-center justify-between">
-        <span className={`flex h-9 w-9 items-center justify-center rounded-xl ${tones[tone]}`}><Icon className="h-4.5 w-4.5" style={{ width: 18, height: 18 }} /></span>
-        {delta != null && (
-          <span className="inline-flex items-center gap-0.5 rounded-full bg-green-50 px-1.5 py-0.5 text-[0.65rem] font-bold text-green-600"><TrendingUp className="h-3 w-3" /> {delta}</span>
-        )}
-      </div>
-      <p className="mt-3 font-mono text-2xl font-bold text-slate-900">{value}</p>
-      <p className="text-xs text-slate-400">{label}</p>
-    </div>
-  );
-}
-
-function Field({ label, value }) {
-  return (
-    <div className="rounded-xl border border-slate-100 bg-slate-50 p-3">
-      <p className="text-xs font-semibold uppercase tracking-wider text-slate-500">{label}</p>
-      <p className="mt-1 font-medium text-slate-900">{value}</p>
-    </div>
-  );
-}
-
-function EmptyState({ icon: Icon, title, desc }) {
-  return (
-    <div className="flex flex-col items-center justify-center p-10 text-center">
-      <span className="flex h-12 w-12 items-center justify-center rounded-full bg-slate-50"><Icon className="h-6 w-6 text-slate-400" /></span>
-      <h3 className="mt-4 font-bold text-slate-900">{title}</h3>
-      <p className="mt-1 text-sm text-slate-500">{desc}</p>
-    </div>
-  );
-}
 
 export default function MerchantDashboard() {
   const { user, demoRole } = useAuth();
   const navigate = useNavigate();
+  const { lang } = useLanguage();
+  const isHi = lang === "hi";
   const isDemo = demoRole === "merchant";
-  const name = isDemo ? MERCHANT_DEMO.name : (user?.business_name || user?.name || "Merchant");
 
-  const [summary, setSummary] = useState(isDemo ? MERCHANT_DEMO.summary : null);
-  const [txns, setTxns] = useState(isDemo ? MERCHANT_DEMO.transactions : []);
-  const [activity, setActivity] = useState(isDemo ? MERCHANT_DEMO.activity : []);
-  const [loading, setLoading] = useState(!isDemo);
-  const [collect, setCollect] = useState(false);
-  const [video, setVideo] = useState(false);
+  const [dashboardData, setDashboardData] = useState(null);
+  const [journeyData, setJourneyData] = useState(null);
+  const [loading, setLoading] = useState(true);
+  const [collectOpen, setCollectOpen] = useState(false);
 
-  // New Credit states
-  const [businessCredit, setBusinessCredit] = useState(isDemo ? MERCHANT_DEMO.businessCredit : null);
-  const [activeLoans, setActiveLoans] = useState(isDemo ? MERCHANT_DEMO.activeLoans : []);
-  const settlements = isDemo ? MERCHANT_DEMO.settlements : [];
-
-  const load = useCallback(async () => {
-    if (isDemo) return;
+  const loadData = useCallback(async () => {
     setLoading(true);
     try {
-      const [s, t, a] = await Promise.all([
-        api.get("/merchant/summary"), api.get("/merchant/transactions"), api.get("/merchant/activity"),
+      const [dashRes, journeyRes] = await Promise.all([
+        api.get("/merchant/dashboard"),
+        api.get("/merchant/journey-status")
       ]);
-      setSummary(s.data);
-      setTxns(t.data.transactions);
-      setActivity(a.data.activity);
-    } catch { /* empty state */ }
-    finally { setLoading(false); }
-  }, [isDemo]);
-
-  useEffect(() => { load(); }, [load]);
-
-  const completeCollect = async ({ party, amount }) => {
-    if (isDemo) {
-      const txn = { id: "m" + Date.now(), customer_name: party, amount, status: "Successful", created_at: new Date().toISOString(), reference: "SP" + Math.floor(Math.random() * 1e10) };
-      setTxns([txn, ...txns]);
-      setSummary((s) => ({ ...s, todays_collection: (s?.todays_collection || 0) + amount, total_transactions: (s?.total_transactions || 0) + 1, successful: (s?.successful || 0) + 1 }));
-      return true;
+      setDashboardData(dashRes.data);
+      setJourneyData(journeyRes.data);
+    } catch {
+      // Fallback state if offline or network issue
+      setDashboardData({
+        merchant: {
+          business_name: user?.business_name || (isHi ? "शक्ति कृषि सेवा केंद्र" : "Shakti Krishi Seva Kendra"),
+          owner_name: user?.name || "Vikram Sharma",
+          district: "Sitapur",
+          business_type: "Krishi Seva Kendra",
+          kyc_status: "Demo Verification"
+        },
+        kpis: {
+          completion_percentage: 100,
+          active_products: 6,
+          total_products: 6,
+          low_stock_count: 1,
+          out_of_stock_count: 0,
+          new_farmer_requests: 2,
+          total_requests: 2,
+          estimated_inventory_value: 362400.0,
+          todays_indicative_collection: 18500.0
+        },
+        recent_requests: [],
+        inventory_alerts: []
+      });
+    } finally {
+      setLoading(false);
     }
+  }, [user, isHi]);
+
+  useEffect(() => {
+    loadData();
+  }, [loadData]);
+
+  const handleCompleteCollect = async ({ party, amount }) => {
     try {
       await api.post("/merchant/collect", { customer_name: party, amount });
-      toast.success("Collection recorded");
-      await load();
+      toast.success(isHi ? "भुगतान संग्रह रिकॉर्ड किया गया" : "Collection recorded successfully");
+      await loadData();
       return true;
-    } catch { toast.error("Could not record collection"); return false; }
+    } catch {
+      toast.error(isHi ? "संग्रह दर्ज करने में विफल" : "Could not record collection");
+      return false;
+    }
   };
 
-  const maxA = Math.max(1, ...activity.map((a) => a.amount));
+  const merchant = dashboardData?.merchant || {};
+  const kpis = dashboardData?.kpis || {};
+  const recentRequests = dashboardData?.recent_requests || [];
+  const inventoryAlerts = dashboardData?.inventory_alerts || [];
+  const completionPct = journeyData?.completion_percentage || kpis.completion_percentage || 100;
 
   return (
-    <DashboardShell role="merchant" nav={NAV} displayName={name}>
-      
-      {/* 1. Overview & Business Credit */}
-      <section id="sec-dashboard" className="scroll-mt-24">
-        <div className="flex flex-wrap items-start justify-between gap-3 mb-6">
-          <div>
-            <p className="text-sm text-slate-400">Good Morning,</p>
-            <h1 className="font-display text-2xl font-bold text-slate-900 sm:text-3xl">{name}</h1>
-          </div>
-          {isDemo && (
-            <div className="inline-flex items-center gap-2 rounded-full bg-indigo-50 px-3 py-1 text-xs font-medium text-indigo-700">
-              <Activity className="h-3.5 w-3.5" /> DEMO MODE
+    <div className="min-h-screen bg-slate-50">
+      <MerchantNav
+        title={isHi ? "मर्चेंट 2.0 नियंत्रण केंद्र" : "Merchant 2.0 Control Center"}
+        subtitle={isHi ? "कृषि सेवा केंद्र, उत्पाद कैटलॉग व किसान अनुरोध प्रबंधन" : "Krishi Kendra catalog, inventory, and inbound farmer requests"}
+        completionPct={completionPct}
+      />
+
+      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
+        {/* Top Hero Section */}
+        <div className="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200/80 shadow-sm">
+          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+            <div className="space-y-2">
+              <div className="flex items-center gap-2 flex-wrap">
+                <span className="text-xs font-bold uppercase tracking-wider bg-indigo-50 text-indigo-700 px-3 py-1 rounded-full border border-indigo-200">
+                  {isHi ? "मर्चेंट 2.0 • कृषि सेवा केंद्र" : "Merchant 2.0 • Krishi Seva Kendra"}
+                </span>
+                <span className="text-xs font-bold uppercase tracking-wider bg-emerald-50 text-emerald-700 px-3 py-1 rounded-full border border-emerald-200">
+                  {isHi ? "पायलट सक्रिय" : "Pilot Active"}
+                </span>
+                <span className="text-xs font-medium text-slate-500 flex items-center gap-1">
+                  <MapPin className="w-3.5 h-3.5 text-slate-400" />
+                  {merchant.district || "Sitapur"}, Uttar Pradesh
+                </span>
+              </div>
+
+              <h1 className="text-2xl sm:text-3xl font-display font-bold text-slate-900">
+                {merchant.business_name || (isHi ? "शक्ति कृषि सेवा केंद्र" : "Shakti Krishi Seva Kendra")}
+              </h1>
+
+              <p className="text-xs sm:text-sm text-slate-500">
+                {isHi
+                  ? `संचालक: ${merchant.owner_name || "विक्रम शर्मा"} • अधिकृत खाद, प्रमाणित बीज एवं फसल सुरक्षा समाधान केंद्र`
+                  : `Proprietor: ${merchant.owner_name || "Vikram Sharma"} • Authorized fertilizers, seeds & farm input distribution`}
+              </p>
             </div>
-          )}
-        </div>
 
-        <div className="grid gap-6 lg:grid-cols-3 mb-10">
-          
-          {/* Main Credit Card */}
-          <div className="lg:col-span-2 overflow-hidden rounded-3xl border border-indigo-100 bg-slate-900 p-8 text-white relative shadow-[0_8px_30px_rgba(15,23,42,0.3)]">
-            <div className="absolute -right-10 -top-10 h-40 w-40 rounded-full bg-indigo-500/30 blur-2xl" />
-            <div className="relative z-10 flex flex-col h-full justify-between">
-              <div>
-                <p className="text-slate-400 font-medium">Indicative Working Capital</p>
-                <h2 className="mt-2 font-display text-4xl font-bold text-indigo-400">
-                  {businessCredit ? `₹15,00,000` : "Assess Now"}
-                </h2>
-                <p className="mt-2 text-sm text-slate-300 max-w-md">
-                  Based on your daily transaction volume and settlement history. Final approval subject to lender assessment.
-                </p>
-              </div>
-              
-              <div className="mt-8 flex gap-3">
-                <Button onClick={() => navigate('/loan-options')} className="bg-indigo-600 text-white hover:bg-indigo-700 border-none">
-                  View Capital Options
-                </Button>
-              </div>
-            </div>
-          </div>
-
-          {/* Business Score / Health */}
-          <div className="rounded-3xl border border-slate-200 bg-white p-6 soft-shadow flex flex-col justify-between">
-            <div>
-              <div className="flex items-center justify-between mb-4">
-                <div className="flex h-10 w-10 items-center justify-center rounded-full bg-indigo-50">
-                  <Building2 className="h-5 w-5 text-indigo-600" />
-                </div>
-                <StatusPill status="Excellent" />
-              </div>
-              <h3 className="font-bold text-slate-900">Business Health</h3>
-              <p className="text-sm text-slate-500 mt-1">Strong transaction volume.</p>
-            </div>
-            
-            <div className="mt-6 flex items-center gap-4">
-              <div className="relative flex h-14 w-14 items-center justify-center rounded-full border-4 border-indigo-500 bg-indigo-50">
-                <span className="font-display text-lg font-bold text-indigo-700">{businessCredit?.score || "—"}</span>
-              </div>
-              <p className="text-xs text-slate-500">Business Credit Score (Demo)</p>
-            </div>
-          </div>
-
-        </div>
-
-        {/* Existing Metrics (Repositioned to secondary context) */}
-        <div className="flex justify-between items-center mb-4">
-          <h2 className="font-display text-lg font-bold text-slate-900">Collections Summary</h2>
-          <Button onClick={() => setCollect(true)} size="sm" className="bg-slate-900 text-white hover:bg-slate-800" data-testid="merchant-collect-btn">
-            <PlusCircle className="mr-1 h-4 w-4" /> Collect Payment
-          </Button>
-        </div>
-        <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
-          <Metric icon={Wallet} tone="indigo" label="Today's Collection" value={loading ? "—" : inr(summary?.todays_collection)} delta={isDemo ? "12%" : null} />
-          <Metric icon={ArrowLeftRight} tone="indigo" label="Total Transactions" value={loading ? "—" : (summary?.total_transactions ?? 0)} delta={isDemo ? "8%" : null} />
-          <Metric icon={CheckCircle2} tone="green" label="Successful" value={loading ? "—" : (summary?.successful ?? 0)} delta={isDemo ? "6%" : null} />
-          <Metric icon={AlertTriangle} tone="amber" label="Pending / Failed" value={loading ? "—" : (summary?.pending_failed ?? 0)} />
-        </div>
-      </section>
-
-      {/* 2. Business Credit (Active Loans) */}
-      <section id="sec-business-credit" className="mt-12 scroll-mt-24">
-        <h2 className="mb-4 font-display text-lg font-bold text-slate-900">Active Facilities</h2>
-        
-        <div className="grid gap-6 md:grid-cols-2">
-          {activeLoans.map(loan => (
-            <div key={loan.id} className="rounded-2xl border border-slate-200 bg-white p-6 soft-shadow flex flex-col justify-between">
-              <div>
-                <div className="flex items-center justify-between mb-4">
-                  <div className="flex items-center gap-3">
-                    <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-slate-50">
-                      <Store className="h-5 w-5 text-slate-600" />
-                    </span>
-                    <div>
-                      <h3 className="font-bold text-slate-900">{loan.type}</h3>
-                      <p className="text-xs text-slate-500">ID: {loan.id}</p>
-                    </div>
-                  </div>
-                  <StatusPill status="Active" />
-                </div>
-              </div>
-              
-              <div className="mt-4 grid grid-cols-2 gap-4 border-t border-slate-100 pt-4">
-                <div>
-                  <p className="text-xs text-slate-500">Outstanding</p>
-                  <p className="font-bold text-slate-900">{inr(loan.outstanding)}</p>
-                </div>
-                <div>
-                  <p className="text-xs text-slate-500">Next EMI</p>
-                  <p className="font-bold text-slate-900">{inr(loan.nextEmi)}</p>
-                </div>
-              </div>
-              <Button className="mt-6 w-full bg-slate-100 text-slate-900 hover:bg-slate-200" onClick={() => setCollect(true)}>
-                Pay EMI / Dues
+            {/* Quick Actions */}
+            <div className="flex flex-wrap items-center gap-2.5">
+              <Button
+                onClick={() => setCollectOpen(true)}
+                data-testid="merchant-collect-btn"
+                className="bg-slate-900 hover:bg-slate-800 text-white rounded-xl text-xs font-semibold px-4 py-2"
+              >
+                <PlusCircle className="w-4 h-4 mr-1.5" />
+                {isHi ? "भुगतान संग्रह दर्ज करें" : "Collect Payment"}
+              </Button>
+              <Button
+                onClick={() => navigate("/merchant/products")}
+                className="bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-xs font-semibold px-4 py-2 shadow-sm shadow-indigo-600/20"
+              >
+                <Package className="w-4 h-4 mr-1.5" />
+                {isHi ? "उत्पाद कैटलॉग प्रबंधित करें" : "Manage Products"}
+              </Button>
+              <Button
+                onClick={() => navigate("/merchant/requests")}
+                variant="outline"
+                className="border-slate-200 text-slate-700 hover:bg-slate-100 rounded-xl text-xs font-semibold px-4 py-2"
+              >
+                <Inbox className="w-4 h-4 mr-1.5 text-indigo-600" />
+                {isHi ? "किसान अनुरोध देखें" : "Inbound Requests"}
               </Button>
             </div>
-          ))}
+          </div>
         </div>
-      </section>
 
-      {/* 3. Transaction Activity Chart */}
-      <section id="sec-transactions" className="mt-12 scroll-mt-24">
-        <div className="rounded-2xl border border-slate-100 bg-white p-6 soft-shadow">
-          <div className="mb-6 flex items-center justify-between">
+        {/* Setup Journey Status Card */}
+        <div className="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200/80 shadow-sm">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-100">
             <div>
-              <h3 className="font-display text-lg font-bold text-slate-900">Transaction Activity</h3>
-              <p className="text-sm text-slate-500">This helps lenders assess your business cash flow.</p>
+              <h2 className="text-base font-bold text-slate-900 flex items-center gap-2">
+                <CheckCircle2 className="w-5 h-5 text-indigo-600" />
+                <span>{isHi ? "मर्चेंट प्रोफ़ाइल व सेटअप यात्रा" : "Merchant Profile & Setup Journey"}</span>
+              </h2>
+              <p className="text-xs text-slate-500 mt-0.5">
+                {isHi ? "कृषि सेवा केंद्र संचालन हेतु आवश्यक चरणों की स्थिति" : "Operational milestones for Krishi Kendra portal onboarding"}
+              </p>
             </div>
-            <span className="text-xs text-slate-400">This Week</span>
+            <div className="flex items-center gap-3">
+              <span className="text-2xl font-display font-bold text-indigo-700">{completionPct}%</span>
+              <span className="text-xs font-bold text-slate-600 bg-slate-100 px-3 py-1 rounded-full">
+                {isHi ? (journeyData?.status_label_hi || "सेटअप पूर्ण") : (journeyData?.status_label || "Setup Completed")}
+              </span>
+            </div>
           </div>
-          {activity.length === 0 ? (
-            <EmptyState icon={FileBarChart} title="No activity yet" desc="Your weekly transaction volume will appear here." />
-          ) : (
-            <div className="h-64">
-              <ResponsiveContainer width="100%" height="100%">
-                <BarChart data={activity} margin={{ top: 8, right: 4, left: 4, bottom: 0 }}>
-                  <XAxis dataKey="day" axisLine={false} tickLine={false} tick={{ fontSize: 12, fill: "#94a3b8" }} />
-                  <Tooltip cursor={{ fill: "rgba(79,70,229,0.06)" }} formatter={(v) => [inr(v), "Collection"]} contentStyle={{ borderRadius: 12, border: "1px solid #e2e8f0", fontSize: 12 }} />
-                  <Bar dataKey="amount" radius={[6, 6, 0, 0]}>
-                    {activity.map((a, i) => (
-                      <Cell key={i} fill={a.amount >= maxA * 0.85 ? "#4f46e5" : "#a5b4fc"} />
-                    ))}
-                  </Bar>
-                </BarChart>
-              </ResponsiveContainer>
-            </div>
-          )}
-        </div>
-      </section>
 
-      {/* 4. Settlements */}
-      <section id="sec-settlements" className="mt-12 scroll-mt-24">
-        <h2 className="mb-4 font-display text-lg font-bold text-slate-900">Recent Settlements</h2>
-        <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white soft-shadow">
-          {settlements.length === 0 ? (
-            <EmptyState icon={Landmark} title="No settlements" desc="Your bank settlements will appear here." />
-          ) : (
-            <div className="divide-y divide-slate-100">
-              {settlements.map((s) => (
-                <div key={s.id} className="flex items-center justify-between px-6 py-4">
-                  <div className="flex items-center gap-4">
-                    <span className="flex h-10 w-10 items-center justify-center rounded-full bg-slate-50">
-                      <Landmark className="h-4 w-4 text-slate-600" />
-                    </span>
-                    <div>
-                      <p className="font-semibold text-slate-900">Bank Settlement</p>
-                      <p className="text-xs text-slate-400">Account: {s.bank} · {(s.created_at || "").slice(0, 10)}</p>
-                    </div>
-                  </div>
-                  <div className="flex items-center gap-4">
-                    <span className="font-bold text-slate-900">{inr(s.amount)}</span>
-                    <StatusPill status={s.status} />
-                  </div>
+          {/* Progress Bar */}
+          <div className="mt-4 w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
+            <div
+              className="h-full bg-gradient-to-r from-indigo-500 to-indigo-700 rounded-full transition-all duration-500"
+              style={{ width: `${completionPct}%` }}
+            />
+          </div>
+
+          {/* Steps Grid */}
+          <div className="mt-6 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
+            {[
+              { id: "auth", label: isHi ? "1. मोबाइल प्रमाणीकरण" : "1. Auth & Mobile", status: "completed", target: "/merchant/dashboard" },
+              { id: "profile", label: isHi ? "2. व्यवसाय प्रोफ़ाइल" : "2. Business Profile", status: "completed", target: "/merchant/profile" },
+              { id: "shop", label: isHi ? "3. दुकान व सेवा क्षेत्र" : "3. Shop & Service Areas", status: "completed", target: "/merchant/shop" },
+              { id: "kyc", label: isHi ? "4. डेमो केवाईसी" : "4. Demo KYC", status: "completed", target: "/merchant/kyc" },
+              { id: "products", label: isHi ? "5. कैटलॉग व स्टॉक" : "5. Catalog & Stock", status: "completed", target: "/merchant/products" },
+            ].map((st) => (
+              <Link
+                key={st.id}
+                to={st.target}
+                className="p-3 rounded-2xl border border-slate-100 bg-slate-50/70 hover:bg-indigo-50/50 hover:border-indigo-200 transition-all flex items-center justify-between"
+              >
+                <div>
+                  <p className="text-xs font-bold text-slate-800">{st.label}</p>
+                  <span className="text-[10px] text-emerald-600 font-semibold flex items-center gap-1 mt-0.5">
+                    <CheckCircle2 className="w-3 h-3" /> {isHi ? "सत्यापित (डेमो)" : "Completed"}
+                  </span>
                 </div>
-              ))}
-            </div>
-          )}
+                <ChevronRight className="w-3.5 h-3.5 text-slate-400" />
+              </Link>
+            ))}
+          </div>
+
+          <p className="mt-4 text-[11px] text-slate-400 italic">
+            {isHi
+              ? "अस्वीकरण: प्रोफ़ाइल पूर्णता केवल पोर्टल सेटअप स्थिति दर्शाती है। यह किसी ऋण स्वीकृति या वित्तीय गारंटी का संकेत नहीं देती है।"
+              : "Disclaimer: Profile completion indicates portal onboarding setup only. Does not imply credit approval or financial guarantee."}
+          </p>
         </div>
-      </section>
 
-      {/* 5. Profile & Support */}
-      <div className="mt-12 grid gap-6 md:grid-cols-2">
-        <section id="sec-profile" className="scroll-mt-24">
-          <h2 className="mb-4 font-display text-lg font-bold text-slate-900">Business Profile</h2>
-          <div className="rounded-2xl border border-slate-200 bg-white p-6 soft-shadow">
-            <div className="flex items-center gap-4 mb-6">
-              <span className="flex h-14 w-14 items-center justify-center rounded-full bg-indigo-600 text-xl font-bold text-white">{name.slice(0, 1)}</span>
-              <div>
-                <p className="font-bold text-slate-900">{name}</p>
-                <p className="text-sm text-slate-500">Agri-Merchant Account</p>
+        {/* KPI Metrics Grid */}
+        <div className="grid gap-4 grid-cols-2 lg:grid-cols-4">
+          {/* 1. Active Products */}
+          <Link
+            to="/merchant/products"
+            className="bg-white rounded-3xl p-5 border border-slate-200/80 shadow-sm hover:border-indigo-300 hover:shadow-md transition-all group"
+          >
+            <div className="flex items-center justify-between text-slate-500 mb-2">
+              <span className="text-xs font-semibold">{isHi ? "सक्रिय उत्पाद" : "Active Products"}</span>
+              <Package className="w-4 h-4 text-indigo-600 group-hover:scale-110 transition-transform" />
+            </div>
+            <p className="text-2xl sm:text-3xl font-display font-bold text-slate-900 font-mono">
+              {kpis.active_products ?? 6}
+            </p>
+            <div className="mt-1 flex items-center justify-between text-[11px] text-slate-400">
+              <span>{isHi ? "कुल उत्पाद:" : "Total:"} {kpis.total_products ?? 6}</span>
+              <span className="text-indigo-600 font-semibold flex items-center gap-0.5">{isHi ? "कैटलॉग" : "Catalog"} <ArrowRight className="w-3 h-3" /></span>
+            </div>
+          </Link>
+
+          {/* 2. Low Stock Alerts */}
+          <Link
+            to="/merchant/inventory"
+            className="bg-white rounded-3xl p-5 border border-slate-200/80 shadow-sm hover:border-amber-300 hover:shadow-md transition-all group"
+          >
+            <div className="flex items-center justify-between text-slate-500 mb-2">
+              <span className="text-xs font-semibold">{isHi ? "कम स्टॉक चेतावनी" : "Low Stock Alerts"}</span>
+              <AlertTriangle className={`w-4 h-4 ${(kpis.low_stock_count || 0) > 0 ? "text-amber-600" : "text-slate-400"} group-hover:scale-110 transition-transform`} />
+            </div>
+            <p className={`text-2xl sm:text-3xl font-display font-bold font-mono ${(kpis.low_stock_count || 0) > 0 ? "text-amber-700" : "text-slate-900"}`}>
+              {kpis.low_stock_count ?? 1}
+            </p>
+            <div className="mt-1 flex items-center justify-between text-[11px] text-slate-400">
+              <span>{isHi ? "शून्य स्टॉक:" : "Out of stock:"} {kpis.out_of_stock_count ?? 0}</span>
+              <span className="text-amber-700 font-semibold flex items-center gap-0.5">{isHi ? "इन्वेंटरी" : "Inventory"} <ArrowRight className="w-3 h-3" /></span>
+            </div>
+          </Link>
+
+          {/* 3. Inbound Farmer Requests */}
+          <Link
+            to="/merchant/requests"
+            className="bg-white rounded-3xl p-5 border border-slate-200/80 shadow-sm hover:border-indigo-300 hover:shadow-md transition-all group"
+          >
+            <div className="flex items-center justify-between text-slate-500 mb-2">
+              <span className="text-xs font-semibold">{isHi ? "किसान आवश्यकताएं" : "Inbound Requests"}</span>
+              <Inbox className="w-4 h-4 text-indigo-600 group-hover:scale-110 transition-transform" />
+            </div>
+            <p className="text-2xl sm:text-3xl font-display font-bold text-indigo-700 font-mono">
+              {kpis.new_farmer_requests ?? 2}
+            </p>
+            <div className="mt-1 flex items-center justify-between text-[11px] text-slate-400">
+              <span>{isHi ? "पायलट मिलान" : "Pilot Matched"}</span>
+              <span className="text-indigo-600 font-semibold flex items-center gap-0.5">{isHi ? "अनुरोध देखें" : "View"} <ArrowRight className="w-3 h-3" /></span>
+            </div>
+          </Link>
+
+          {/* 4. Indicative Inventory Value */}
+          <Link
+            to="/merchant/inventory"
+            className="bg-white rounded-3xl p-5 border border-slate-200/80 shadow-sm hover:border-slate-300 transition-all group"
+          >
+            <div className="flex items-center justify-between text-slate-500 mb-2">
+              <span className="text-xs font-semibold">{isHi ? "अनुमानित इन्वेंटरी मूल्य" : "Est. Inventory Value"}</span>
+              <TrendingUp className="w-4 h-4 text-emerald-600 group-hover:scale-110 transition-transform" />
+            </div>
+            <p className="text-2xl sm:text-3xl font-display font-bold text-slate-900 font-mono">
+              {inr(kpis.estimated_inventory_value || 362400)}
+            </p>
+            <div className="mt-1 flex items-center justify-between text-[11px] text-slate-400">
+              <span>{isHi ? "पायलट मूल्यांकन" : "Pilot Valuation"}</span>
+              <span className="text-emerald-700 font-semibold flex items-center gap-0.5">{isHi ? "विवरण" : "Details"} <ArrowRight className="w-3 h-3" /></span>
+            </div>
+          </Link>
+        </div>
+
+        {/* Quick Hub Navigation Cards */}
+        <div>
+          <h2 className="text-base font-bold text-slate-900 mb-4">
+            {isHi ? "त्वरित मॉड्यूल एक्सेस" : "Quick Module Hub"}
+          </h2>
+          <div className="grid gap-3 grid-cols-2 sm:grid-cols-3 lg:grid-cols-4">
+            {[
+              { to: "/merchant/profile", title: isHi ? "व्यवसाय प्रोफ़ाइल" : "Business Profile", desc: isHi ? "मालिक विवरण, पता व श्रेणी" : "Owner details, address & licenses", icon: Building2 },
+              { to: "/merchant/shop", title: isHi ? "दुकान व सेवा क्षेत्र" : "Shop & Krishi Kendra", desc: isHi ? "समय, सेवा क्षेत्र व विवरण" : "Hours, service tags & description", icon: Store },
+              { to: "/merchant/kyc", title: isHi ? "डेमो केवाईसी" : "Demo KYC", desc: isHi ? "मास्क किया गया आधार, पैन, बैंक" : "Masked PAN, GSTIN & Bank A/C", icon: ShieldCheck },
+              { to: "/merchant/products", title: isHi ? "उत्पाद कैटलॉग" : "Product Catalog", desc: isHi ? "खाद, बीज व सुरक्षा उत्पाद" : "Add/edit items, pricing & SKUs", icon: Package },
+              { to: "/merchant/inventory", title: isHi ? "इन्वेंटरी स्टॉक" : "Stock & Inventory", desc: isHi ? "स्टॉक स्तर व रीऑर्डर अलर्ट" : "Available units & reorder triggers", icon: Boxes },
+              { to: "/merchant/requests", title: isHi ? "किसान अनुरोध" : "Farmer Requests", desc: isHi ? "किसान 2.0 फार्म आवश्यकताएं" : "Input quotes & lifecycle updates", icon: Inbox },
+              { to: "/merchant/settlements", title: isHi ? "सेटलमेंट (पायलट)" : "Settlements (Pilot)", desc: isHi ? "विनियमित बैंकिंग भागीदार लेजर" : "View-only simulated ledger", icon: Landmark },
+              { to: "/merchant/notifications", title: isHi ? "सूचनाएं व अलर्ट" : "Alerts & Notifications", desc: isHi ? "स्टॉक चेतावनी व सिस्टम अपडेट" : "Farmer needs & inventory alerts", icon: Bell },
+            ].map((mod, i) => {
+              const Icon = mod.icon;
+              return (
+                <Link
+                  key={i}
+                  to={mod.to}
+                  className="bg-white rounded-2xl p-4 border border-slate-200/80 hover:border-indigo-400 hover:shadow-sm transition-all group flex flex-col justify-between"
+                >
+                  <div>
+                    <div className="w-8 h-8 rounded-xl bg-indigo-50 text-indigo-700 flex items-center justify-center mb-3 group-hover:scale-105 transition-transform">
+                      <Icon className="w-4 h-4" />
+                    </div>
+                    <h3 className="text-xs font-bold text-slate-900 group-hover:text-indigo-600 transition-colors">
+                      {mod.title}
+                    </h3>
+                    <p className="text-[11px] text-slate-500 mt-1 leading-snug line-clamp-2">
+                      {mod.desc}
+                    </p>
+                  </div>
+                  <div className="mt-3 flex items-center justify-end text-xs text-slate-400 group-hover:text-indigo-600 transition-colors">
+                    <ChevronRight className="w-3.5 h-3.5" />
+                  </div>
+                </Link>
+              );
+            })}
+          </div>
+        </div>
+
+        {/* Two Column Split: Recent Farmer Requests & Inventory Alerts */}
+        <div className="grid gap-6 lg:grid-cols-2">
+          {/* Left Column: Recent Farmer Requests */}
+          <div className="bg-white rounded-3xl p-6 border border-slate-200/80 shadow-sm flex flex-col justify-between">
+            <div>
+              <div className="flex items-center justify-between pb-4 border-b border-slate-100 mb-4">
+                <div>
+                  <h3 className="text-base font-bold text-slate-900 flex items-center gap-2">
+                    <Inbox className="w-4 h-4 text-indigo-600" />
+                    {isHi ? "हाल के किसान इनपुट अनुरोध" : "Recent Inbound Farmer Requests"}
+                  </h3>
+                  <p className="text-xs text-slate-500 mt-0.5">
+                    {isHi ? "किसान 2.0 फार्म आवश्यकताओं से पायलट मिलान" : "Matched with your agricultural category & district"}
+                  </p>
+                </div>
+                <Link
+                  to="/merchant/requests"
+                  className="text-xs font-bold text-indigo-600 hover:text-indigo-800 transition-colors"
+                >
+                  {isHi ? "सभी देखें" : "View All"} →
+                </Link>
               </div>
+
+              {recentRequests.length === 0 ? (
+                <div className="p-8 text-center text-slate-400 text-xs">
+                  {isHi ? "कोई नया किसान अनुरोध नहीं है।" : "No pending farmer requests."}
+                </div>
+              ) : (
+                <div className="space-y-3">
+                  {recentRequests.slice(0, 3).map((r) => (
+                    <div
+                      key={r.id}
+                      onClick={() => navigate(`/merchant/requests/${r.id}`)}
+                      className="p-3.5 rounded-2xl border border-slate-100 bg-slate-50 hover:bg-indigo-50/50 hover:border-indigo-200 transition-all cursor-pointer flex items-center justify-between"
+                    >
+                      <div className="space-y-1">
+                        <div className="flex items-center gap-2">
+                          <span className="font-mono text-xs font-bold text-indigo-700">{r.id}</span>
+                          <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-blue-50 text-blue-700 border border-blue-200">
+                            {r.status}
+                          </span>
+                        </div>
+                        <p className="text-xs font-bold text-slate-900">{r.product_name}</p>
+                        <p className="text-[11px] text-slate-500">
+                          {r.farmer_masked_name || "Ramesh K••••"} • {r.village || "Rampur Grant"} ({r.quantity})
+                        </p>
+                      </div>
+
+                      <div className="text-right">
+                        <span className="text-xs font-mono font-bold text-slate-900 block">{inr(r.indicative_amount)}</span>
+                        <span className="text-[10px] text-indigo-600 font-semibold">{isHi ? "जवाब दें" : "Respond"} →</span>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              )}
             </div>
-            <div className="grid gap-4 sm:grid-cols-2">
-              <Field label="Mobile" value={isDemo ? "+91 98765 11111" : (user?.mobile || "—")} />
-              <Field label="GSTIN" value={isDemo ? "09AABCU9603R1ZM" : "—"} />
+
+            <div className="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
+              <span>{isHi ? "पायलट मिलान स्थिति:" : "Matching Status:"} {isHi ? "सक्रिय" : "Active"}</span>
+              <Link to="/merchant/requests" className="text-indigo-600 font-bold hover:underline">
+                {isHi ? "अनुरोध प्रबंधन" : "Manage Requests"}
+              </Link>
             </div>
           </div>
-        </section>
 
-        <section id="sec-support" className="scroll-mt-24">
-          <h2 className="mb-4 font-display text-lg font-bold text-slate-900">Support</h2>
-          <div className="rounded-2xl border border-slate-200 bg-white p-6 soft-shadow text-center">
-            <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-slate-50 mb-4">
-              <LifeBuoy className="h-6 w-6 text-slate-600" />
+          {/* Right Column: Inventory Stock Alerts */}
+          <div className="bg-white rounded-3xl p-6 border border-slate-200/80 shadow-sm flex flex-col justify-between">
+            <div>
+              <div className="flex items-center justify-between pb-4 border-b border-slate-100 mb-4">
+                <div>
+                  <h3 className="text-base font-bold text-slate-900 flex items-center gap-2">
+                    <Boxes className="w-4 h-4 text-amber-600" />
+                    {isHi ? "स्टॉक व रीऑर्डर चेतावनी" : "Inventory & Reorder Triggers"}
+                  </h3>
+                  <p className="text-xs text-slate-500 mt-0.5">
+                    {isHi ? "न्यूनतम स्टॉक सीमा से कम या समाप्त उत्पाद" : "Items reaching or falling below safety threshold"}
+                  </p>
+                </div>
+                <Link
+                  to="/merchant/inventory"
+                  className="text-xs font-bold text-indigo-600 hover:text-indigo-800 transition-colors"
+                >
+                  {isHi ? "इन्वेंटरी देखें" : "View All"} →
+                </Link>
+              </div>
+
+              {inventoryAlerts.length === 0 ? (
+                <div className="p-8 text-center text-slate-500 text-xs flex flex-col items-center">
+                  <CheckCircle2 className="w-8 h-8 text-emerald-500 mb-2" />
+                  <p className="font-semibold text-slate-800">{isHi ? "सभी उत्पाद पर्याप्त स्टॉक में हैं" : "All products adequately stocked"}</p>
+                  <p className="text-[11px] text-slate-400 mt-0.5">{isHi ? "फिलहाल किसी उत्पाद पर रीऑर्डर अलर्ट नहीं है।" : "No low stock alerts at this time."}</p>
+                </div>
+              ) : (
+                <div className="space-y-3">
+                  {inventoryAlerts.slice(0, 3).map((item) => (
+                    <div
+                      key={item.id}
+                      onClick={() => navigate("/merchant/inventory")}
+                      className="p-3.5 rounded-2xl border border-amber-100 bg-amber-50/40 hover:bg-amber-50 hover:border-amber-300 transition-all cursor-pointer flex items-center justify-between"
+                    >
+                      <div className="space-y-1">
+                        <div className="flex items-center gap-2">
+                          <span className="text-xs font-bold text-slate-900">{item.product_name}</span>
+                          <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 border border-amber-200">
+                            {item.stock_status}
+                          </span>
+                        </div>
+                        <p className="text-[11px] text-slate-500 font-mono">
+                          SKU: {item.sku} • {item.unit}
+                        </p>
+                      </div>
+
+                      <div className="text-right">
+                        <span className="text-xs font-bold text-amber-900 block">
+                          {item.available_stock} {isHi ? "इकाई शेष" : "units left"}
+                        </span>
+                        <span className="text-[10px] text-slate-400">
+                          {isHi ? "सीमा:" : "Alert at:"} {item.min_stock_alert}
+                        </span>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              )}
             </div>
-            <h3 className="font-bold text-slate-900">Merchant Helpdesk</h3>
-            <p className="text-sm text-slate-500 mt-2 mb-6">Contact our team for queries related to settlements and working capital.</p>
-            <Button variant="outline" className="w-full border-indigo-200 text-indigo-700">Contact Support</Button>
-          </div>
-        </section>
-      </div>
 
-      <PayModal isOpen={collect} onClose={() => setCollect(false)} onComplete={completeCollect} />
-      <VideoModal isOpen={video} onClose={() => setVideo(false)} />
-    </DashboardShell>
+            <div className="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
+              <span>{isHi ? "कैटलॉग उत्पाद:" : "Catalog Items:"} {kpis.total_products || 6}</span>
+              <Link to="/merchant/inventory" className="text-indigo-600 font-bold hover:underline">
+                {isHi ? "स्टॉक अपडेट करें" : "Update Stock Levels"}
+              </Link>
+            </div>
+          </div>
+        </div>
+
+        {/* Indicative Working Capital (Non-Guaranteed Pilot Section) */}
+        <div className="rounded-3xl bg-slate-900 text-white p-6 sm:p-8 shadow-xl">
+          <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
+            <div className="space-y-2">
+              <span className="text-xs font-bold uppercase tracking-wider text-indigo-400 bg-indigo-950/80 px-3 py-1 rounded-full border border-indigo-800">
+                {isHi ? "सांकेतिक कार्यशील पूंजी (पायलट मूल्यांकन)" : "Indicative Working Capital Assessment (Pilot)"}
+              </span>
+              <h2 className="text-2xl sm:text-3xl font-display font-bold text-white">
+                ₹15,00,000 <span className="text-xs text-slate-400 font-normal">({isHi ? "सांकेतिक सीमा" : "Indicative Limit"})</span>
+              </h2>
+              <p className="text-xs text-slate-300 max-w-xl leading-relaxed">
+                {isHi
+                  ? "मर्चेंट 2.0 लेन-देन रिकॉर्ड व कृषि सेवा केंद्र इनपुट बिक्री के आधार पर तैयार किया गया सांकेतिक मूल्यांकन। अंतिम ऋण स्वीकृति विनियमित वित्तीय भागीदार (बैंक/एनबीएफसी) की नीतियों के अधीन है।"
+                  : "Assessed based on seasonal Krishi Kendra throughput and validated input transactions. Final credit facility subject to independent underwriting by regulated institutional lending partners."}
+              </p>
+            </div>
+
+            <div className="flex flex-col sm:flex-row gap-3">
+              <Button
+                onClick={() => navigate("/loan-options")}
+                className="bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-xs font-semibold px-4 py-2 border-none shadow-md shadow-indigo-600/30"
+              >
+                {isHi ? "सांकेतिक विकल्प देखें" : "View Indicative Options"}
+              </Button>
+              <Button
+                onClick={() => navigate("/merchant/settlements")}
+                variant="outline"
+                className="border-slate-700 text-slate-300 hover:bg-slate-800 rounded-xl text-xs font-semibold px-4 py-2"
+              >
+                {isHi ? "पायलट सेटलमेंट आर्किटेक्चर" : "Pilot Settlement Architecture"}
+              </Button>
+            </div>
+          </div>
+        </div>
+
+        {/* Regulatory Disclaimer */}
+        <div className="rounded-2xl border border-slate-200 bg-slate-100/70 p-4 text-xs text-slate-600 flex items-start gap-3">
+          <ShieldAlert className="w-5 h-5 text-slate-500 shrink-0 mt-0.5" />
+          <div className="leading-relaxed">
+            <strong>{isHi ? "नियामक एवं कानूनी अस्वीकरण:" : "Regulatory & Legal Disclaimer:"}</strong>{" "}
+            {isHi
+              ? "समृद्ध पे एक प्रौद्योगिकी मंच है जो किसानों, कृषि सेवा केंद्रों और विनियमित वित्तीय भागीदारों को जोड़ता है। समृद्ध पे स्वयं बैंक, एनबीएफसी, ऋणदाता अथवा जमाकर्ता संस्था के रूप में कार्य नहीं करता है।"
+              : "Samriddh Pay is a technology infrastructure platform connecting agricultural farmers, Krishi Kendras, and regulated institutional financial partners. It does not operate as a bank, NBFC, lender, or deposit-taking institution."}
+          </div>
+        </div>
+      </main>
+
+      {/* Legacy PayModal for Collect Payment */}
+      <PayModal
+        open={collectOpen}
+        onOpenChange={setCollectOpen}
+        role="merchant"
+        onComplete={handleCompleteCollect}
+      />
+    </div>
   );
 }

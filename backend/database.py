@@ -20,9 +20,18 @@ class InMemoryCollection:
             inserted_id = d["_id"]
         return Result()
 
-    async def find_one(self, query: dict):
+    async def insert_many(self, docs: list):
+        ids = []
+        for doc in docs:
+            res = await self.insert_one(doc)
+            ids.append(res.inserted_id)
+        class Result:
+            inserted_ids = ids
+        return Result()
+
+    async def find_one(self, query: dict = None):
         for d in self.docs:
-            if self._matches(d, query):
+            if query is None or self._matches(d, query):
                 return dict(d)
         return None
 
@@ -73,9 +82,21 @@ class InMemoryCollection:
         pass
 
     def _matches(self, doc: dict, query: dict) -> bool:
+        if not query:
+            return True
         for k, v in query.items():
             if k == "$or" and isinstance(v, list):
                 if not any(self._matches(doc, q) for q in v):
+                    return False
+            elif isinstance(v, dict) and "$in" in v:
+                doc_val = doc.get(k)
+                if isinstance(doc_val, list):
+                    if not any(item in v["$in"] for item in doc_val):
+                        return False
+                elif doc_val not in v["$in"]:
+                    return False
+            elif isinstance(v, dict) and "$gt" in v:
+                if doc.get(k, 0) <= v["$gt"]:
                     return False
             elif doc.get(k) != v:
                 return False
@@ -107,6 +128,14 @@ class ResilientCollectionProxy:
         except Exception as e:
             self._db_proxy._handle_error(e)
             return await self._db_proxy._mock_db[self.name].insert_one(*args, **kwargs)
+
+    async def insert_many(self, *args, **kwargs):
+        coll = self._db_proxy._get_active_coll(self.name)
+        try:
+            return await coll.insert_many(*args, **kwargs)
+        except Exception as e:
+            self._db_proxy._handle_error(e)
+            return await self._db_proxy._mock_db[self.name].insert_many(*args, **kwargs)
 
     async def find_one(self, *args, **kwargs):
         coll = self._db_proxy._get_active_coll(self.name)

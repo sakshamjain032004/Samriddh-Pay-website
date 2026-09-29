@@ -468,6 +468,46 @@ async def delete_farmer_need(need_id: str, user: dict = Depends(require_role("fa
     return {"ok": True, "message": "Farm requirement removed / आवश्यकता हटाई गई"}
 
 
+@router.get("/farm-needs/{need_id}/pilot-match")
+async def get_need_pilot_match(need_id: str, user: dict = Depends(require_role("farmer"))):
+    user_id = str(user["_id"])
+    need = await db.farmer_needs.find_one({"id": need_id, "user_id": user_id})
+    if not need:
+        raise HTTPException(status_code=404, detail="Farm requirement not found / आवश्यकता नहीं मिली")
+
+    category = need.get("category", "Fertilizers")
+    matching_merchant = await db.merchant_profiles.find_one({"categories_served": {"$in": [category]}})
+    if not matching_merchant:
+        matching_merchant = await db.merchant_profiles.find_one()
+
+    product = await db.merchant_products.find_one({
+        "category": category,
+        "is_active": True,
+        "available_stock": {"$gt": 0}
+    })
+
+    return {
+        "status_label": "Pilot Merchant Match",
+        "status_label_hi": "पायलट मर्चेंट मिलान",
+        "has_match": bool(matching_merchant),
+        "merchant": {
+            "business_name": matching_merchant.get("business_name", "Shakti Krishi Seva Kendra") if matching_merchant else "Shakti Krishi Seva Kendra",
+            "village": matching_merchant.get("village", "Rampur Grant") if matching_merchant else "Rampur Grant",
+            "district": matching_merchant.get("district", "Sitapur") if matching_merchant else "Sitapur",
+            "contact_masked": "•••••••002",
+            "business_type": matching_merchant.get("business_type", "Krishi Seva Kendra") if matching_merchant else "Krishi Seva Kendra",
+        },
+        "available_product": {
+            "product_name": product.get("product_name", "DAP Fertilizer 50kg (IFFCO)") if product else "DAP Fertilizer 50kg (IFFCO)",
+            "stock_status": product.get("stock_status", "In Stock") if product else "In Stock",
+            "indicative_price": product.get("selling_price", 1350.0) if product else 1350.0,
+            "unit": product.get("unit", "50 kg Bag") if product else "50 kg Bag"
+        },
+        "disclaimer_en": "Pilot Merchant Match. Does not guarantee product availability, price lock, or loan approval.",
+        "disclaimer_hi": "पायलट मर्चेंट मिलान। उत्पाद की उपलब्धता, मूल्य लॉक या ऋण स्वीकृति की गारंटी नहीं देता है।"
+    }
+
+
 # -------------------------------------------------------------------------
 # DEMO_ELIGIBILITY_RULES
 #
