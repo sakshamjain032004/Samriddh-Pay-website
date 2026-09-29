@@ -132,8 +132,10 @@ The Farmer Login (`/farmer/login`) and Merchant Login (`/merchant/login`) pages 
 ## 10. Deployment Status
 - **Vercel Production Deployment:** Complete & Active (Ready)
 - **Live Production URL:** https://samriddh-pay-app.vercel.app
-- **Direct Deployment URL:** https://samriddh-pay-hr4j2q20w-noneeee.vercel.app
-- **Deployment ID:** `dpl_HCFcrWGNdjifeRE9apCkXyiR7CBV`
+- **Direct Deployment URL:** https://samriddh-pay-o0xul2xvh-noneeee.vercel.app
+- **Deployment ID:** `dpl_D6uw9cAJjXZFQT8JSPWY9GsPHNSL`
 - **Environment:** Production
 - **Status:** HTTP 200 OK
+- **Viewport Ergonomics:** Fully responsive down to 500px viewport heights with safe clearance for floating Voice Assistant.
+
 
