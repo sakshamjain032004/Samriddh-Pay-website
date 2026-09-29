@@ -66,9 +66,9 @@ export function LoginForm({ role }) {
   const goDemo = () => { startDemo(role); navigate(`/${role}/dashboard`); };
 
   return (
-    <div>
+    <div className="w-full">
       {/* Role-Specific Heading & Subheading */}
-      <h1 className="font-display text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 leading-tight">
+      <h1 className="font-display text-xl sm:text-2xl font-bold tracking-tight text-slate-900 leading-tight">
         {isFarmer
           ? isHindi
             ? "वापसी पर स्वागत है, किसान 🌱"
@@ -77,7 +77,7 @@ export function LoginForm({ role }) {
           ? "वापसी पर स्वागत है, मर्चेंट 🏪"
           : "Welcome back, Merchant 🏪"}
       </h1>
-      <p className="mt-2 text-sm sm:text-base text-slate-500 leading-normal">
+      <p className="mt-0.5 text-xs text-slate-500 leading-normal">
         {isFarmer
           ? isHindi
             ? "अपने समृद्ध पे अकाउंट में प्रवेश करें और अपनी यात्रा जारी रखें।"
@@ -88,9 +88,9 @@ export function LoginForm({ role }) {
       </p>
 
       {/* Main Authentication Form */}
-      <form onSubmit={submit} className="mt-7 space-y-4 sm:space-y-4.5" data-testid={`${role}-login-form`}>
+      <form onSubmit={submit} className="mt-3.5 space-y-2.5" data-testid={`${role}-login-form`}>
         <div>
-          <Label htmlFor="ident" className="text-xs sm:text-sm font-semibold text-slate-700">
+          <Label htmlFor="ident" className="text-xs font-semibold text-slate-700">
             {isHindi ? "मोबाइल नंबर" : "Mobile Number"}
           </Label>
           <Input
@@ -98,7 +98,7 @@ export function LoginForm({ role }) {
             required
             value={identifier}
             onChange={(e) => setIdentifier(e.target.value)}
-            className={`mt-1.5 h-13 sm:h-14 rounded-xl text-base px-4 border-slate-200 transition-all focus:ring-2 ${
+            className={`mt-1 h-10.5 rounded-xl text-sm px-3.5 border-slate-200 transition-all focus:ring-2 ${
               isFarmer
                 ? "focus:border-emerald-500 focus:ring-emerald-500/20"
                 : "focus:border-indigo-500 focus:ring-indigo-500/20"
@@ -110,7 +110,7 @@ export function LoginForm({ role }) {
 
         <div>
           <div className="flex items-center justify-between">
-            <Label htmlFor="pwd" className="text-xs sm:text-sm font-semibold text-slate-700">
+            <Label htmlFor="pwd" className="text-xs font-semibold text-slate-700">
               {isHindi ? "पासवर्ड" : "Password"}
             </Label>
             <Link
@@ -123,7 +123,7 @@ export function LoginForm({ role }) {
               {isHindi ? "पासवर्ड भूल गए?" : "Forgot Password?"}
             </Link>
           </div>
-          <div className="mt-1.5">
+          <div className="mt-1">
             <PasswordField
               id="pwd"
               value={password}
@@ -137,7 +137,7 @@ export function LoginForm({ role }) {
 
         <div className="flex items-center gap-2 pt-0.5">
           <Checkbox id="remember" data-testid={`${role}-remember`} className="rounded-md" />
-          <Label htmlFor="remember" className="text-xs sm:text-sm font-medium text-slate-600 cursor-pointer">
+          <Label htmlFor="remember" className="text-xs font-medium text-slate-600 cursor-pointer">
             {isHindi ? "मुझे याद रखें" : "Remember me"}
           </Label>
         </div>
@@ -145,7 +145,7 @@ export function LoginForm({ role }) {
         <Button
           type="submit"
           disabled={loading}
-          className={`group/btn w-full h-13 sm:h-14 rounded-xl font-semibold text-base text-white shadow-sm hover:shadow-md cursor-pointer active:scale-[0.99] transition-all flex items-center justify-center gap-1.5 focus:ring-2 focus:ring-offset-2 ${
+          className={`group/btn w-full h-10.5 sm:h-11 rounded-xl font-semibold text-sm sm:text-base text-white shadow-sm hover:shadow-md cursor-pointer active:scale-[0.99] transition-all flex items-center justify-center gap-1.5 focus:ring-2 focus:ring-offset-2 ${
             isFarmer
               ? "bg-emerald-600 hover:bg-emerald-700 focus:ring-emerald-500 hover:shadow-emerald-600/20"
               : "bg-indigo-600 hover:bg-indigo-700 focus:ring-indigo-500 hover:shadow-indigo-600/20"
@@ -153,7 +153,7 @@ export function LoginForm({ role }) {
           data-testid={`${role}-login-submit`}
         >
           {loading ? (
-            <Loader2 className="h-5 w-5 animate-spin" />
+            <Loader2 className="h-4 w-4 animate-spin" />
           ) : (
             <>
               <span>{isHindi ? "लॉगिन" : "Login"}</span>
@@ -164,7 +164,7 @@ export function LoginForm({ role }) {
       </form>
 
       {/* Account Creation Link */}
-      <div className="mt-5 text-center text-xs sm:text-sm text-slate-600">
+      <div className="mt-2 text-center text-xs text-slate-600">
         {isFarmer ? (
           <>
             {isHindi ? "समृद्ध पे पर नए हैं? " : "New to Samriddh Pay? "}
@@ -193,10 +193,10 @@ export function LoginForm({ role }) {
       {/* Secondary Demo Experience Button */}
       <button
         onClick={goDemo}
-        className="mt-4 flex w-full items-center justify-center gap-2 rounded-xl border border-amber-200/90 bg-amber-50/80 py-3 px-4 text-xs sm:text-sm font-semibold text-amber-900 transition-all hover:bg-amber-100 hover:border-amber-300"
+        className="mt-2 flex w-full items-center justify-center gap-1.5 rounded-xl border border-amber-200/90 bg-amber-50/80 py-1.5 px-3 text-xs font-semibold text-amber-900 transition-all hover:bg-amber-100 hover:border-amber-300"
         data-testid={`${role}-explore-demo`}
       >
-        <FlaskConical className="h-4 w-4 text-amber-700" />
+        <FlaskConical className="h-3.5 w-3.5 text-amber-700" />
         <span>
           {isFarmer
             ? isHindi
@@ -209,7 +209,7 @@ export function LoginForm({ role }) {
       </button>
 
       {/* Cross-Role Switching */}
-      <div className="mt-5 pt-4 border-t border-slate-100 text-center text-xs sm:text-sm text-slate-500">
+      <div className="mt-2 pt-1.5 border-t border-slate-100 text-center text-xs text-slate-500">
         {isFarmer ? (
           <span>
             {isHindi ? "क्या आप मर्चेंट हैं? " : "Are you a merchant? "}
@@ -236,7 +236,7 @@ export function LoginForm({ role }) {
       </div>
 
       {/* Demo Credentials Box */}
-      <div className="mt-3.5 rounded-xl bg-slate-50 border border-slate-200/70 p-2.5 text-center text-[11px] text-slate-500">
+      <div className="mt-1.5 rounded-lg bg-slate-50 border border-slate-200/70 py-1 px-2 text-center text-[10.5px] text-slate-500">
         <span className="font-semibold text-slate-600">
           {isHindi ? "डेमो लॉगिन: " : "Demo login: "}
         </span>
@@ -247,6 +247,8 @@ export function LoginForm({ role }) {
     </div>
   );
 }
+
+
 
 
 export function RegisterForm({ role }) {
