@@ -22,17 +22,17 @@ export function Hero() {
   const isHi = lang === "hi";
 
   return (
-    <section className="relative overflow-hidden pt-28 pb-14 sm:pt-32 sm:pb-16 lg:pt-32 lg:pb-18">
+    <section className="relative overflow-hidden pt-24 pb-12 sm:pt-28 sm:pb-14 lg:pt-28 lg:pb-14">
       {/* Background Ambience */}
       <div className="absolute inset-0 -z-10 bg-grid-faint opacity-50" />
       <div className="absolute -top-32 right-0 -z-10 h-96 w-96 rounded-full bg-indigo-200/35 blur-3xl" />
       <div className="absolute top-40 -left-20 -z-10 h-80 w-80 rounded-full bg-emerald-200/25 blur-3xl" />
       
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-8">
+        <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-10 xl:gap-12">
           
           {/* Left Column: Text & CTAs (~45% to 50%) */}
-          <div className="animate-fade-up lg:col-span-7 xl:col-span-6">
+          <div className="animate-fade-up lg:col-span-6 xl:col-span-6 max-w-[580px]">
             
             {/* 1. Hero Badge */}
             <div className="inline-flex items-center gap-2 rounded-full border border-emerald-200/80 bg-emerald-50/80 px-3.5 py-1.5 text-xs sm:text-sm font-medium text-emerald-900 shadow-sm">
@@ -41,11 +41,11 @@ export function Hero() {
             </div>
 
             {/* 2. Hero Headline */}
-            <h1 className="mt-5 sm:mt-6 font-display text-4xl sm:text-5xl lg:text-[54px] xl:text-[60px] font-black leading-[1.12] tracking-tight text-slate-900">
+            <h1 className="mt-4 sm:mt-5 font-display text-3xl sm:text-4xl lg:text-[48px] xl:text-[54px] font-black leading-[1.12] tracking-tight text-slate-900 max-w-[580px]">
               {isHi ? (
                 <>
                   <span className="block text-slate-900">खेती और किसान के लिए</span>
-                  <span className="block text-slate-900">
+                  <span className="block text-slate-900 mt-1">
                     <span className="bg-gradient-to-r from-emerald-600 via-indigo-600 to-indigo-700 bg-clip-text text-transparent">
                       सुलभ समाधान।
                     </span>
@@ -54,7 +54,7 @@ export function Hero() {
               ) : (
                 <>
                   <span className="block text-slate-900">We’re Farming</span>
-                  <span className="block text-slate-900">
+                  <span className="block text-slate-900 mt-1">
                     <span className="bg-gradient-to-r from-emerald-600 via-indigo-600 to-indigo-700 bg-clip-text text-transparent">
                       Solutions
                     </span>{" "}
@@ -65,14 +65,14 @@ export function Hero() {
             </h1>
 
             {/* 3. Hero Description */}
-            <p className="mt-5 sm:mt-6 max-w-[540px] text-base leading-relaxed text-slate-600 sm:text-lg">
+            <p className="mt-4 sm:mt-5 max-w-[520px] text-base leading-relaxed text-slate-600 sm:text-[17px]">
               {isHi
                 ? "हम किसानों को भरोसेमंद कृषि दुकानदारों और विनियमित ऋण साझेदारों से जोड़ते हैं, ताकि सही समय पर बीज, खाद और खेती की ज़रूरी चीज़ों तक आसान पहुंच मिल सके।"
                 : "We connect farmers with trusted agri-retailers and regulated lending partners, making it easier to access the seeds, fertilizers, and farm essentials they need, right when they need them."}
             </p>
 
             {/* 4. CTAs */}
-            <div className="mt-7 sm:mt-8 flex flex-wrap items-center gap-3">
+            <div className="mt-6 sm:mt-7 flex flex-wrap items-center gap-3">
               <Button
                 size="lg"
                 onClick={() => navigate("/check-eligibility")}
@@ -107,12 +107,12 @@ export function Hero() {
             </div>
 
             {/* 5. Trust Microcopy */}
-            <p className="mt-3.5 text-xs text-slate-500 font-medium tracking-wide">
+            <p className="mt-3 text-xs text-slate-500 font-medium tracking-wide">
               {isHi ? "सरल • पारदर्शी • किसान-केंद्रित" : "Simple • Transparent • Farmer-first"}
             </p>
 
             {/* Supporting Trust Badges */}
-            <div className="mt-5 flex flex-wrap items-center gap-4 text-xs text-slate-500">
+            <div className="mt-4 flex flex-wrap items-center gap-4 text-xs text-slate-500">
               <span className="flex items-center gap-1.5 text-slate-700 font-medium">
                 <ShieldCheck className="h-4 w-4 text-emerald-600 shrink-0" />
                 {isHi ? "संरचित बंद-लूप खरीद नियंत्रण" : "Structured Closed-Loop Input Controls"}
@@ -124,7 +124,7 @@ export function Hero() {
             </div>
 
             {/* Demo Mode Notice */}
-            <div className="mt-4 flex items-center gap-2 rounded-xl bg-amber-50/90 border border-amber-200/80 px-3.5 py-2 text-xs text-amber-900 leading-snug max-w-[540px]">
+            <div className="mt-3.5 flex items-center gap-2 rounded-xl bg-amber-50/90 border border-amber-200/80 px-3.5 py-2 text-xs text-amber-900 leading-snug max-w-[520px]">
               <AlertCircle className="h-4 w-4 text-amber-600 shrink-0" />
               <span>
                 {isHi
@@ -135,31 +135,29 @@ export function Hero() {
           </div>
 
           {/* Right Column: Visual Hero Art (~50% to 55%) */}
-          <div className="relative mx-auto w-full max-w-lg lg:max-w-none lg:col-span-5 xl:col-span-6">
-            <div className="relative aspect-[4/5] sm:aspect-square lg:aspect-[4/5] xl:aspect-[5/5] overflow-hidden rounded-[28px] border border-slate-200/80 bg-slate-100 shadow-[0_20px_50px_rgba(15,23,42,0.12)] ring-1 ring-slate-900/5">
+          <div className="relative mx-auto w-full max-w-lg lg:max-w-none lg:col-span-6 xl:col-span-6 flex items-center justify-center">
+            <div className="relative w-full aspect-[4/3] sm:aspect-[4/3] lg:aspect-[5/4] xl:aspect-[4/3] max-h-[480px] overflow-hidden rounded-[28px] border border-slate-200/80 bg-slate-100 shadow-[0_20px_50px_rgba(15,23,42,0.12)] ring-1 ring-slate-900/5">
               <img
                 src="/assets/hero-farmer-vibrant.jpg"
                 alt="Indian farmer holding wheat crops at sunrise"
                 className="h-full w-full object-cover object-[75%_30%]"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-slate-950/30 via-transparent to-transparent pointer-events-none" />
-            </div>
+              <div className="absolute inset-0 bg-gradient-to-t from-slate-950/25 via-transparent to-transparent pointer-events-none" />
 
-            <PhoneMockup className="absolute -right-4 -top-6 hidden sm:block animate-float-slow" />
-            <PaymentSuccessCard className="absolute -bottom-8 -left-4 hidden md:block" />
-            
-            <div className="absolute bottom-4 right-4 rounded-2xl border border-white/80 bg-white/95 p-3.5 backdrop-blur-md shadow-lg sm:right-6 max-w-xs transition-all hover:scale-105">
-              <div className="flex items-center gap-2.5">
-                <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-emerald-50 text-emerald-700 font-bold shrink-0">
-                  <Store className="h-4 w-4" />
-                </span>
-                <div>
-                  <p className="text-xs font-bold text-slate-800">
-                    {isHi ? "सत्यापित कृषि सेवा केंद्र" : "Verified Krishi Seva Kendra"}
-                  </p>
-                  <p className="text-[10px] text-slate-500 mt-0.5">
-                    {isHi ? "स्मार्ट इनवॉइस • सीधा बैंक सेटलमेंट" : "Smart Invoice • Direct Settlement"}
-                  </p>
+              {/* Verified Trust Badge inside image bottom right */}
+              <div className="absolute bottom-4 right-4 rounded-2xl border border-white/85 bg-white/95 p-3 sm:p-3.5 backdrop-blur-md shadow-lg max-w-xs transition-transform duration-200 hover:scale-[1.02]">
+                <div className="flex items-center gap-2.5">
+                  <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-emerald-50 text-emerald-700 font-bold shrink-0">
+                    <Store className="h-4 w-4" />
+                  </span>
+                  <div>
+                    <p className="text-xs font-bold text-slate-800">
+                      {isHi ? "सत्यापित कृषि सेवा केंद्र" : "Verified Krishi Seva Kendra"}
+                    </p>
+                    <p className="text-[10px] text-slate-500 mt-0.5">
+                      {isHi ? "स्मार्ट इनवॉइस • सीधा बैंक सेटलमेंट" : "Smart Invoice • Direct Settlement"}
+                    </p>
+                  </div>
                 </div>
               </div>
             </div>
