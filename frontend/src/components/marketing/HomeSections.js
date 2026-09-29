@@ -22,127 +22,218 @@ export function Hero() {
   const isHi = lang === "hi";
 
   return (
-    <section className="relative overflow-hidden pt-28 pb-16 sm:pt-32 lg:pb-24">
-      <div className="absolute inset-0 -z-10 bg-grid-faint opacity-60" />
-      <div className="absolute -top-32 right-0 -z-10 h-96 w-96 rounded-full bg-indigo-200/40 blur-3xl" />
-      <div className="absolute top-40 -left-20 -z-10 h-80 w-80 rounded-full bg-emerald-200/30 blur-3xl" />
+    <section className="relative overflow-hidden pt-28 pb-14 sm:pt-32 sm:pb-16 lg:pt-32 lg:pb-18">
+      {/* Background Ambience */}
+      <div className="absolute inset-0 -z-10 bg-grid-faint opacity-50" />
+      <div className="absolute -top-32 right-0 -z-10 h-96 w-96 rounded-full bg-indigo-200/35 blur-3xl" />
+      <div className="absolute top-40 -left-20 -z-10 h-80 w-80 rounded-full bg-emerald-200/25 blur-3xl" />
       
-      <div className="mx-auto grid max-w-7xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-2 lg:px-8">
-        <div className="animate-fade-up">
-          {/* Transparency Badge */}
-          <div className="inline-flex items-center gap-2 rounded-full border border-emerald-200 bg-emerald-50/90 px-3.5 py-1.5 text-xs sm:text-sm font-semibold text-emerald-800 shadow-sm">
-            <span className="flex h-2 w-2 rounded-full bg-emerald-600 animate-pulse"></span>
-            {isHi ? "कृषि क्रेडिट व वाणिज्य इंफ्रास्ट्रक्चर (पायलट-तैयार)" : "Agri-Credit & Rural Commerce Infrastructure"}
-          </div>
-
-          {/* Primary Headline */}
-          <h1 className="mt-5 font-display text-3xl sm:text-5xl lg:text-6xl font-black leading-[1.15] tracking-tight text-slate-900">
-            {isHi ? (
-              <>
-                किसानों के लिए समर्पित कृषि समाधान,{" "}
-                <span className="bg-gradient-to-r from-emerald-600 via-indigo-600 to-indigo-700 bg-clip-text text-transparent">
-                  We’re Farming Solutions for Farmers.
-                </span>
-              </>
-            ) : (
-              <>
-                We’re Farming Solutions{" "}
-                <span className="bg-gradient-to-r from-emerald-600 via-indigo-600 to-indigo-700 bg-clip-text text-transparent">
-                  for Farmers.
-                </span>
-              </>
-            )}
-          </h1>
-
-          {/* Subtitle */}
-          <p className="mt-5 max-w-xl text-base leading-relaxed text-slate-600 sm:text-lg">
-            {isHi
-              ? "हम किसानों को विश्वसनीय कृषि-विक्रेताओं और विनियमित ऋणदाता साझेदारों से जोड़ते हैं, जिससे उन्हें आवश्यक बीज, उर्वरक और कृषि उपकरण सही समय पर आसानी से उपलब्ध हो सकें।"
-              : "We connect farmers with trusted agri-retailers and regulated lending partners, making it easier to access the seeds, fertilizers, and farm essentials they need, right when they need them."}
-          </p>
-
-          {/* CTAs */}
-          <div className="mt-8 flex flex-wrap items-center gap-3">
-            <Button
-              size="lg"
-              onClick={() => navigate("/check-eligibility")}
-              data-testid="hero-explore-btn"
-              data-analytics="check-eligibility"
-              className="h-12 bg-indigo-600 px-6 text-sm sm:text-base font-semibold text-white shadow-[0_6px_20px_rgba(79,70,229,0.35)] hover:bg-indigo-700 active:scale-[0.98] transition-all"
-            >
-              {isHi ? "क्रेडिट पात्रता जांचें →" : "Check Credit Eligibility →"}
-            </Button>
-            <Button
-              size="lg"
-              variant="outline"
-              onClick={() => navigate("/how-it-works")}
-              data-testid="hero-how-it-works-btn"
-              data-analytics="how-it-works"
-              className="h-12 border-slate-300 px-6 text-sm sm:text-base font-medium text-slate-700 hover:border-indigo-300 hover:bg-indigo-50 hover:text-indigo-700 transition-all"
-            >
-              {isHi ? "प्रक्रिया कैसे काम करती है" : "See How It Works"}
-            </Button>
-            <Button
-              size="lg"
-              variant="ghost"
-              onClick={() => setVideo(true)}
-              data-testid="hero-watch-demo-btn"
-              data-analytics="demo-video"
-              className="h-12 px-4 text-sm font-medium text-slate-600 hover:text-indigo-600 hover:bg-slate-100/80 transition-all"
-            >
-              <PlayCircle className="h-4 w-4 mr-1.5 text-indigo-600" />
-              {isHi ? "डेमो देखें" : "Watch Demo"}
-            </Button>
-          </div>
-
-          {/* Supporting Trust Tag */}
-          <div className="mt-6 flex flex-wrap items-center gap-4 text-xs sm:text-sm text-slate-500">
-            <span className="flex items-center gap-1.5 text-slate-700 font-medium">
-              <ShieldCheck className="h-4 w-4 text-emerald-600" />
-              {isHi ? "संरचित बंद-लूप खरीद नियंत्रण" : "Structured Closed-Loop Input Controls"}
-            </span>
-            <span className="flex items-center gap-1.5 text-slate-700 font-medium">
-              <Building2 className="h-4 w-4 text-indigo-600" />
-              {isHi ? "विनियमित ऋणदाता साझेदारी" : "Partner-Led Regulated Credit"}
-            </span>
-          </div>
-
-          {/* Demo Mode Notice */}
-          <div className="mt-4 flex items-center gap-2 rounded-xl bg-amber-50/90 border border-amber-200/80 px-3.5 py-2 text-xs text-amber-900 leading-snug max-w-xl">
-            <AlertCircle className="h-4 w-4 text-amber-600 shrink-0" />
-            <span>
-              {isHi
-                ? "डेमो मोड: यह अनुभव प्रदर्शन डेटा का उपयोग करता है। यह वास्तविक क्रेडिट निर्णय, ऋण स्वीकृति, ऋण वितरण या वित्तीय लेनदेन का प्रतिनिधित्व नहीं करता।"
-                : "Demo Mode: This experience uses demonstration data and does not represent a live credit decision, loan approval, disbursement, or financial transaction."}
-            </span>
-          </div>
-        </div>
-
-        {/* Visual Hero Art */}
-        <div className="relative mx-auto w-full max-w-xl">
-          <div className="relative aspect-[4/5] overflow-hidden rounded-3xl soft-shadow-lg sm:aspect-[5/5] border border-slate-100">
-            <img src={IMG.heroFarmer} alt="Indian farmer in agricultural field" className="h-full w-full object-cover" />
-            <div className="absolute inset-0 bg-gradient-to-tr from-indigo-950/40 via-transparent to-transparent" />
-          </div>
-          <PhoneMockup className="absolute -right-4 -top-6 hidden sm:block animate-float-slow" />
-          <PaymentSuccessCard className="absolute -bottom-8 -left-4 hidden md:block" />
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-8">
           
-          <div className="absolute bottom-4 right-4 rounded-xl border border-white/80 bg-white/95 p-3.5 backdrop-blur shadow-md sm:right-6 max-w-xs">
-            <div className="flex items-center gap-2">
-              <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-emerald-50 text-emerald-700 font-bold">
-                <Store className="h-4 w-4" />
+          {/* Left Column: Text & CTAs (~45% to 50%) */}
+          <div className="animate-fade-up lg:col-span-7 xl:col-span-6">
+            
+            {/* 1. Hero Badge */}
+            <div className="inline-flex items-center gap-2 rounded-full border border-emerald-200/80 bg-emerald-50/80 px-3.5 py-1.5 text-xs sm:text-sm font-medium text-emerald-900 shadow-sm">
+              <Sprout className="h-3.5 w-3.5 text-emerald-600 shrink-0" />
+              <span>{isHi ? "किसानों और ग्रामीण व्यवसायों के लिए" : "Built for Farmers & Rural Businesses"}</span>
+            </div>
+
+            {/* 2. Hero Headline */}
+            <h1 className="mt-5 sm:mt-6 font-display text-4xl sm:text-5xl lg:text-[54px] xl:text-[60px] font-black leading-[1.12] tracking-tight text-slate-900">
+              {isHi ? (
+                <>
+                  <span className="block text-slate-900">खेती और किसान के लिए</span>
+                  <span className="block text-slate-900">
+                    <span className="bg-gradient-to-r from-emerald-600 via-indigo-600 to-indigo-700 bg-clip-text text-transparent">
+                      सुलभ समाधान।
+                    </span>
+                  </span>
+                </>
+              ) : (
+                <>
+                  <span className="block text-slate-900">We’re Farming</span>
+                  <span className="block text-slate-900">
+                    <span className="bg-gradient-to-r from-emerald-600 via-indigo-600 to-indigo-700 bg-clip-text text-transparent">
+                      Solutions
+                    </span>{" "}
+                    for Farmers.
+                  </span>
+                </>
+              )}
+            </h1>
+
+            {/* 3. Hero Description */}
+            <p className="mt-5 sm:mt-6 max-w-[540px] text-base leading-relaxed text-slate-600 sm:text-lg">
+              {isHi
+                ? "हम किसानों को भरोसेमंद कृषि दुकानदारों और विनियमित ऋण साझेदारों से जोड़ते हैं, ताकि सही समय पर बीज, खाद और खेती की ज़रूरी चीज़ों तक आसान पहुंच मिल सके।"
+                : "We connect farmers with trusted agri-retailers and regulated lending partners, making it easier to access the seeds, fertilizers, and farm essentials they need, right when they need them."}
+            </p>
+
+            {/* 4. CTAs */}
+            <div className="mt-7 sm:mt-8 flex flex-wrap items-center gap-3">
+              <Button
+                size="lg"
+                onClick={() => navigate("/check-eligibility")}
+                data-testid="hero-explore-btn"
+                data-analytics="check-eligibility"
+                className="group h-12 bg-indigo-600 px-6 text-sm sm:text-base font-semibold text-white shadow-md hover:shadow-lg shadow-indigo-600/25 hover:bg-indigo-700 hover:-translate-y-0.5 active:translate-y-0 transition-all duration-200 rounded-2xl flex items-center gap-2"
+              >
+                <span>{isHi ? "सांकेतिक पात्रता जांचें" : "Check Indicative Eligibility"}</span>
+                <ArrowRight className="h-4 w-4 group-hover:translate-x-1 transition-transform duration-200" />
+              </Button>
+              <Button
+                size="lg"
+                variant="outline"
+                onClick={() => navigate("/how-it-works")}
+                data-testid="hero-how-it-works-btn"
+                data-analytics="how-it-works"
+                className="h-12 border-slate-300 bg-white px-6 text-sm sm:text-base font-medium text-slate-700 hover:border-indigo-300 hover:bg-indigo-50/60 hover:text-indigo-700 hover:-translate-y-0.5 active:translate-y-0 transition-all duration-200 rounded-2xl"
+              >
+                {isHi ? "प्रक्रिया कैसे काम करती है" : "See How It Works"}
+              </Button>
+              <Button
+                size="lg"
+                variant="ghost"
+                onClick={() => setVideo(true)}
+                data-testid="hero-watch-demo-btn"
+                data-analytics="demo-video"
+                className="h-12 px-4 text-sm font-medium text-slate-600 hover:text-indigo-600 hover:bg-slate-100/80 transition-all rounded-2xl"
+              >
+                <PlayCircle className="h-4 w-4 mr-1.5 text-indigo-600" />
+                {isHi ? "डेमो देखें" : "Watch Demo"}
+              </Button>
+            </div>
+
+            {/* 5. Trust Microcopy */}
+            <p className="mt-3.5 text-xs text-slate-500 font-medium tracking-wide">
+              {isHi ? "सरल • पारदर्शी • किसान-केंद्रित" : "Simple • Transparent • Farmer-first"}
+            </p>
+
+            {/* Supporting Trust Badges */}
+            <div className="mt-5 flex flex-wrap items-center gap-4 text-xs text-slate-500">
+              <span className="flex items-center gap-1.5 text-slate-700 font-medium">
+                <ShieldCheck className="h-4 w-4 text-emerald-600 shrink-0" />
+                {isHi ? "संरचित बंद-लूप खरीद नियंत्रण" : "Structured Closed-Loop Input Controls"}
               </span>
-              <div>
-                <p className="text-xs font-bold text-slate-800">
-                  {isHi ? "सत्यापित कृषि सेवा केंद्र" : "Verified Krishi Seva Kendra"}
-                </p>
-                <p className="text-[10px] text-slate-500">
-                  {isHi ? "स्मार्ट इनवॉइस • सीधा बैंक सेटलमेंट" : "Smart Invoice • Direct Settlement"}
-                </p>
+              <span className="flex items-center gap-1.5 text-slate-700 font-medium">
+                <Building2 className="h-4 w-4 text-indigo-600 shrink-0" />
+                {isHi ? "विनियमित ऋणदाता साझेदारी" : "Partner-Led Regulated Credit"}
+              </span>
+            </div>
+
+            {/* Demo Mode Notice */}
+            <div className="mt-4 flex items-center gap-2 rounded-xl bg-amber-50/90 border border-amber-200/80 px-3.5 py-2 text-xs text-amber-900 leading-snug max-w-[540px]">
+              <AlertCircle className="h-4 w-4 text-amber-600 shrink-0" />
+              <span>
+                {isHi
+                  ? "डेमो मोड: यह अनुभव प्रदर्शन डेटा का उपयोग करता है। यह वास्तविक क्रेडिट निर्णय, ऋण स्वीकृति, ऋण वितरण या वित्तीय लेनदेन का प्रतिनिधित्व नहीं करता।"
+                  : "Demo Mode: This experience uses demonstration data and does not represent a live credit decision, loan approval, disbursement, or financial transaction."}
+              </span>
+            </div>
+          </div>
+
+          {/* Right Column: Visual Hero Art (~50% to 55%) */}
+          <div className="relative mx-auto w-full max-w-lg lg:max-w-none lg:col-span-5 xl:col-span-6">
+            <div className="relative aspect-[4/5] sm:aspect-square lg:aspect-[4/5] xl:aspect-[5/5] overflow-hidden rounded-[28px] border border-slate-200/80 bg-slate-100 shadow-[0_20px_50px_rgba(15,23,42,0.12)] ring-1 ring-slate-900/5">
+              <img
+                src="/assets/hero-farmer-vibrant.jpg"
+                alt="Indian farmer holding wheat crops at sunrise"
+                className="h-full w-full object-cover object-[75%_30%]"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-slate-950/30 via-transparent to-transparent pointer-events-none" />
+            </div>
+
+            <PhoneMockup className="absolute -right-4 -top-6 hidden sm:block animate-float-slow" />
+            <PaymentSuccessCard className="absolute -bottom-8 -left-4 hidden md:block" />
+            
+            <div className="absolute bottom-4 right-4 rounded-2xl border border-white/80 bg-white/95 p-3.5 backdrop-blur-md shadow-lg sm:right-6 max-w-xs transition-all hover:scale-105">
+              <div className="flex items-center gap-2.5">
+                <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-emerald-50 text-emerald-700 font-bold shrink-0">
+                  <Store className="h-4 w-4" />
+                </span>
+                <div>
+                  <p className="text-xs font-bold text-slate-800">
+                    {isHi ? "सत्यापित कृषि सेवा केंद्र" : "Verified Krishi Seva Kendra"}
+                  </p>
+                  <p className="text-[10px] text-slate-500 mt-0.5">
+                    {isHi ? "स्मार्ट इनवॉइस • सीधा बैंक सेटलमेंट" : "Smart Invoice • Direct Settlement"}
+                  </p>
+                </div>
               </div>
             </div>
           </div>
+
         </div>
+
+        {/* 6. Section 12: Business Model Strip Below Hero */}
+        <div className="mt-14 sm:mt-16 pt-8 border-t border-slate-200/80">
+          <div className="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4 lg:gap-6 bg-white/70 backdrop-blur-sm rounded-3xl p-5 sm:p-6 border border-slate-200/80 shadow-sm">
+            
+            {/* Step 1 */}
+            <div className="flex items-center gap-3.5 flex-1">
+              <span className="font-mono text-xs font-bold text-emerald-700 bg-emerald-50 border border-emerald-200/90 rounded-xl px-2.5 py-1.5 shrink-0">
+                01
+              </span>
+              <div>
+                <h4 className="text-xs sm:text-sm font-bold text-slate-900">
+                  {isHi ? "किसान आवश्यकताएं" : "Farmer Needs"}
+                </h4>
+                <p className="text-[11px] sm:text-xs text-slate-500 mt-0.5 leading-snug">
+                  {isHi ? "बीज, खाद व खेती की अनिवार्य वस्तुएं" : "Seeds, fertilizers & farm essentials"}
+                </p>
+              </div>
+            </div>
+
+            {/* Desktop Connector 1 */}
+            <div className="hidden md:flex items-center text-slate-300 shrink-0">
+              <ArrowRight className="w-4 h-4 text-slate-400" />
+            </div>
+
+            {/* Step 2 */}
+            <div className="flex items-center gap-3.5 flex-1">
+              <span className="font-mono text-xs font-bold text-indigo-700 bg-indigo-50 border border-indigo-200/90 rounded-xl px-2.5 py-1.5 shrink-0">
+                02
+              </span>
+              <div>
+                <h4 className="text-xs sm:text-sm font-bold text-slate-900">
+                  {isHi ? "भरोसेमंद कृषि विक्रेता" : "Trusted Agri-Retailer"}
+                </h4>
+                <p className="text-[11px] sm:text-xs text-slate-500 mt-0.5 leading-snug">
+                  {isHi ? "स्थानीय कृषि सेवा केंद्रों से प्रामाणिक आपूर्ति" : "Local access to agricultural inputs"}
+                </p>
+              </div>
+            </div>
+
+            {/* Desktop Connector 2 */}
+            <div className="hidden md:flex items-center text-slate-300 shrink-0">
+              <ArrowRight className="w-4 h-4 text-slate-400" />
+            </div>
+
+            {/* Step 3 */}
+            <div className="flex items-center gap-3.5 flex-1">
+              <span className="font-mono text-xs font-bold text-purple-700 bg-purple-50 border border-purple-200/90 rounded-xl px-2.5 py-1.5 shrink-0">
+                03
+              </span>
+              <div>
+                <div className="flex items-center gap-1.5 flex-wrap">
+                  <h4 className="text-xs sm:text-sm font-bold text-slate-900">
+                    {isHi ? "विनियमित ऋण साझेदार" : "Regulated Lending Partner"}
+                  </h4>
+                  <span className="text-[9px] sm:text-[10px] font-semibold text-amber-700 bg-amber-50 border border-amber-200/80 px-1.5 py-0.5 rounded-full">
+                    {isHi ? "भावी / नियोजित" : "Future / Planned"}
+                  </span>
+                </div>
+                <p className="text-[11px] sm:text-xs text-slate-500 mt-0.5 leading-snug">
+                  {isHi ? "भावी विनियमित वित्तीय संरचना" : "Future regulated financing layer"}
+                </p>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
       </div>
       <VideoModal open={video} onOpenChange={setVideo} />
     </section>
