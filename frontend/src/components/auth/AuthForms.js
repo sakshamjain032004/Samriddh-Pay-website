@@ -9,13 +9,31 @@ import { useLanguage } from "@/context/LanguageContext";
 import { toast } from "sonner";
 import { Eye, EyeOff, Loader2, ArrowRight, FlaskConical } from "lucide-react";
 
-function PasswordField({ id, value, onChange, testid, placeholder = "Password" }) {
+function PasswordField({ id, value, onChange, testid, placeholder = "Password", isFarmer }) {
   const [show, setShow] = useState(false);
   return (
     <div className="relative">
-      <Input id={id} type={show ? "text" : "password"} required value={value} onChange={onChange} className="pr-10" placeholder={placeholder} data-testid={testid} />
-      <button type="button" onClick={() => setShow(!show)} className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600" aria-label="Toggle password">
-        {show ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+      <Input
+        id={id}
+        type={show ? "text" : "password"}
+        required
+        value={value}
+        onChange={onChange}
+        className={`h-13 sm:h-14 rounded-xl text-base px-4 pr-11 border-slate-200 transition-all focus:ring-2 ${
+          isFarmer
+            ? "focus:border-emerald-500 focus:ring-emerald-500/20"
+            : "focus:border-indigo-500 focus:ring-indigo-500/20"
+        }`}
+        placeholder={placeholder}
+        data-testid={testid}
+      />
+      <button
+        type="button"
+        onClick={() => setShow(!show)}
+        className="absolute right-3.5 top-1/2 -translate-y-1/2 p-1 text-slate-400 hover:text-slate-600 transition-colors focus:outline-none"
+        aria-label="Toggle password"
+      >
+        {show ? <EyeOff className="h-5 w-5" /> : <Eye className="h-5 w-5" />}
       </button>
     </div>
   );
@@ -29,7 +47,6 @@ export function LoginForm({ role }) {
   const [identifier, setIdentifier] = useState("");
   const [password, setPassword] = useState("");
   const [loading, setLoading] = useState(false);
-  const accent = isFarmer ? "green" : "indigo";
   const isHindi = lang === "hi";
 
   const submit = async (e) => {
@@ -50,58 +67,73 @@ export function LoginForm({ role }) {
 
   return (
     <div>
-      <h1 className="font-display text-2xl font-bold text-slate-900 sm:text-3xl">
-        {isHindi
-          ? isFarmer
-            ? "किसान लॉगिन"
-            : "मर्चेंट लॉगिन"
-          : isFarmer
-          ? "Farmer Login"
-          : "Merchant Login"}
+      {/* Role-Specific Heading & Subheading */}
+      <h1 className="font-display text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 leading-tight">
+        {isFarmer
+          ? isHindi
+            ? "वापसी पर स्वागत है, किसान 🌱"
+            : "Welcome back, Farmer 🌱"
+          : isHindi
+          ? "वापसी पर स्वागत है, मर्चेंट 🏪"
+          : "Welcome back, Merchant 🏪"}
       </h1>
-      <p className="mt-2 text-sm text-slate-500">
-        {isHindi
-          ? isFarmer
-            ? "अपने समृद्ध पे खाते में लॉगिन करें और क्रेडिट व भुगतान प्रबंधित करें।"
-            : "अपने मर्चेंट खाते में लॉगिन करें और दैनिक बिक्री व सेटलमेंट प्रबंधित करें।"
-          : isFarmer
-          ? "Access your Samriddh Pay account and manage your payments."
-          : "Manage your payments, transactions and business activity."}
+      <p className="mt-2 text-sm sm:text-base text-slate-500 leading-normal">
+        {isFarmer
+          ? isHindi
+            ? "अपने समृद्ध पे अकाउंट में प्रवेश करें और अपनी किसान यात्रा प्रबंधित करें।"
+            : "Access your Samriddh Pay account and manage your farm journey."
+          : isHindi
+          ? "अपने समृद्ध पे अकाउंट में प्रवेश करें और अपना बिज़नेस वर्कस्पेस प्रबंधित करें।"
+          : "Access your Samriddh Pay account and manage your business workspace."}
       </p>
 
-      <form onSubmit={submit} className="mt-7 space-y-4" data-testid={`${role}-login-form`}>
+      {/* Main Authentication Form */}
+      <form onSubmit={submit} className="mt-7 space-y-4 sm:space-y-4.5" data-testid={`${role}-login-form`}>
         <div>
-          <Label htmlFor="ident">
-            {isHindi
-              ? isFarmer
+          <Label htmlFor="ident" className="text-xs sm:text-sm font-semibold text-slate-700">
+            {isFarmer
+              ? isHindi
                 ? "मोबाइल नंबर"
-                : "मोबाइल नंबर या ईमेल"
-              : isFarmer
-              ? "Mobile Number"
-              : "Mobile / Email"}
+                : "Mobile Number"
+              : isHindi
+              ? "मोबाइल नंबर या ईमेल"
+              : "Mobile Number / Email"}
           </Label>
           <Input
             id="ident"
             required
             value={identifier}
             onChange={(e) => setIdentifier(e.target.value)}
-            className="mt-1.5"
+            className={`mt-1.5 h-13 sm:h-14 rounded-xl text-base px-4 border-slate-200 transition-all focus:ring-2 ${
+              isFarmer
+                ? "focus:border-emerald-500 focus:ring-emerald-500/20"
+                : "focus:border-indigo-500 focus:ring-indigo-500/20"
+            }`}
             placeholder={
-              isHindi
-                ? isFarmer
-                  ? "10 अंकों का मोबाइल नंबर"
-                  : "ईमेल या मोबाइल नंबर"
-                : isFarmer
-                ? "+91 Mobile Number"
+              isFarmer
+                ? isHindi
+                  ? "+91 मोबाइल नंबर"
+                  : "+91 Mobile Number"
+                : isHindi
+                ? "ईमेल या मोबाइल नंबर"
                 : "Email or Mobile Number"
             }
             data-testid={`${role}-login-identifier`}
           />
         </div>
+
         <div>
           <div className="flex items-center justify-between">
-            <Label htmlFor="pwd">{isHindi ? "पासवर्ड" : "Password"}</Label>
-            <Link to="/forgot-password" className={`text-xs font-medium text-${accent}-600 hover:underline`} data-testid={`${role}-forgot-link`}>
+            <Label htmlFor="pwd" className="text-xs sm:text-sm font-semibold text-slate-700">
+              {isHindi ? "पासवर्ड" : "Password"}
+            </Label>
+            <Link
+              to="/forgot-password"
+              className={`text-xs font-semibold hover:underline ${
+                isFarmer ? "text-emerald-700" : "text-indigo-700"
+              }`}
+              data-testid={`${role}-forgot-link`}
+            >
               {isHindi ? "पासवर्ड भूल गए?" : "Forgot Password?"}
             </Link>
           </div>
@@ -111,57 +143,120 @@ export function LoginForm({ role }) {
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               testid={`${role}-login-password`}
-              placeholder={isHindi ? "अपना पासवर्ड दर्ज करें" : "Enter Password"}
+              placeholder={isHindi ? "पासवर्ड दर्ज करें" : "Enter Password"}
+              isFarmer={isFarmer}
             />
           </div>
         </div>
-        <div className="flex items-center gap-2">
-          <Checkbox id="remember" data-testid={`${role}-remember`} />
-          <Label htmlFor="remember" className="text-sm font-normal text-slate-500">
+
+        <div className="flex items-center gap-2 pt-0.5">
+          <Checkbox id="remember" data-testid={`${role}-remember`} className="rounded-md" />
+          <Label htmlFor="remember" className="text-xs sm:text-sm font-medium text-slate-600 cursor-pointer">
             {isHindi ? "मुझे याद रखें" : "Remember me"}
           </Label>
         </div>
+
         <Button
           type="submit"
           disabled={loading}
-          className={`w-full text-white cursor-pointer active:scale-95 transition-all ${
-            isFarmer ? "bg-green-600 hover:bg-green-700" : "bg-indigo-600 hover:bg-indigo-700"
+          className={`group/btn w-full h-13 sm:h-14 rounded-xl font-semibold text-base text-white shadow-sm hover:shadow-md cursor-pointer active:scale-[0.99] transition-all flex items-center justify-center gap-2 focus:ring-2 focus:ring-offset-2 ${
+            isFarmer
+              ? "bg-emerald-600 hover:bg-emerald-700 focus:ring-emerald-500 hover:shadow-emerald-600/20"
+              : "bg-indigo-600 hover:bg-indigo-700 focus:ring-indigo-500 hover:shadow-indigo-600/20"
           }`}
           data-testid={`${role}-login-submit`}
         >
-          {loading ? <Loader2 className="h-4 w-4 animate-spin" /> : (isHindi ? "लॉग इन करें" : "Login")}
+          {loading ? (
+            <Loader2 className="h-5 w-5 animate-spin" />
+          ) : (
+            <>
+              <span>{isHindi ? "लॉगिन →" : "Login →"}</span>
+            </>
+          )}
         </Button>
       </form>
 
-      <div className="mt-5 text-center text-sm text-slate-500">
-        {isHindi ? "समृद्ध पे पर नए हैं?" : "New to Samriddh Pay?"}{" "}
-        <Link to={`/${role}/register`} className={`font-semibold text-${accent}-600 hover:underline`} data-testid={`${role}-create-account`}>
-          {isHindi
-            ? `नया ${isFarmer ? "किसान" : "मर्चेंट"} खाता बनाएं`
-            : `Create ${isFarmer ? "Farmer" : "Merchant"} Account`}
-        </Link>
+      {/* Account Creation Link */}
+      <div className="mt-5 text-center text-xs sm:text-sm text-slate-600">
+        {isFarmer ? (
+          <>
+            {isHindi ? "समृद्ध पे पर नए हैं? " : "New to Samriddh Pay? "}
+            <Link
+              to="/farmer/register"
+              className="font-bold text-emerald-700 hover:underline"
+              data-testid={`${role}-create-account`}
+            >
+              {isHindi ? "किसान अकाउंट बनाएं" : "Create Farmer Account"}
+            </Link>
+          </>
+        ) : (
+          <>
+            {isHindi ? "समृद्ध पे पर नए हैं? " : "New to Samriddh Pay? "}
+            <Link
+              to="/merchant/register"
+              className="font-bold text-indigo-700 hover:underline"
+              data-testid={`${role}-create-account`}
+            >
+              {isHindi ? "मर्चेंट अकाउंट बनाएं" : "Create Merchant Account"}
+            </Link>
+          </>
+        )}
       </div>
 
-      <button onClick={goDemo} className="mt-5 flex w-full items-center justify-center gap-2 rounded-xl border border-amber-200 bg-amber-50 py-2.5 text-sm font-semibold text-amber-700 transition-colors hover:bg-amber-100" data-testid={`${role}-explore-demo`}>
-        <FlaskConical className="h-4 w-4" /> {isHindi ? `सीधे ${isFarmer ? "किसान" : "मर्चेंट"} डेमो आज़माएं` : `Explore ${isFarmer ? "Farmer" : "Merchant"} Demo`}
+      {/* Secondary Demo Experience Button */}
+      <button
+        onClick={goDemo}
+        className="mt-4 flex w-full items-center justify-center gap-2 rounded-xl border border-amber-200/90 bg-amber-50/80 py-3 px-4 text-xs sm:text-sm font-semibold text-amber-900 transition-all hover:bg-amber-100 hover:border-amber-300"
+        data-testid={`${role}-explore-demo`}
+      >
+        <FlaskConical className="h-4 w-4 text-amber-700" />
+        <span>
+          {isFarmer
+            ? isHindi
+              ? "किसान डेमो देखें"
+              : "Explore Farmer Demo"
+            : isHindi
+            ? "मर्चेंट डेमो देखें"
+            : "Explore Merchant Demo"}
+        </span>
       </button>
 
-      <p className="mt-6 text-center text-sm text-slate-500">
-        {isFarmer
-          ? (isHindi ? "क्या आप एक खाद/बीज विक्रेता हैं? " : "Are you a merchant? ")
-          : (isHindi ? "क्या आप एक किसान हैं? " : "Are you a farmer/customer? ")}
-        <Link to={isFarmer ? "/merchant/login" : "/farmer/login"} className="font-semibold text-slate-700 hover:text-indigo-600" data-testid={`${role}-switch-role`}>
-          {isFarmer
-            ? (isHindi ? "मर्चेंट के रूप में लॉगिन करें" : "Login as Merchant")
-            : (isHindi ? "किसान के रूप में लॉगिन करें" : "Login as Farmer")}{" "}
-          <ArrowRight className="inline h-3.5 w-3.5" />
-        </Link>
-      </p>
+      {/* Cross-Role Switching */}
+      <div className="mt-5 pt-4 border-t border-slate-100 text-center text-xs sm:text-sm text-slate-500">
+        {isFarmer ? (
+          <span>
+            {isHindi ? "क्या आप एक मर्चेंट हैं? " : "Are you a merchant? "}
+            <Link
+              to="/merchant/login"
+              className="font-bold text-slate-800 hover:text-indigo-600 transition-colors inline-flex items-center gap-0.5"
+              data-testid={`${role}-switch-role`}
+            >
+              <span>{isHindi ? "मर्चेंट के रूप में लॉगिन करें →" : "Login as Merchant →"}</span>
+            </Link>
+          </span>
+        ) : (
+          <span>
+            {isHindi ? "क्या आप एक किसान हैं? " : "Are you a farmer? "}
+            <Link
+              to="/farmer/login"
+              className="font-bold text-slate-800 hover:text-emerald-700 transition-colors inline-flex items-center gap-0.5"
+              data-testid={`${role}-switch-role`}
+            >
+              <span>{isHindi ? "किसान के रूप में लॉगिन करें →" : "Login as Farmer →"}</span>
+            </Link>
+          </span>
+        )}
+      </div>
 
-      <p className="mt-4 rounded-lg bg-slate-50 p-3 text-center text-xs text-slate-400">
-        {isHindi ? "डेमो लॉगिन: " : "Demo login: "}
-        {isFarmer ? "9000000001 / Farmer@123" : "9000000002 / Merchant@123"}
-      </p>
+      {/* Demo Credentials Box */}
+      <div className="mt-3.5 rounded-xl bg-slate-50 border border-slate-200/70 p-2.5 text-center text-[11px] text-slate-500">
+        <span className="font-semibold text-slate-600">
+          {isHindi ? "डेमो लॉगिन: " : "Demo login: "}
+        </span>
+        <span className="font-mono text-slate-700 font-medium">
+          {isFarmer ? "9000000001 / Farmer@123" : "9000000002 / Merchant@123"}
+        </span>
+      </div>
     </div>
   );
 }
