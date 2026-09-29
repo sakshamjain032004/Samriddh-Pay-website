@@ -26,6 +26,7 @@ export default function MerchantDashboard() {
   const [journeyData, setJourneyData] = useState(null);
   const [loading, setLoading] = useState(true);
   const [collectOpen, setCollectOpen] = useState(false);
+  const [capitalModalOpen, setCapitalModalOpen] = useState(false);
 
   const loadData = useCallback(async () => {
     setLoading(true);
@@ -517,10 +518,10 @@ export default function MerchantDashboard() {
 
             <div className="flex flex-col sm:flex-row gap-3">
               <Button
-                onClick={() => navigate("/loan-options")}
+                onClick={() => setCapitalModalOpen(true)}
                 className="bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-xs font-semibold px-4 py-2 border-none shadow-md shadow-indigo-600/30"
               >
-                {isHi ? "सांकेतिक विकल्प देखें" : "View Indicative Options"}
+                {isHi ? "कार्यशील पूंजी विवरण देखें" : "View Working Capital Details"}
               </Button>
               <Button
                 onClick={() => navigate("/merchant/settlements")}
@@ -552,6 +553,126 @@ export default function MerchantDashboard() {
         role="merchant"
         onComplete={handleCompleteCollect}
       />
+      {/* Dedicated Merchant Working Capital / Inventory Stocking Modal */}
+      {capitalModalOpen && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4">
+          <div className="bg-white rounded-3xl max-w-2xl w-full p-6 sm:p-8 shadow-2xl border border-slate-200 animate-in fade-in zoom-in duration-200 max-h-[90vh] overflow-y-auto">
+            <div className="flex items-center justify-between pb-4 border-b border-slate-100">
+              <div className="flex items-center gap-2">
+                <span className="w-8 h-8 rounded-xl bg-indigo-50 text-indigo-700 flex items-center justify-center font-bold">
+                  ₹
+                </span>
+                <div>
+                  <h3 className="text-base sm:text-lg font-display font-bold text-slate-900">
+                    {isHi ? "मर्चेंट कार्यशील पूंजी एवं इन्वेंटरी क्रेडिट (पायलट)" : "Merchant Working Capital & Inventory Credit (Pilot)"}
+                  </h3>
+                  <p className="text-[11px] text-slate-500">
+                    {isHi ? "कृषि सेवा केंद्र मौसमी खाद-बीज अग्रिम खरीद सुविधा" : "Krishi Kendra seasonal input procurement credit assessment"}
+                  </p>
+                </div>
+              </div>
+              <button
+                onClick={() => setCapitalModalOpen(false)}
+                className="text-slate-400 hover:text-slate-600 p-1 rounded-xl text-lg font-bold"
+              >
+                ✕
+              </button>
+            </div>
+
+            <div className="mt-6 space-y-6">
+              {/* Highlight Limit Card */}
+              <div className="rounded-2xl bg-gradient-to-br from-indigo-900 to-slate-900 text-white p-5 shadow-inner">
+                <span className="text-[10px] font-bold uppercase tracking-wider text-indigo-300 bg-indigo-950 px-2.5 py-0.5 rounded-full border border-indigo-700/60">
+                  {isHi ? "सांकेतिक मौसमी सुविधा सीमा" : "Indicative Seasonal Credit Limit"}
+                </span>
+                <p className="mt-2 text-3xl font-display font-bold text-indigo-400 font-mono">
+                  ₹15,00,000
+                </p>
+                <p className="text-xs text-slate-300 mt-1">
+                  {isHi
+                    ? "कृषि सेवा केंद्र के मासिक टर्नओवर एवं इनपुट मांग के आधार पर आकलित सांकेतिक सीमा।"
+                    : "Estimated working capital ceiling based on seasonal Krishi Kendra throughput and validated inputs."}
+                </p>
+              </div>
+
+              {/* Assessment Parameters Grid */}
+              <div>
+                <h4 className="text-xs font-bold text-slate-900 uppercase tracking-wider mb-3">
+                  {isHi ? "मूल्यांकन एवं पात्रता मानदंड (Underwriting Criteria)" : "Underwriting & Assessment Criteria"}
+                </h4>
+                <div className="grid gap-3 sm:grid-cols-2 text-xs">
+                  <div className="bg-slate-50 rounded-2xl p-3.5 border border-slate-100">
+                    <span className="font-bold text-indigo-700 block mb-0.5">
+                      {isHi ? "1. व्यापारिक इतिहास" : "1. Operating History"}
+                    </span>
+                    <p className="text-slate-600 text-[11px] leading-relaxed">
+                      {isHi ? "न्यूनतम 2+ कृषि मौसम (रबी/खरीफ) का निरंतर संचालन व बिक्री इतिहास।" : "Minimum 2+ seasonal agricultural operating cycles in the district."}
+                    </p>
+                  </div>
+
+                  <div className="bg-slate-50 rounded-2xl p-3.5 border border-slate-100">
+                    <span className="font-bold text-indigo-700 block mb-0.5">
+                      {isHi ? "2. इन्वेंटरी टर्नओवर" : "2. Inventory Turnover Velocity"}
+                    </span>
+                    <p className="text-slate-600 text-[11px] leading-relaxed">
+                      {isHi ? "खाद, प्रमाणित बीज व कीटनाशक स्टॉक का नियमित डिजिटल चालान व बिक्री।" : "Regular throughput of certified seeds, IFFCO fertilizers & crop protection."}
+                    </p>
+                  </div>
+
+                  <div className="bg-slate-50 rounded-2xl p-3.5 border border-slate-100">
+                    <span className="font-bold text-indigo-700 block mb-0.5">
+                      {isHi ? "3. वैध डीलरशिप लाइसेंस" : "3. Certified Dealer Licenses"}
+                    </span>
+                    <p className="text-slate-600 text-[11px] leading-relaxed">
+                      {isHi ? "कृषि विभाग का वैध खाद/कीटनाशक बिक्री लाइसेंस व जीएसटी पंजीकरण।" : "Valid state agricultural input distribution license & GSTIN documentation."}
+                    </p>
+                  </div>
+
+                  <div className="bg-slate-50 rounded-2xl p-3.5 border border-slate-100">
+                    <span className="font-bold text-indigo-700 block mb-0.5">
+                      {isHi ? "4. गैर-कस्टोडियल सेटलमेंट" : "4. Direct Non-Custodial Flow"}
+                    </span>
+                    <p className="text-slate-600 text-[11px] leading-relaxed">
+                      {isHi ? "सत्यापित आपूर्ति पर सीधे विनियमित बैंक से अधिकृत इनपुट सप्लायर को भुगतान।" : "Direct payment routing via partner bank escrow directly to manufacturers/dealers."}
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              {/* Regulatory Notice Banner */}
+              <div className="rounded-2xl bg-amber-50/90 border border-amber-200 p-4 text-xs text-amber-950 flex items-start gap-3">
+                <ShieldAlert className="w-5 h-5 text-amber-700 shrink-0 mt-0.5" />
+                <div className="leading-relaxed">
+                  <strong>{isHi ? "नियामक एवं पायलट अस्वीकरण:" : "Regulatory & Pilot Disclaimer:"}</strong>{" "}
+                  {isHi
+                    ? "समृद्ध पे स्वयं ऋणदाता, बैंक या गैर-बैंकिंग वित्तीय कंपनी (NBFC) नहीं है। यह स्क्रीन केवल पायलट मूल्यांकन प्रदर्शित करती है। अंतिम साख सीमा एवं ब्याज दरें भारतीय रिजर्व बैंक द्वारा लाइसेंस प्राप्त बैंकिंग भागीदारों के स्वतंत्र निर्णय के अधीन हैं।"
+                    : "Samriddh Pay is a technology platform and does not lend money, approve credit, or act as an NBFC/bank. All credit decisions, limits, and pricing are determined solely by regulated partner financial institutions."}
+                </div>
+              </div>
+            </div>
+
+            {/* Modal Actions */}
+            <div className="mt-6 pt-4 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3">
+              <Button
+                variant="outline"
+                onClick={() => {
+                  setCapitalModalOpen(false);
+                  navigate("/merchant/settlements");
+                }}
+                className="rounded-xl text-xs border-indigo-200 text-indigo-700 hover:bg-indigo-50"
+              >
+                {isHi ? "पायलट सेटलमेंट आर्किटेक्चर देखें" : "View Settlement Architecture"}
+              </Button>
+              <Button
+                onClick={() => setCapitalModalOpen(false)}
+                className="bg-slate-900 hover:bg-slate-800 text-white rounded-xl text-xs px-5"
+              >
+                {isHi ? "समझ गया / बंद करें" : "Understood / Close"}
+              </Button>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }
