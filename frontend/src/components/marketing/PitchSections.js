@@ -11,24 +11,61 @@ import {
 const PLACEHOLDER = "[INSERT VERIFIED DATA]";
 
 /* ------------------------- MARKET OPPORTUNITY ------------------------- */
+/* ------------------------- MARKET OPPORTUNITY ------------------------- */
 export function MarketSection() {
+  const { lang } = useLanguage();
+  const isHi = lang === "hi";
+
   const drivers = [
-    { icon: Smartphone, title: "Digital Payments Growth", desc: "Rising adoption of digital payments across India." },
-    { icon: Wheat, title: "Rural Digitization", desc: "Expanding smartphone and internet access in rural areas." },
-    { icon: Store, title: "Agricultural Commerce", desc: "A large, fragmented agricultural trade ecosystem." },
-    { icon: Building2, title: "Merchant Digitization", desc: "Small merchants moving from cash to digital." },
-    { icon: Landmark, title: "Financial Inclusion", desc: "Policy focus on inclusive rural finance." },
+    { 
+      icon: Smartphone, 
+      title: isHi ? "डिजिटल भुगतान वृद्धि" : "Digital Payments Growth", 
+      desc: isHi ? "पूरे भारत में डिजिटल भुगतान को तेजी से अपनाना।" : "Rising adoption of digital payments across India." 
+    },
+    { 
+      icon: Wheat, 
+      title: isHi ? "ग्रामीण डिजिटलीकरण" : "Rural Digitization", 
+      desc: isHi ? "ग्रामीण इलाकों में स्मार्टफोन और इंटरनेट पहुंच का निरंतर विस्तार।" : "Expanding smartphone and internet access in rural areas." 
+    },
+    { 
+      icon: Store, 
+      title: isHi ? "कृषि वाणिज्य इकोसिस्टम" : "Agricultural Commerce", 
+      desc: isHi ? "एक विशाल, विस्तृत और बढ़ती हुई कृषि व्यापार संरचना।" : "A large, fragmented agricultural trade ecosystem." 
+    },
+    { 
+      icon: Building2, 
+      title: isHi ? "मर्चेंट डिजिटलीकरण" : "Merchant Digitization", 
+      desc: isHi ? "छोटे व्यापारियों का पारंपरिक नकदी से आधुनिक डिजिटल बिलिंग की ओर स्थानांतरण।" : "Small merchants moving from cash to digital." 
+    },
+    { 
+      icon: Landmark, 
+      title: isHi ? "वित्तीय समावेशन नीति" : "Financial Inclusion", 
+      desc: isHi ? "समावेशी ग्रामीण वित्तीय संरचना पर नीतिगत व संस्थागत फोकस।" : "Policy focus on inclusive rural finance." 
+    },
   ];
+
   return (
     <Section className="bg-slate-50">
-      <Reveal><SectionHeading eyebrow="Market Opportunity" title="A Large and Growing Opportunity" subtitle="Samriddh Pay operates at the intersection of digital payments, agriculture and financial inclusion." /></Reveal>
+      <Reveal>
+        <SectionHeading 
+          eyebrow={isHi ? "बाज़ार अवसर" : "Market Opportunity"} 
+          title={isHi ? "एक विशाल और बढ़ता हुआ अवसर" : "A Large and Growing Opportunity"} 
+          subtitle={isHi 
+            ? "समृद्ध पे डिजिटल भुगतान, कृषि और वित्तीय समावेशन के संगम पर कार्य करता है।" 
+            : "Samriddh Pay operates at the intersection of digital payments, agriculture and financial inclusion."} 
+        />
+      </Reveal>
       <div className="mt-12 grid gap-6 lg:grid-cols-3">
         <Reveal>
           <div className="flex h-full flex-col justify-center rounded-3xl bg-gradient-to-br from-indigo-600 to-purple-700 p-8 text-white">
             <Target className="h-8 w-8 text-indigo-200" />
-            <p className="mt-4 text-sm text-indigo-200">Total Addressable Market</p>
+            <p className="mt-4 text-sm text-indigo-200">{isHi ? "कुल प्राप्य बाज़ार (TAM)" : "Total Addressable Market"}</p>
             <p className="mt-1 font-display text-3xl font-bold">{PLACEHOLDER}</p>
-            <p className="mt-3 text-sm leading-relaxed text-indigo-100">Market sizing to be added from verified sources. We are validating bottom-up estimates through pilots.</p>
+            <p className="mt-3 text-sm leading-relaxed text-indigo-100">
+              {isHi 
+                ? "बाज़ार का आकार केवल सत्यापित स्रोतों से दर्ज किया जाएगा। हम पायलट के माध्यम से वास्तविक अनुमानों की पुष्टि कर रहे हैं।"
+                : "Market sizing to be added from verified sources. We are validating bottom-up estimates through pilots."}
+            </p>
           </div>
         </Reveal>
         <div className="grid gap-4 sm:grid-cols-2 lg:col-span-2">
@@ -43,22 +80,54 @@ export function MarketSection() {
           ))}
         </div>
       </div>
-      <p className="mt-6 text-center text-xs text-slate-400">Market statistics will be populated only from verified, citable sources.</p>
+      <p className="mt-6 text-center text-xs text-slate-400">
+        {isHi 
+          ? "बाज़ार के आँकड़े केवल सत्यापित और प्रमाणिक स्रोतों से ही जोड़े जाएंगे।"
+          : "Market statistics will be populated only from verified, citable sources."}
+      </p>
     </Section>
   );
 }
 
 /* ------------------------- BUSINESS MODEL ------------------------- */
 export function BusinessModelSection() {
+  const { lang } = useLanguage();
+  const isHi = lang === "hi";
+
   const streams = [
-    { icon: Coins, title: "Transaction Fees", desc: "A small fee on processed payments." },
-    { icon: Briefcase, title: "Merchant Services", desc: "Value-added tools and business features for merchants." },
-    { icon: Building2, title: "B2B Solutions", desc: "Payment infrastructure for agri-businesses and FPOs." },
-    { icon: HeartHandshake, title: "Enterprise Partnerships", desc: "Integrations with agricultural enterprises and institutions." },
+    { 
+      icon: Coins, 
+      title: isHi ? "लेनदेन शुल्क" : "Transaction Fees", 
+      desc: isHi ? "सत्यापित भुगतानों के प्रसंस्करण पर मामूली पारदर्शी शुल्क।" : "A small fee on processed payments." 
+    },
+    { 
+      icon: Briefcase, 
+      title: isHi ? "मर्चेंट सेवाएं" : "Merchant Services", 
+      desc: isHi ? "व्यापारियों के लिए डिजिटल वर्कस्पेस, इन्वेंटरी और बिलिंग सुविधाएं।" : "Value-added tools and business features for merchants." 
+    },
+    { 
+      icon: Building2, 
+      title: isHi ? "बी2बी समाधान" : "B2B Solutions", 
+      desc: isHi ? "कृषि सेवा केंद्रों और उत्पादक संगठनों (FPO) हेतु डिजिटल भुगतान इंफ्रास्ट्रक्चर।" : "Payment infrastructure for agri-businesses and FPOs." 
+    },
+    { 
+      icon: HeartHandshake, 
+      title: isHi ? "संस्थागत साझेदारियां" : "Enterprise Partnerships", 
+      desc: isHi ? "कृषि कंपनियों और वित्तीय संस्थानों के साथ सुरक्षित इंटीग्रेशन।" : "Integrations with agricultural enterprises and institutions." 
+    },
   ];
+
   return (
     <Section>
-      <Reveal><SectionHeading eyebrow="Business Model" title="How Samriddh Pay Creates Value" subtitle="A sustainable model built around the agricultural payment ecosystem." /></Reveal>
+      <Reveal>
+        <SectionHeading 
+          eyebrow={isHi ? "बिजनेस मॉडल" : "Business Model"} 
+          title={isHi ? "समृद्ध पे कैसे मूल्य सृजन करता है" : "How Samriddh Pay Creates Value"} 
+          subtitle={isHi 
+            ? "कृषि भुगतान और व्यापार इकोसिस्टम के अनुकूल निर्मित एक टिकाऊ मॉडल।" 
+            : "A sustainable model built around the agricultural payment ecosystem."} 
+        />
+      </Reveal>
       <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
         {streams.map((s, i) => (
           <Reveal key={s.title} delay={i * 80}>
@@ -70,23 +139,57 @@ export function BusinessModelSection() {
           </Reveal>
         ))}
       </div>
-      <p className="mt-6 text-center text-xs text-slate-400">Pricing and unit economics are being validated through pilots. Figures: {PLACEHOLDER}.</p>
+      <p className="mt-6 text-center text-xs text-slate-400">
+        {isHi 
+          ? "मूल्य निर्धारण और यूनिट इकोनॉमिक्स पायलट के माध्यम से सत्यापित किए जा रहे हैं।"
+          : `Pricing and unit economics are being validated through pilots. Figures: ${PLACEHOLDER}.`}
+      </p>
     </Section>
   );
 }
 
 /* ------------------------------ ROADMAP ------------------------------ */
 export function RoadmapSection() {
+  const { lang } = useLanguage();
+  const isHi = lang === "hi";
+
   const phases = [
-    { icon: Rocket, title: "MVP", desc: "Core farmer and merchant payment experience.", state: "Current" },
-    { icon: FlaskConical, title: "Pilot", desc: "Controlled rollout with early farmers and merchants." },
-    { icon: CheckCheck, title: "Validation", desc: "Refine product based on real usage and feedback." },
-    { icon: Globe, title: "Expansion", desc: "Grow across districts and merchant categories." },
-    { icon: TrendingUp, title: "Scale", desc: "Broaden the platform across the agricultural economy." },
+    { 
+      icon: Rocket, 
+      title: isHi ? "एमवीपी (MVP)" : "MVP", 
+      desc: isHi ? "किसानों और व्यापारियों के लिए बुनियादी भुगतान अनुभव।" : "Core farmer and merchant payment experience.", 
+      state: isHi ? "वर्तमान" : "Current" 
+    },
+    { 
+      icon: FlaskConical, 
+      title: isHi ? "पायलट परीक्षण" : "Pilot", 
+      desc: isHi ? "प्रारंभिक किसानों और व्यापारियों के साथ नियंत्रित परीक्षण।" : "Controlled rollout with early farmers and merchants." 
+    },
+    { 
+      icon: CheckCheck, 
+      title: isHi ? "सत्यापन व सुधार" : "Validation", 
+      desc: isHi ? "वास्तविक उपयोग और प्रतिक्रिया के आधार पर उत्पाद का शोधन।" : "Refine product based on real usage and feedback." 
+    },
+    { 
+      icon: Globe, 
+      title: isHi ? "क्षेत्रीय विस्तार" : "Expansion", 
+      desc: isHi ? "जिलों और विभिन्न मर्चेंट श्रेणियों में विस्तार।" : "Grow across districts and merchant categories." 
+    },
+    { 
+      icon: TrendingUp, 
+      title: isHi ? "वृहत स्तर (Scale)" : "Scale", 
+      desc: isHi ? "कृषि अर्थव्यवस्था में प्लेटफॉर्म का समग्र विस्तार।" : "Broaden the platform across the agricultural economy." 
+    },
   ];
   return (
     <Section className="bg-slate-50">
-      <Reveal><SectionHeading eyebrow="Roadmap" title="Our Path Forward" subtitle="A phased approach from product to scale." /></Reveal>
+      <Reveal>
+        <SectionHeading 
+          eyebrow={isHi ? "रोडमैप" : "Roadmap"} 
+          title={isHi ? "हमारा आगे का मार्ग" : "Our Path Forward"} 
+          subtitle={isHi ? "उत्पाद विकास से लेकर व्यापक विस्तार तक चरणबद्ध रणनीति।" : "A phased approach from product to scale."} 
+        />
+      </Reveal>
       <div className="mt-14 grid gap-6 md:grid-cols-5">
         {phases.map((p, i) => (
           <Reveal key={p.title} delay={i * 90}>
@@ -105,14 +208,26 @@ export function RoadmapSection() {
 
 /* ------------------------- FUNDING UTILIZATION ------------------------- */
 export function FundingSection() {
+  const { lang } = useLanguage();
+  const isHi = lang === "hi";
+
   const cats = [
-    { icon: Cog, title: "Product Development" }, { icon: Wrench, title: "Technology Infrastructure" },
-    { icon: FlaskConical, title: "Pilot & Validation" }, { icon: Globe, title: "Market Entry" },
-    { icon: ShieldCheck, title: "Security / Compliance" }, { icon: Users, title: "Operations" },
+    { icon: Cog, title: isHi ? "उत्पाद विकास" : "Product Development" }, 
+    { icon: Wrench, title: isHi ? "प्रौद्योगिकी अवसंरचना" : "Technology Infrastructure" },
+    { icon: FlaskConical, title: isHi ? "पायलट एवं सत्यापन" : "Pilot & Validation" }, 
+    { icon: Globe, title: isHi ? "बाज़ार प्रवेश" : "Market Entry" },
+    { icon: ShieldCheck, title: isHi ? "सुरक्षा एवं अनुपालन" : "Security / Compliance" }, 
+    { icon: Users, title: isHi ? "संचालन एवं ऑपरेशंस" : "Operations" },
   ];
   return (
     <Section>
-      <Reveal><SectionHeading eyebrow="Funding Utilization" title="How Funding Will Accelerate Samriddh Pay" subtitle="Investment focused on building a reliable, scalable and compliant platform." /></Reveal>
+      <Reveal>
+        <SectionHeading 
+          eyebrow={isHi ? "फंडिंग उपयोग" : "Funding Utilization"} 
+          title={isHi ? "फंडिंग से समृद्ध पे को कैसे गति मिलेगी" : "How Funding Will Accelerate Samriddh Pay"} 
+          subtitle={isHi ? "एक विश्वसनीय, मापनीय और विनियामक-अनुरूप प्लेटफॉर्म के निर्माण पर केंद्रित।" : "Investment focused on building a reliable, scalable and compliant platform."} 
+        />
+      </Reveal>
       <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
         {cats.map((c, i) => (
           <Reveal key={c.title} delay={i * 70}>
@@ -126,21 +241,33 @@ export function FundingSection() {
           </Reveal>
         ))}
       </div>
-      <p className="mt-6 text-center text-xs text-slate-400">Allocation percentages will be finalised with verified figures.</p>
+      <p className="mt-6 text-center text-xs text-slate-400">
+        {isHi ? "आवंटन प्रतिशत सत्यापित आंकड़ों के साथ अंतिम रूप दिया जाएगा।" : "Allocation percentages will be finalised with verified figures."}
+      </p>
     </Section>
   );
 }
 
 /* ------------------------- KPI / OUTCOMES ------------------------- */
 export function KpiSection() {
-  const kpis = ["Pilot Users", "Merchant Onboarding", "Transactions Processed", "Geographical Coverage", "User Retention", "Product Milestones"];
+  const { lang } = useLanguage();
+  const isHi = lang === "hi";
+
+  const kpis = [
+    isHi ? "पायलट उपयोगकर्ता" : "Pilot Users", 
+    isHi ? "मर्चेंट ऑनबोर्डिंग" : "Merchant Onboarding", 
+    isHi ? "प्रसंस्कृत लेनदेन" : "Transactions Processed", 
+    isHi ? "भौगोलिक कवरेज" : "Geographical Coverage", 
+    isHi ? "उपयोगकर्ता प्रतिधारण" : "User Retention", 
+    isHi ? "उत्पाद मील के पत्थर" : "Product Milestones"
+  ];
   return (
     <Section className="bg-slate-900 text-white">
       <Reveal>
         <div className="mx-auto max-w-2xl text-center">
-          <Eyebrow className="border-white/15 bg-white/10 text-indigo-200">Expected Outcomes</Eyebrow>
-          <h2 className="mt-4 font-display text-2xl font-bold sm:text-3xl lg:text-4xl">What We Aim to Achieve</h2>
-          <p className="mt-4 text-base text-slate-300">Clear, measurable goals to be confirmed with verified targets.</p>
+          <Eyebrow className="border-white/15 bg-white/10 text-indigo-200">{isHi ? "अपेक्षित परिणाम" : "Expected Outcomes"}</Eyebrow>
+          <h2 className="mt-4 font-display text-2xl font-bold sm:text-3xl lg:text-4xl">{isHi ? "हमारा लक्ष्य क्या है" : "What We Aim to Achieve"}</h2>
+          <p className="mt-4 text-base text-slate-300">{isHi ? "सत्यापित लक्ष्यों के साथ स्पष्ट, मापने योग्य परिणाम।" : "Clear, measurable goals to be confirmed with verified targets."}</p>
         </div>
       </Reveal>
       <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
@@ -160,29 +287,69 @@ export function KpiSection() {
 
 /* ------------------------------ IMPACT ------------------------------ */
 export function ImpactSection() {
+  const { lang } = useLanguage();
+  const isHi = lang === "hi";
+
   const items = [
-    { icon: Landmark, title: "Fair Credit", desc: "Helping farmers get the right credit when they need it most." },
-    { icon: TrendingUp, title: "Easy Payments", desc: "Fast and clear payments between farmers and shopkeepers." },
-    { icon: Users, title: "Stronger Villages", desc: "Giving local farming communities modern and helpful tools." },
-    { icon: Leaf, title: "Better Harvests", desc: "Supporting farmers to focus on their crops, not their finances." },
+    { 
+      icon: Landmark, 
+      title: isHi ? "सुलभ व उचित क्रेडिट" : "Fair Credit", 
+      desc: isHi 
+        ? "किसानों को समय पर और पारदर्शी शर्तों के साथ आवश्यक ऋण सहायता उपलब्ध कराना।" 
+        : "Helping farmers get the right credit when they need it most." 
+    },
+    { 
+      icon: TrendingUp, 
+      title: isHi ? "आसान डिजिटल भुगतान" : "Easy Payments", 
+      desc: isHi 
+        ? "किसानों और स्थानीय कृषि सेवा केंद्रों के बीच तेज़, सुरक्षित और स्पष्ट लेनदेन।" 
+        : "Fast and clear payments between farmers and shopkeepers." 
+    },
+    { 
+      icon: Users, 
+      title: isHi ? "सशक्त ग्रामीण समुदाय" : "Stronger Villages", 
+      desc: isHi 
+        ? "स्थानीय कृषि व्यापार को आधुनिक, विश्वसनीय और लाभकारी डिजिटल साधन देना।" 
+        : "Giving local farming communities modern and helpful tools." 
+    },
+    { 
+      icon: Leaf, 
+      title: isHi ? "बेहतर फसल व उपज" : "Better Harvests", 
+      desc: isHi 
+        ? "किसानों को वित्तीय चिंताओं से मुक्त कर अपनी फसल और खेती पर ध्यान केंद्रित करने में सहयोग।" 
+        : "Supporting farmers to focus on their crops, not their finances." 
+    },
   ];
+
   return (
     <Section>
       <div className="grid items-center gap-12 lg:grid-cols-2">
         <Reveal>
           <div className="overflow-hidden rounded-3xl soft-shadow-lg">
-            <img src={IMG.fieldsAerial} alt="Aerial view of agricultural fields" className="h-96 w-full object-cover" />
+            <img 
+              src={IMG.fieldsAerial} 
+              alt={isHi ? "कृषि खेतों का विहंगम दृश्य" : "Aerial view of agricultural fields"} 
+              className="h-96 w-full object-cover" 
+            />
           </div>
         </Reveal>
         <Reveal delay={120}>
           <div>
-            <Eyebrow>Our Impact</Eyebrow>
-            <h2 className="mt-4 font-display text-2xl font-bold text-slate-900 sm:text-3xl lg:text-4xl">Building a Better Future for Farmers</h2>
-            <p className="mt-4 text-base leading-relaxed text-slate-500">Working together to make agriculture easy, profitable, and worry-free.</p>
+            <Eyebrow>{isHi ? "हमारा प्रभाव" : "Our Impact"}</Eyebrow>
+            <h2 className="mt-4 font-display text-2xl font-bold text-slate-900 sm:text-3xl lg:text-4xl">
+              {isHi ? "किसानों के लिए एक बेहतर भविष्य का निर्माण" : "Building a Better Future for Farmers"}
+            </h2>
+            <p className="mt-4 text-base leading-relaxed text-slate-500">
+              {isHi 
+                ? "कृषि को आसान, लाभदायक और वित्तीय रूप से सुरक्षित बनाने के लिए समर्पित।" 
+                : "Working together to make agriculture easy, profitable, and worry-free."}
+            </p>
             <div className="mt-6 grid gap-4 sm:grid-cols-2">
               {items.map((it) => (
                 <div key={it.title} className="rounded-2xl border border-slate-100 bg-white p-5 soft-shadow">
-                  <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-green-50"><it.icon className="h-5 w-5 text-green-700" /></span>
+                  <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-green-50">
+                    <it.icon className="h-5 w-5 text-green-700" />
+                  </span>
                   <h3 className="mt-3 font-display text-sm font-bold text-slate-900">{it.title}</h3>
                   <p className="mt-1.5 text-xs leading-relaxed text-slate-500">{it.desc}</p>
                 </div>
