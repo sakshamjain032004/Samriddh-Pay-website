@@ -1,6 +1,6 @@
 import React from "react";
 import { PageShell, PageHeader } from "@/components/PageShell";
-import { TeamSection, ImpactSection } from "@/components/marketing/PitchSections";
+import { TeamSection, MentorSection, ImpactSection } from "@/components/marketing/PitchSections";
 import { Section, Reveal } from "@/components/ui-bits";
 import { CTASection } from "@/components/marketing/HomeSections";
 import { Target, Eye, ShieldCheck } from "lucide-react";
@@ -59,6 +59,7 @@ export default function About() {
       </Section>
       <ImpactSection />
       <TeamSection />
+      <MentorSection />
       <CTASection />
     </PageShell>
   );

@@ -68,6 +68,7 @@ function App() {
             <Route path="/market" element={<Market />} />
             <Route path="/business-model" element={<BusinessModel />} />
             <Route path="/future-plan" element={<FuturePlan />} />
+            <Route path="/roadmap" element={<FuturePlan />} />
             <Route path="/impact" element={<Impact />} />
             <Route path="/about" element={<About />} />
             <Route path="/contact" element={<Contact />} />

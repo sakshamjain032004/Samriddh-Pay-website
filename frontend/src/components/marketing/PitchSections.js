@@ -5,7 +5,7 @@ import { useLanguage } from "@/context/LanguageContext";
 import {
   TrendingUp, Smartphone, Wheat, Store, Landmark, Coins, Briefcase, Building2,
   Rocket, FlaskConical, CheckCheck, Globe, ShieldCheck, Cog, Users, Wrench,
-  HeartHandshake, Leaf, Target, CircleDollarSign,
+  HeartHandshake, Leaf, Target, CircleDollarSign, GraduationCap,
 } from "lucide-react";
 
 const PLACEHOLDER = "[INSERT VERIFIED DATA]";
@@ -246,6 +246,8 @@ export function TeamSection() {
             : "A team combining ground agriculture knowledge, engineering, business strategy, and practical understanding of rural trade."} 
         />
       </Reveal>
+      
+      {/* Core Team Grid (4 members) */}
       <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
         {team.map((t, i) => (
           <Reveal key={t.name} delay={i * 80}>
@@ -263,6 +265,59 @@ export function TeamSection() {
             </div>
           </Reveal>
         ))}
+      </div>
+    </Section>
+  );
+}
+
+/* ------------------------------ MENTOR ------------------------------ */
+export function MentorSection() {
+  const { lang } = useLanguage();
+  const isHi = lang === "hi";
+
+  const mentor = {
+    name: "Dr. Shakuli Saxena",
+    role: isHi ? "मेंटर एवं अकादमिक सलाहकार" : "Mentor & Academic Advisor",
+    badge: isHi ? "मेंटर (Mentor)" : "Mentor",
+    image: "/assets/team/dr-shakuli-saxena.jpg",
+    desc: isHi
+      ? "ट्रेनिंग एवं प्लेसमेंट प्रमुख, कॉलेज ऑफ एग्रीकल्चर साइंसेज, टीएमयू (तीर्थंकर महावीर यूनिवर्सिटी)। डॉ. सक्सेना समृद्ध पे को कृषि विज्ञान अनुसंधान, टिकाऊ कृषि पद्धतियों और नवाचारों में रणनीतिक मेंटरशिप प्रदान करती हैं।"
+      : "Head of Training & Placement Cell and faculty at College of Agriculture Sciences, Teerthanker Mahaveer University (TMU). Dr. Saxena provides strategic mentorship, agricultural research guidance, and institutional direction for Samriddh Pay."
+  };
+
+  return (
+    <Section className="bg-white border-t border-slate-100">
+      <Reveal>
+        <SectionHeading 
+          eyebrow={isHi ? "मार्गदर्शक / मेंटर" : "Our Mentor"} 
+          title={isHi ? "संस्थागत एवं अकादमिक मेंटरशिप" : "Academic & Strategic Mentorship"} 
+          subtitle={isHi 
+            ? "कॉलेज ऑफ एग्रीकल्चर साइंसेज, टीएमयू (तीर्थंकर महावीर यूनिवर्सिटी) के प्रतिष्ठित मार्गदर्शन में समृद्ध पे का विकास।" 
+            : "Distinguished academic guidance and agricultural research mentorship from College of Agriculture Sciences, TMU."} 
+        />
+      </Reveal>
+
+      <div className="mt-10 max-w-2xl mx-auto">
+        <Reveal delay={90}>
+          <div className="relative flex flex-col items-center rounded-3xl border border-emerald-200/80 bg-gradient-to-b from-emerald-50/30 via-white to-white p-8 sm:p-10 text-center shadow-lg shadow-emerald-500/5 ring-1 ring-emerald-500/10">
+            <div className="absolute top-5 right-5">
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-100 px-3 py-1 text-xs font-bold text-emerald-800 border border-emerald-300">
+                <GraduationCap className="h-3.5 w-3.5 text-emerald-700" />
+                {mentor.badge}
+              </span>
+            </div>
+            <div className="relative">
+              <img 
+                src={mentor.image} 
+                alt={mentor.name} 
+                className="h-28 w-28 sm:h-32 sm:w-32 shrink-0 rounded-full object-cover shadow-md ring-4 ring-emerald-100" 
+              />
+            </div>
+            <h3 className="mt-5 font-display text-xl sm:text-2xl font-bold text-slate-900">{mentor.name}</h3>
+            <p className="mt-1 text-sm sm:text-base font-semibold text-emerald-700">{mentor.role}</p>
+            <p className="mt-4 text-xs sm:text-sm leading-relaxed text-slate-600 max-w-lg">{mentor.desc}</p>
+          </div>
+        </Reveal>
       </div>
     </Section>
   );

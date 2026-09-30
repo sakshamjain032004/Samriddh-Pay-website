@@ -48,9 +48,9 @@ export default function Contact() {
   };
 
   const info = [
-    { icon: Mail, label: isHi ? "ईमेल" : "Email", value: "support@samriddhpay.in" },
-    { icon: Phone, label: isHi ? "फोन / हेल्पलाइन" : "Phone / Helpline", value: "+91 98765 43210" },
-    { icon: MapPin, label: isHi ? "कार्यालय" : "Location", value: isHi ? "गोमती नगर, लखनऊ, उत्तर प्रदेश" : "Gomti Nagar, Lucknow, UP - 226010" },
+    { icon: Mail, label: isHi ? "ईमेल" : "Email", value: "sahajjain316@gmail.com", href: "mailto:sahajjain316@gmail.com" },
+    { icon: Phone, label: isHi ? "फोन / हेल्पलाइन" : "Phone / Helpline", value: "+91 89828 85204", href: "tel:8982885204" },
+    { icon: MapPin, label: isHi ? "कार्यालय" : "Location", value: isHi ? "टीएमयू यूनिवर्सिटी, मुरादाबाद (उत्तर प्रदेश)" : "TMU University, Moradabad, UP" },
   ];
 
   return (
@@ -83,7 +83,13 @@ export default function Contact() {
                   <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-indigo-50"><it.icon className="h-5 w-5 text-indigo-600" /></span>
                   <div>
                     <p className="text-xs font-medium text-slate-400">{it.label}</p>
-                    <p className="text-sm font-semibold text-slate-800">{it.value}</p>
+                    {it.href ? (
+                      <a href={it.href} className="text-sm font-semibold text-slate-800 hover:text-indigo-600 transition-colors">
+                        {it.value}
+                      </a>
+                    ) : (
+                      <p className="text-sm font-semibold text-slate-800">{it.value}</p>
+                    )}
                   </div>
                 </div>
               ))}

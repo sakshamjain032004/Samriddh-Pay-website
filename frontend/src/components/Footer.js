@@ -35,8 +35,9 @@ export function Footer() {
                 : "Closed-loop agricultural credit and commerce infrastructure connecting farmers, verified merchants, and regulated lending partners."}
             </p>
             <div className="mt-4 text-xs text-slate-500 space-y-1">
-              <p><strong>{lang === "hi" ? "पंजीकृत कार्यालय:" : "Registered Office:"}</strong> Gomti Nagar, Lucknow, UP - 226010</p>
-              <p><strong>{lang === "hi" ? "ईमेल:" : "Email:"}</strong> support@samriddhpay.in</p>
+              <p><strong>{lang === "hi" ? "पंजीकृत कार्यालय:" : "Registered Office:"}</strong> {lang === "hi" ? "टीएमयू यूनिवर्सिटी, मुरादाबाद, उत्तर प्रदेश" : "TMU University, Moradabad, UP"}</p>
+              <p><strong>{lang === "hi" ? "ईमेल:" : "Email:"}</strong> <a href="mailto:sahajjain316@gmail.com" className="hover:text-indigo-600 transition">sahajjain316@gmail.com</a></p>
+              <p><strong>{lang === "hi" ? "फोन:" : "Phone:"}</strong> <a href="tel:8982885204" className="hover:text-indigo-600 transition">+91 89828 85204</a></p>
             </div>
             <div className="mt-5 flex gap-2">
               {[Linkedin, Twitter, Instagram, Youtube].map((Icon, i) => (

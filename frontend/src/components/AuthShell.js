@@ -141,7 +141,9 @@ export function AuthShell({
           <img
             src={image || (isFarmer ? "/assets/farmer-login-hero.jpg" : "/assets/merchant-login-hero.jpg")}
             alt={isFarmer ? "Indian Farmer" : "Agri Retail Merchant"}
-            className="w-full h-40 sm:h-48 object-cover object-center"
+            className={`w-full h-44 sm:h-52 object-cover ${
+              isFarmer ? "object-[center_14%]" : "object-[center_16%]"
+            }`}
           />
           <div className="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-slate-950/30 to-transparent" />
           <div className="absolute bottom-3 left-4 right-4 flex items-center justify-between">

@@ -140,11 +140,13 @@ export default function LoginGateway() {
                 }`}
               >
                 {/* Top Image Banner with Small Badge */}
-                <div className="relative h-40 sm:h-44 w-full overflow-hidden rounded-t-2xl sm:rounded-t-3xl bg-slate-100">
+                <div className="relative h-48 sm:h-52 w-full overflow-hidden rounded-t-2xl sm:rounded-t-3xl bg-slate-100">
                   <img
                     src={r.image}
                     alt={r.imageAlt}
-                    className="h-full w-full object-cover object-center transition-transform duration-300 ease-out group-hover:scale-[1.02]"
+                    className={`h-full w-full object-cover transition-transform duration-300 ease-out group-hover:scale-[1.02] ${
+                      isFarmer ? "object-[center_14%]" : "object-[center_16%]"
+                    }`}
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-slate-950/45 via-slate-950/15 to-transparent pointer-events-none" />
 
