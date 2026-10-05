@@ -1,48 +1,64 @@
-import React, { useState, useEffect, useRef } from "react";
+import React, { useState, useEffect, useRef, useCallback } from "react";
 import { useNavigate, useLocation } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
-import { 
-  Mic, MicOff, Volume2, VolumeX, Send, X, Bot, Sparkles, 
-  ArrowRight, CheckCircle2, ChevronRight, MessageSquare, Play, RefreshCw, KeyRound
+import {
+  Mic, MicOff, Volume2, VolumeX, Send, X, Bot, Sparkles,
+  ChevronRight, Play, RotateCcw, AlertCircle
 } from "lucide-react";
-import { Button } from "@/components/ui/button";
 import { useLanguage } from "@/context/LanguageContext";
+import { useAuth } from "@/context/AuthContext";
+import {
+  resolveAssistantContext,
+  getWelcomeMessage,
+  getQuickPills,
+  resolveIntentAndRespond,
+  sanitizeForSpeech,
+} from "./voice/assistantData";
 
 export function VoiceAssistant() {
   const { lang } = useLanguage();
+  const auth = useAuth() || {};
+  const user = auth.user;
   const navigate = useNavigate();
   const location = useLocation();
 
+  const isHindi = lang === "hi";
+
+  // Assistant states
   const [isOpen, setIsOpen] = useState(false);
-  const [isListening, setIsListening] = useState(false);
-  const [isSpeaking, setIsSpeaking] = useState(false);
+  const [assistantState, setAssistantState] = useState("IDLE"); // IDLE | LISTENING | PROCESSING | SPEAKING | ERROR | UNSUPPORTED
   const [voiceEnabled, setVoiceEnabled] = useState(true);
   const [inputText, setInputText] = useState("");
   const [messages, setMessages] = useState([]);
+
   const recognitionRef = useRef(null);
   const messagesEndRef = useRef(null);
   const modalRef = useRef(null);
+  const inputRef = useRef(null);
 
-  const isHindi = lang === "hi";
+  // Determine current role/route context
+  const currentContext = resolveAssistantContext(location.pathname, user?.role);
 
-  // Auto-close assistant on route change so it never obstructs forms
+  // Auto-close assistant and cancel speech on route change
   useEffect(() => {
     setIsOpen(false);
-    if (window.speechSynthesis) {
+    if (typeof window !== "undefined" && window.speechSynthesis) {
       window.speechSynthesis.cancel();
     }
   }, [location.pathname]);
 
-  // Handle outside click to dismiss modal
+  // Handle outside click to close assistant
   useEffect(() => {
     const handleClickOutside = (e) => {
       if (
-        modalRef.current && 
-        !modalRef.current.contains(e.target) && 
+        modalRef.current &&
+        !modalRef.current.contains(e.target) &&
         !e.target.closest("[data-assistant-toggle]")
       ) {
         setIsOpen(false);
-        if (window.speechSynthesis) window.speechSynthesis.cancel();
+        if (typeof window !== "undefined" && window.speechSynthesis) {
+          window.speechSynthesis.cancel();
+        }
       }
     };
     if (isOpen) {
@@ -51,30 +67,32 @@ export function VoiceAssistant() {
     return () => document.removeEventListener("mousedown", handleClickOutside);
   }, [isOpen]);
 
-  // Initial welcome message based on language
-  useEffect(() => {
-    const welcomeMsg = isHindi
-      ? {
-          id: "welcome",
-          sender: "bot",
-          text: "नमस्ते! मैं समृद्ध पे का किसान वॉइस सहायक हूँ। आप बोलकर या लिखकर खाद-बीज लोन, लॉगिन सहायता, पात्रता या ब्याज दर के बारे में पूछ सकते हैं।",
-          action: { label: "पात्रता जांचें", to: "/check-eligibility" },
-        }
-      : {
-          id: "welcome",
-          sender: "bot",
-          text: "Hello! I am the Samriddh Pay Voice Assistant. You can speak or type to ask about input loans, login assistance, eligibility, or interest rates.",
-          action: { label: "Check Eligibility", to: "/check-eligibility" },
-        };
-    setMessages([welcomeMsg]);
-  }, [isHindi]);
+  // Reset or initialize context-aware welcome message
+  const resetConversation = useCallback(() => {
+    const welcome = getWelcomeMessage(currentContext, isHindi);
+    setMessages([welcome]);
+    setAssistantState("IDLE");
+  }, [currentContext, isHindi]);
 
-  // Scroll to bottom on new messages
+  useEffect(() => {
+    resetConversation();
+  }, [resetConversation]);
+
+  // Auto scroll to bottom
   useEffect(() => {
     messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
-  }, [messages, isListening]);
+  }, [messages, assistantState]);
 
-  // Ensure available voices are loaded (Chrome/Edge voice loading)
+  // Focus input when opened
+  useEffect(() => {
+    if (isOpen) {
+      setTimeout(() => {
+        inputRef.current?.focus();
+      }, 150);
+    }
+  }, [isOpen]);
+
+  // Ensure speech synthesis voices are loaded
   useEffect(() => {
     if (typeof window !== "undefined" && "speechSynthesis" in window) {
       window.speechSynthesis.getVoices();
@@ -84,8 +102,10 @@ export function VoiceAssistant() {
     }
   }, []);
 
-  // Initialize Web Speech Recognition
+  // Initialize Speech Recognition
   useEffect(() => {
+    if (typeof window === "undefined") return;
+
     const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
     if (SpeechRecognition) {
       const recognition = new SpeechRecognition();
@@ -93,35 +113,47 @@ export function VoiceAssistant() {
       recognition.interimResults = false;
       recognition.lang = isHindi ? "hi-IN" : "en-IN";
 
-      recognition.onresult = (event) => {
-        const transcript = event.results[0][0].transcript;
-        if (transcript) {
-          handleUserQuery(transcript);
-        }
-        setIsListening(false);
+      recognition.onstart = () => {
+        setAssistantState("LISTENING");
       };
 
-      recognition.onerror = () => {
-        setIsListening(false);
+      recognition.onresult = (event) => {
+        const transcript = event.results?.[0]?.[0]?.transcript;
+        if (transcript) {
+          handleUserQuery(transcript);
+        } else {
+          setAssistantState("IDLE");
+        }
+      };
+
+      recognition.onerror = (err) => {
+        console.warn("Speech recognition notice:", err?.error || err);
+        setAssistantState("ERROR");
+        setTimeout(() => setAssistantState("IDLE"), 2500);
       };
 
       recognition.onend = () => {
-        setIsListening(false);
+        setAssistantState((prev) => (prev === "LISTENING" ? "IDLE" : prev));
       };
 
       recognitionRef.current = recognition;
+    } else {
+      recognitionRef.current = null;
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [isHindi]);
 
-  // Robust Text-to-Speech function
-  const speak = (text) => {
+  // Speech synthesis speaker
+  const speak = useCallback((text) => {
     if (!voiceEnabled || typeof window === "undefined" || !("speechSynthesis" in window)) return;
     try {
       window.speechSynthesis.cancel();
-      window.speechSynthesis.resume(); // Fixes Chrome engine pause state
+      window.speechSynthesis.resume();
 
-      const utterance = new SpeechSynthesisUtterance(text);
+      const cleanText = sanitizeForSpeech(text);
+      if (!cleanText) return;
+
+      const utterance = new SpeechSynthesisUtterance(cleanText);
       const voices = window.speechSynthesis.getVoices();
 
       if (voices && voices.length > 0) {
@@ -142,288 +174,141 @@ export function VoiceAssistant() {
       utterance.rate = 0.95;
       utterance.pitch = 1.0;
 
-      utterance.onstart = () => setIsSpeaking(true);
-      utterance.onend = () => setIsSpeaking(false);
-      utterance.onerror = () => setIsSpeaking(false);
+      utterance.onstart = () => setAssistantState("SPEAKING");
+      utterance.onend = () => setAssistantState("IDLE");
+      utterance.onerror = () => setAssistantState("IDLE");
 
       window.speechSynthesis.speak(utterance);
     } catch (err) {
       console.warn("Speech synthesis notice:", err);
-      setIsSpeaking(false);
+      setAssistantState("IDLE");
     }
-  };
+  }, [isHindi, voiceEnabled]);
 
+  // Toggle microphone
   const toggleListening = () => {
     if (!recognitionRef.current) {
-      alert(
-        isHindi
-          ? "आपके ब्राउज़र में वॉइस इनपुट की अनुमति नहीं है। कृपया लिखकर पूछें।"
-          : "Voice input is not supported in this browser. Please type your query."
-      );
+      setAssistantState("UNSUPPORTED");
+      setTimeout(() => setAssistantState("IDLE"), 3000);
       return;
     }
-    if (isListening) {
-      recognitionRef.current.stop();
-      setIsListening(false);
+
+    if (assistantState === "LISTENING") {
+      try {
+        recognitionRef.current.stop();
+      } catch (e) {
+        console.warn(e);
+      }
+      setAssistantState("IDLE");
     } else {
       try {
         if (window.speechSynthesis) window.speechSynthesis.cancel();
         recognitionRef.current.lang = isHindi ? "hi-IN" : "en-IN";
         recognitionRef.current.start();
-        setIsListening(true);
       } catch (e) {
-        console.error(e);
-        setIsListening(false);
+        console.warn("Speech recognition start failed:", e);
+        setAssistantState("IDLE");
       }
     }
   };
 
+  // Process user message
   const handleUserQuery = (query) => {
-    if (!query.trim()) return;
+    if (!query || !query.trim()) return;
 
+    const trimmed = query.trim();
     const userMsg = {
       id: Date.now().toString(),
       sender: "user",
-      text: query,
+      text: trimmed,
     };
 
     setMessages((prev) => [...prev, userMsg]);
     setInputText("");
+    setAssistantState("PROCESSING");
 
-    // Generate intelligent response based on query
+    // Deterministic intent resolution
     setTimeout(() => {
-      const botResponse = generateKnowledgeResponse(query.toLowerCase(), isHindi);
-      setMessages((prev) => [...prev, botResponse]);
-      speak(botResponse.text);
-    }, 300);
+      const response = resolveIntentAndRespond(trimmed, isHindi);
+      const botMsg = {
+        id: (Date.now() + 1).toString(),
+        sender: "bot",
+        title: response.title,
+        text: response.text,
+        actions: response.actions,
+      };
+
+      setMessages((prev) => [...prev, botMsg]);
+      setAssistantState("IDLE");
+      speak(response.text);
+    }, 200);
   };
 
-  // Comprehensive agricultural & platform knowledge base
-  const generateKnowledgeResponse = (q, hi) => {
-    // 1. LOGIN & ACCOUNT HELP
-    if (
-      q.includes("login") || 
-      q.includes("लॉगिन") || 
-      q.includes("लॉग इन") || 
-      q.includes("पासवर्ड") || 
-      q.includes("password") || 
-      q.includes("खाता") || 
-      q.includes("साइन इन") || 
-      q.includes("demo") ||
-      q.includes("डेमो")
-    ) {
-      return hi
-        ? {
-            id: Date.now().toString(),
-            sender: "bot",
-            text: "हाँ, मैं लॉगिन में पूरी मदद कर सकता हूँ!\n• किसान लॉगिन के लिए अपना 10 अंकों का मोबाइल नंबर और पासवर्ड दर्ज करें।\n• डेमो आजमाने के लिए 9000000001 (पासवर्ड: Farmer@123) का उपयोग करें।\n• यदि आप नए हैं, तो 'नया खाता बनाएं' पर क्लिक करें।",
-            action: { label: "किसान लॉगिन पर जाएं", to: "/farmer/login" },
-          }
-        : {
-            id: Date.now().toString(),
-            sender: "bot",
-            text: "Yes, I can assist you with login!\n• Enter your 10-digit mobile number and password to log in.\n• For quick demo access, use 9000000001 with password Farmer@123.\n• If you are an agri-merchant, choose Merchant Login.",
-            action: { label: "Go to Farmer Login", to: "/farmer/login" },
-          };
-    }
+  const quickPills = getQuickPills(currentContext, isHindi);
 
-    // 2. FERTILIZER & SEED CREDIT
-    if (
-      q.includes("खाद") || 
-      q.includes("dap") || 
-      q.includes("urea") || 
-      q.includes("fertilizer") || 
-      q.includes("seed") || 
-      q.includes("बीज") || 
-      q.includes("यूरिया") || 
-      q.includes("डीएपी")
-    ) {
-      return hi
-        ? {
-            id: Date.now().toString(),
-            sender: "bot",
-            text: "समृद्ध पे आपको बुवाई के समय बिना अग्रिम नकद के यूरिया, डीएपी और उन्नत बीज खरीदने के लिए तत्काल डिजिटल क्रेडिट देता है। अधिकृत दुकान पर क्यूआर स्कैन करके सामग्री लें और फसल कटने पर भुगतान करें।",
-            action: { label: "लोन विकल्प देखें", to: "/loan-options" },
-          }
-        : {
-            id: Date.now().toString(),
-            sender: "bot",
-            text: "Samriddh Pay provides instant digital credit for fertilizers (Urea, DAP) and certified seeds. Scan the dealer's verified QR code at the counter and repay conveniently after your crop harvest.",
-            action: { label: "View Loan Options", to: "/loan-options" },
-          };
-    }
-
-    // 3. ELIGIBILITY & DOCUMENTS
-    if (
-      q.includes("पात्रता") || 
-      q.includes("दस्तावेज") || 
-      q.includes("eligib") || 
-      q.includes("document") || 
-      q.includes("आधार") || 
-      q.includes("aadhar") || 
-      q.includes("कागजात")
-    ) {
-      return hi
-        ? {
-            id: Date.now().toString(),
-            sender: "bot",
-            text: "पात्रता जांचने के लिए केवल आधार नंबर, मोबाइल नंबर और खेत/फसल का सामान्य विवरण आवश्यक है। कोई बैंक गारंटी या जटिल कागजात नहीं चाहिए। मात्र 2 मिनट में पात्रता चेक हो जाती है।",
-            action: { label: "पात्रता जांचें", to: "/check-eligibility" },
-          }
-        : {
-            id: Date.now().toString(),
-            sender: "bot",
-            text: "Eligibility takes under 2 minutes! All you need is your Aadhaar number, registered mobile and land/crop acreage. No complex bank collateral required.",
-            action: { label: "Check Eligibility Now", to: "/check-eligibility" },
-          };
-    }
-
-    // 4. INTEREST RATE & EMI
-    if (
-      q.includes("ब्याज") || 
-      q.includes("दर") || 
-      q.includes("interest") || 
-      q.includes("emi") || 
-      q.includes("चुक") || 
-      q.includes("repay") || 
-      q.includes("किस्त")
-    ) {
-      return hi
-        ? {
-            id: Date.now().toString(),
-            sender: "bot",
-            text: "हमारी ब्याज दरें आरबीआई पंजीकृत एनबीएफसी और बैंकों के अनुसार 6% से 9% प्रति वर्ष की पारदर्शी दर पर हैं। फसल कटने पर 3 से 6 महीने में भुगतान की सुविधा है, बिना किसी छिपे शुल्क के।",
-            action: { label: "ईएमआई कैलकुलेटर", to: "/loan/seasonal-crop" },
-          }
-        : {
-            id: Date.now().toString(),
-            sender: "bot",
-            text: "Interest rates are fully transparent (6% to 9% p.a.) in partnership with RBI-regulated lenders. Repayment tenures align with 3 to 6-month crop harvest cycles with no hidden charges.",
-            action: { label: "EMI Details", to: "/loan/seasonal-crop" },
-          };
-    }
-
-    // 5. MERCHANTS & DEALERS
-    if (
-      q.includes("दुकान") || 
-      q.includes("व्यापारी") || 
-      q.includes("merchant") || 
-      q.includes("dealer") || 
-      q.includes("विक्रेता") || 
-      q.includes("उधारी")
-    ) {
-      return hi
-        ? {
-            id: Date.now().toString(),
-            sender: "bot",
-            text: "खाद-बीज व्यापारी समृद्ध पे से जुड़कर अपना उधारी जोखिम 0% कर सकते हैं। किसान डिजिटल क्रेडिट से सामान लेगा, और व्यापारी को सीधे बैंक खाते में गारंटीड T+1 भुगतान मिलेगा।",
-            action: { label: "मर्चेंट लॉगिन", to: "/merchant/login" },
-          }
-        : {
-            id: Date.now().toString(),
-            sender: "bot",
-            text: "Agri-input merchants eliminate unpaid dealer debts. Farmers buy on credit, while merchants receive guaranteed T+1 settlement straight to their bank accounts.",
-            action: { label: "Merchant Login", to: "/merchant/login" },
-          };
-    }
-
-    // 6. APPLICATION PROCESS
-    if (
-      q.includes("आवेदन") || 
-      q.includes("apply") || 
-      q.includes("फॉर्म") || 
-      q.includes("लोन चाहिए") || 
-      q.includes("प्रोसेस")
-    ) {
-      return hi
-        ? {
-            id: Date.now().toString(),
-            sender: "bot",
-            text: "डिजिटल लोन आवेदन के लिए हमारी वेबसाइट पर 5-स्टेप आसान फॉर्म उपलब्ध है। आप घर बैठे आधार ई-केवाईसी से तुरंत आवेदन कर सकते हैं।",
-            action: { label: "डिजिटल आवेदन शुरू करें", to: "/apply" },
-          }
-        : {
-            id: Date.now().toString(),
-            sender: "bot",
-            text: "Digital loan applications take just 5 minutes with paperless Aadhaar e-KYC and digital verification. Start your application right here.",
-            action: { label: "Start Application", to: "/apply" },
-          };
-    }
-
-    // 7. WHAT CAN YOU DO / CAPABILITIES
-    if (
-      q.includes("क्या काम") || 
-      q.includes("मदद") || 
-      q.includes("help") || 
-      q.includes("capabilities") || 
-      q.includes("features") || 
-      q.includes("क्या कर सकते")
-    ) {
-      return hi
-        ? {
-            id: Date.now().toString(),
-            sender: "bot",
-            text: "मैं समृद्ध पे का संपूर्ण सहायक हूँ! मैं आपकी इन कामों में मदद कर सकता हूँ:\n1. 🌾 खाद-बीज लोन और क्रेडिट लिमिट समझाना\n2. 🔑 लॉगिन करने व डेमो एक्सेस में मार्गदर्शन\n3. 📋 2 मिनट में पात्रता चेक कराना\n4. 💰 ब्याज दर व फसल कटाई भुगतान की गणना\n5. 🏪 खाद विक्रेताओं को प्लेटफॉर्म से जोड़ना।",
-            action: { label: "पात्रता जांचें", to: "/check-eligibility" },
-          }
-        : {
-            id: Date.now().toString(),
-            sender: "bot",
-            text: "I am your complete assistant! I can help you with:\n1. 🌾 Understanding input credit for fertilizers & seeds\n2. 🔑 Login guidance & 1-click demo access\n3. 📋 Checking loan eligibility in 2 minutes\n4. 💰 Explaining harvest-linked interest & repayment\n5. 🏪 Guiding merchants on zero-risk digital sales.",
-            action: { label: "Check Eligibility", to: "/check-eligibility" },
-          };
-    }
-
-    // DEFAULT SMART RESPONSE
-    return hi
-      ? {
-          id: Date.now().toString(),
-          sender: "bot",
-          text: "समृद्ध पे भारत के किसानों को समय पर बीज, खाद और कृषि सामग्री के लिए डिजिटल क्रेडिट प्रदान करता है। आप मुझसे लॉगिन, पात्रता, ब्याज दर या आवेदन प्रक्रिया के बारे में कुछ भी पूछ सकते हैं।",
-          action: { label: "पात्रता जांचें", to: "/check-eligibility" },
-        }
-      : {
-          id: Date.now().toString(),
-          sender: "bot",
-          text: "Samriddh Pay empowers farmers with timely credit for seeds, fertilizers and equipment. You can ask me about login, eligibility, interest rates, or applications.",
-          action: { label: "Check Eligibility", to: "/check-eligibility" },
-        };
-  };
-
-  const quickPills = isHindi
-    ? [
-        { label: "🔑 लॉगिन में मदद", q: "लॉगिन करने में मदद करें और डेमो बताएं" },
-        { label: "🌾 खाद-बीज लोन कैसे मिलेगा?", q: "खाद और बीज के लिए लोन कैसे मिलता है?" },
-        { label: "📋 पात्रता के नियम क्या हैं?", q: "पात्रता चेक करने के लिए क्या दस्तावेज चाहिए?" },
-        { label: "💰 ब्याज दर व चुकाने का समय?", q: "ब्याज दर कितनी है और कब चुकाना है?" },
-        { label: "🏪 दुकानदार कैसे जुड़ें?", q: "खाद व्यापारी कैसे जुड़ सकते हैं?" },
-      ]
-    : [
-        { label: "🔑 Login Help", q: "Help me log in and show demo credentials" },
-        { label: "🌾 How to get input credit?", q: "How to get fertilizer and seed credit?" },
-        { label: "📋 Eligibility & Documents?", q: "What documents are needed for eligibility?" },
-        { label: "💰 Interest & Repayment?", q: "What is the interest rate and repayment tenure?" },
-        { label: "🏪 Merchant Partnership?", q: "How do dealers join Samriddh Pay?" },
-      ];
-
+  // Hidden on pitch deck
   if (location.pathname === "/pitch-deck") {
     return null;
   }
 
+  // Visual status pill text & color
+  const getStatusDisplay = () => {
+    switch (assistantState) {
+      case "LISTENING":
+        return {
+          text: isHindi ? "सुन रहा है... बोलिए" : "Listening... Speak now",
+          color: "bg-amber-400 animate-pulse",
+          subColor: "text-amber-200",
+        };
+      case "PROCESSING":
+        return {
+          text: isHindi ? "तैयार कर रहे हैं..." : "Working on that...",
+          color: "bg-sky-400 animate-pulse",
+          subColor: "text-sky-200",
+        };
+      case "SPEAKING":
+        return {
+          text: isHindi ? "बोल रहा है..." : "Speaking...",
+          color: "bg-emerald-300 animate-pulse",
+          subColor: "text-emerald-200",
+        };
+      case "ERROR":
+        return {
+          text: isHindi ? "त्रुटि। लिखकर पूछें" : "Error. You can type",
+          color: "bg-rose-400",
+          subColor: "text-rose-200",
+        };
+      case "UNSUPPORTED":
+        return {
+          text: isHindi ? "वॉइस असमर्थित है" : "Voice unsupported",
+          color: "bg-amber-400",
+          subColor: "text-amber-200",
+        };
+      default:
+        return {
+          text: isHindi ? "समृद्ध पे के बारे में पूछें" : "Ask about Samriddh Pay",
+          color: "bg-emerald-400",
+          subColor: "text-indigo-100",
+        };
+    }
+  };
+
+  const status = getStatusDisplay();
+
   return (
     <>
       {/* Floating Action Button */}
-      <div className="fixed bottom-5 right-5 z-40 flex items-center gap-2.5">
+      <div className="fixed bottom-4 right-4 sm:bottom-5 sm:right-5 z-[60] flex items-center gap-2.5">
         {!isOpen && (
           <motion.div
-            initial={{ opacity: 0, scale: 0.85, x: 15 }}
+            initial={{ opacity: 0, scale: 0.88, x: 12 }}
             animate={{ opacity: 1, scale: 1, x: 0 }}
             data-assistant-toggle
             onClick={() => setIsOpen(true)}
-            className="hidden sm:flex items-center gap-2 rounded-full bg-slate-900 text-white px-3.5 py-1.5 text-xs font-semibold shadow-xl cursor-pointer hover:bg-slate-800 transition-all border border-slate-700 select-none"
+            className="hidden sm:flex items-center gap-2 rounded-full bg-slate-900/95 text-white px-3.5 py-1.5 text-xs font-semibold shadow-xl cursor-pointer hover:bg-slate-800 transition-all border border-slate-700 select-none backdrop-blur-sm"
           >
             <Sparkles className="h-3.5 w-3.5 text-amber-400 animate-pulse" />
-            <span>{isHindi ? "बोलकर पूछें / सहायक" : "Voice Assistant"}</span>
+            <span>{isHindi ? "समृद्ध पे से पूछें" : "Ask Samriddh Pay"}</span>
           </motion.div>
         )}
 
@@ -432,8 +317,9 @@ export function VoiceAssistant() {
           whileHover={{ scale: 1.05 }}
           whileTap={{ scale: 0.95 }}
           onClick={() => setIsOpen(!isOpen)}
-          aria-label="Toggle Voice Assistant"
-          className="relative flex h-13 w-13 sm:h-14 sm:w-14 items-center justify-center rounded-full bg-gradient-to-tr from-indigo-600 via-indigo-700 to-indigo-500 text-white shadow-[0_6px_20px_rgba(79,70,229,0.45)] hover:shadow-[0_10px_25px_rgba(79,70,229,0.6)] focus:outline-none focus:ring-4 focus:ring-indigo-300"
+          aria-label={isOpen ? "Close Assistant" : "Open Samriddh Pay Assistant"}
+          aria-expanded={isOpen}
+          className="relative flex h-13 w-13 sm:h-14 sm:w-14 items-center justify-center rounded-full bg-gradient-to-tr from-indigo-600 via-indigo-700 to-indigo-500 text-white shadow-[0_6px_22px_rgba(79,70,229,0.45)] hover:shadow-[0_10px_28px_rgba(79,70,229,0.6)] focus:outline-none focus:ring-4 focus:ring-indigo-300 transition-shadow"
         >
           {isOpen ? (
             <X className="h-6 w-6 relative z-10" />
@@ -453,52 +339,77 @@ export function VoiceAssistant() {
         {isOpen && (
           <motion.div
             ref={modalRef}
-            initial={{ opacity: 0, y: 20, scale: 0.96 }}
+            role="dialog"
+            aria-modal="true"
+            aria-label={isHindi ? "समृद्ध पे सहायक" : "Samriddh Pay Assistant"}
+            initial={{ opacity: 0, y: 15, scale: 0.96 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: 20, scale: 0.96 }}
+            exit={{ opacity: 0, y: 15, scale: 0.96 }}
             transition={{ duration: 0.2 }}
-            className="fixed bottom-20 right-3 sm:bottom-22 sm:right-6 z-40 w-[calc(100vw-1.5rem)] sm:w-[380px] rounded-3xl border border-slate-200 bg-white shadow-[0_20px_50px_rgba(0,0,0,0.18)] overflow-hidden flex flex-col h-[480px] sm:h-[500px]"
+            className="fixed bottom-16 right-3 sm:bottom-20 sm:right-5 z-[60] w-[calc(100vw-1.5rem)] sm:w-[380px] rounded-3xl border border-slate-200/90 bg-white shadow-[0_20px_50px_rgba(15,23,42,0.25)] overflow-hidden flex flex-col h-[440px] sm:h-[470px] max-h-[calc(100dvh-5.5rem)]"
           >
-            {/* Header with Solid Background so navbar never bleeds through */}
-            <div className="bg-indigo-700 px-4 py-3 text-white flex items-center justify-between shadow-sm select-none">
+            {/* Header with Solid Indigo Background */}
+            <div className="bg-indigo-700 px-4 py-3 text-white flex items-center justify-between shadow-xs select-none">
               <div className="flex items-center gap-2.5">
                 <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-white/20">
                   <Bot className="h-5 w-5 text-white" />
                 </div>
                 <div>
                   <h3 className="font-bold text-sm tracking-wide leading-tight">
-                    {isHindi ? "समृद्ध पे किसान सहायक" : "Samriddh Pay Assistant"}
+                    {isHindi ? "समृद्ध पे सहायक" : "Samriddh Pay Assistant"}
                   </h3>
-                  <div className="flex items-center gap-1.5 text-[11px] text-indigo-100">
-                    <span className="flex h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse" />
-                    <span>{isSpeaking ? (isHindi ? "बोल रहा है..." : "Speaking...") : (isHindi ? "ऑनलाइन" : "Online")}</span>
+                  <div className={`flex items-center gap-1.5 text-[11px] ${status.subColor}`}>
+                    <span className={`flex h-1.5 w-1.5 rounded-full ${status.color}`} />
+                    <span className="font-medium truncate max-w-[180px]">{status.text}</span>
                   </div>
                 </div>
               </div>
 
               <div className="flex items-center gap-1">
+                {/* Reset / Clear Chat */}
+                <button
+                  type="button"
+                  onClick={resetConversation}
+                  className="p-1.5 rounded-lg text-white hover:bg-white/20 transition-colors"
+                  title={isHindi ? "चैट रीसेट करें" : "Reset Conversation"}
+                  aria-label="Reset Conversation"
+                >
+                  <RotateCcw className="h-4 w-4" />
+                </button>
+
                 {/* Voice Speaker On/Off */}
                 <button
                   type="button"
                   onClick={() => {
-                    if (window.speechSynthesis) window.speechSynthesis.cancel();
+                    if (typeof window !== "undefined" && window.speechSynthesis) {
+                      window.speechSynthesis.cancel();
+                    }
                     setVoiceEnabled(!voiceEnabled);
                   }}
                   className={`p-1.5 rounded-lg text-white transition-colors ${
                     voiceEnabled ? "bg-white/20 hover:bg-white/30" : "bg-white/10 opacity-50"
                   }`}
-                  title={voiceEnabled ? (isHindi ? "ध्वनि बंद करें" : "Mute Voice") : (isHindi ? "ध्वनि चालू करें" : "Unmute Voice")}
+                  title={
+                    voiceEnabled
+                      ? (isHindi ? "ध्वनि बंद करें" : "Mute Voice")
+                      : (isHindi ? "ध्वनि चालू करें" : "Unmute Voice")
+                  }
+                  aria-label={voiceEnabled ? "Mute Voice" : "Unmute Voice"}
                 >
                   {voiceEnabled ? <Volume2 className="h-4 w-4" /> : <VolumeX className="h-4 w-4" />}
                 </button>
+
+                {/* Close Button */}
                 <button
                   type="button"
                   onClick={() => {
-                    if (window.speechSynthesis) window.speechSynthesis.cancel();
+                    if (typeof window !== "undefined" && window.speechSynthesis) {
+                      window.speechSynthesis.cancel();
+                    }
                     setIsOpen(false);
                   }}
                   className="p-1.5 rounded-lg text-white hover:bg-white/20 transition-colors"
-                  aria-label="Close"
+                  aria-label="Close Assistant"
                 >
                   <X className="h-4 w-4" />
                 </button>
@@ -506,7 +417,10 @@ export function VoiceAssistant() {
             </div>
 
             {/* Chat Body */}
-            <div className="flex-1 overflow-y-auto p-3.5 space-y-3 bg-slate-50/70">
+            <div
+              className="flex-1 overflow-y-auto p-3.5 space-y-3 bg-slate-50/70"
+              aria-live="polite"
+            >
               {messages.map((m) => {
                 const isBot = m.sender === "bot";
                 return (
@@ -515,42 +429,52 @@ export function VoiceAssistant() {
                     className={`flex flex-col ${isBot ? "items-start" : "items-end"}`}
                   >
                     <div
-                      className={`max-w-[88%] rounded-2xl px-3.5 py-2.5 text-xs sm:text-sm leading-relaxed whitespace-pre-line ${
+                      className={`max-w-[90%] rounded-2xl px-3.5 py-2.5 text-xs sm:text-sm leading-relaxed whitespace-pre-line ${
                         isBot
                           ? "bg-white text-slate-800 shadow-xs border border-slate-200/80 rounded-tl-xs"
-                          : "bg-indigo-600 text-white shadow-sm rounded-tr-xs font-medium"
+                          : "bg-indigo-600 text-white shadow-xs rounded-tr-xs font-medium"
                       }`}
                     >
-                      {m.text}
+                      {/* Optional Bot Message Lead Title */}
+                      {isBot && m.title && (
+                        <p className="font-bold text-slate-900 text-xs sm:text-xs mb-1 tracking-tight flex items-center gap-1.5">
+                          <span className="h-1.5 w-1.5 rounded-full bg-indigo-600 inline-block" />
+                          {m.title}
+                        </p>
+                      )}
+                      <p>{m.text}</p>
                     </div>
 
-                    {/* Bottom utilities for bot message: Play sound + Action CTA */}
+                    {/* Bot Action Buttons + Listen Utility */}
                     {isBot && (
-                      <div className="mt-1.5 flex flex-wrap items-center gap-1.5">
-                        {/* Audio Play Button so user can trigger voice manually if blocked by browser policy */}
+                      <div className="mt-1.5 flex flex-wrap items-center gap-1.5 max-w-[95%]">
+                        {/* Audio Play Button */}
                         <button
                           type="button"
                           onClick={() => speak(m.text)}
                           className="inline-flex items-center gap-1 rounded-lg bg-white border border-slate-200 px-2 py-1 text-[11px] font-medium text-slate-600 hover:bg-indigo-50 hover:text-indigo-600 transition-colors shadow-2xs"
+                          title={isHindi ? "बोलकर सुनें" : "Listen aloud"}
                         >
                           <Play className="h-3 w-3 text-indigo-600 fill-indigo-600" />
                           <span>{isHindi ? "सुनें" : "Listen"}</span>
                         </button>
 
-                        {/* Interactive Page Navigation Link */}
-                        {m.action && (
-                          <button
-                            type="button"
-                            onClick={() => {
-                              setIsOpen(false);
-                              navigate(m.action.to);
-                            }}
-                            className="inline-flex items-center gap-1 rounded-lg bg-indigo-50 border border-indigo-200 px-2.5 py-1 text-[11px] font-semibold text-indigo-700 hover:bg-indigo-100 transition-all active:scale-95 shadow-2xs"
-                          >
-                            <span>{m.action.label}</span>
-                            <ChevronRight className="h-3 w-3" />
-                          </button>
-                        )}
+                        {/* Interactive Route Navigation Links */}
+                        {m.actions &&
+                          m.actions.map((act, idx) => (
+                            <button
+                              key={idx}
+                              type="button"
+                              onClick={() => {
+                                setIsOpen(false);
+                                if (act.to) navigate(act.to);
+                              }}
+                              className="inline-flex items-center gap-1 rounded-lg bg-indigo-50 border border-indigo-200/90 px-2.5 py-1 text-[11px] font-semibold text-indigo-700 hover:bg-indigo-100 transition-all active:scale-95 shadow-2xs"
+                            >
+                              <span>{act.label}</span>
+                              <ChevronRight className="h-3 w-3 text-indigo-600" />
+                            </button>
+                          ))}
                       </div>
                     )}
                   </div>
@@ -558,15 +482,37 @@ export function VoiceAssistant() {
               })}
 
               {/* Listening Visualizer */}
-              {isListening && (
-                <div className="flex items-center gap-2 rounded-xl bg-indigo-50 border border-indigo-200 p-2.5 text-indigo-900 text-xs">
+              {assistantState === "LISTENING" && (
+                <div className="flex items-center gap-2.5 rounded-xl bg-indigo-50 border border-indigo-200 p-2.5 text-indigo-900 text-xs shadow-2xs">
                   <div className="flex items-center gap-1">
                     <span className="h-3 w-1 bg-indigo-600 rounded-full animate-bounce" style={{ animationDelay: "0ms" }} />
                     <span className="h-4.5 w-1 bg-indigo-600 rounded-full animate-bounce" style={{ animationDelay: "150ms" }} />
                     <span className="h-3 w-1 bg-indigo-600 rounded-full animate-bounce" style={{ animationDelay: "300ms" }} />
                   </div>
-                  <span className="font-semibold">
+                  <span className="font-semibold text-indigo-800">
                     {isHindi ? "आपकी बात सुन रहे हैं... बोलिए" : "Listening... Speak now"}
+                  </span>
+                </div>
+              )}
+
+              {/* Processing Visualizer */}
+              {assistantState === "PROCESSING" && (
+                <div className="flex items-center gap-2 rounded-xl bg-slate-100 border border-slate-200 p-2.5 text-slate-600 text-xs">
+                  <span className="h-2 w-2 rounded-full bg-indigo-600 animate-ping" />
+                  <span className="font-medium">
+                    {isHindi ? "जवाब तैयार कर रहे हैं..." : "Working on that..."}
+                  </span>
+                </div>
+              )}
+
+              {/* Error or Unsupported Notice */}
+              {assistantState === "UNSUPPORTED" && (
+                <div className="flex items-center gap-2 rounded-xl bg-amber-50 border border-amber-200 p-2.5 text-amber-800 text-xs">
+                  <AlertCircle className="h-3.5 w-3.5 text-amber-600 shrink-0" />
+                  <span>
+                    {isHindi
+                      ? "आपके ब्राउज़र में वॉइस इनपुट उपलब्ध नहीं है। कृपया लिखकर पूछें।"
+                      : "Voice input is not supported in this browser. Please type your query."}
                   </span>
                 </div>
               )}
@@ -574,21 +520,21 @@ export function VoiceAssistant() {
               <div ref={messagesEndRef} />
             </div>
 
-            {/* Quick Suggestion Chips */}
-            <div className="px-2.5 py-2 border-t border-slate-100 bg-white flex gap-1.5 overflow-x-auto no-scrollbar">
+            {/* Role-Aware Quick Suggestion Chips */}
+            <div className="px-2.5 py-2 border-t border-slate-100 bg-white flex gap-1.5 overflow-x-auto select-none [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden">
               {quickPills.map((pill, i) => (
                 <button
                   key={i}
                   type="button"
                   onClick={() => handleUserQuery(pill.q)}
-                  className="whitespace-nowrap shrink-0 rounded-full border border-slate-200 bg-slate-50 px-2.5 py-1 text-[11px] text-slate-700 hover:border-indigo-300 hover:bg-indigo-50 hover:text-indigo-700 transition-colors"
+                  className="whitespace-nowrap shrink-0 rounded-full border border-slate-200 bg-slate-50 px-2.5 py-1 text-[11px] font-medium text-slate-700 hover:border-indigo-300 hover:bg-indigo-50 hover:text-indigo-700 transition-colors active:scale-95"
                 >
                   {pill.label}
                 </button>
               ))}
             </div>
 
-            {/* Input Bar */}
+            {/* Input Bar Form */}
             <div className="p-2.5 bg-white border-t border-slate-100">
               <form
                 onSubmit={(e) => {
@@ -599,15 +545,16 @@ export function VoiceAssistant() {
               >
                 <div className="relative flex-1">
                   <input
+                    ref={inputRef}
                     type="text"
                     value={inputText}
                     onChange={(e) => setInputText(e.target.value)}
                     placeholder={
                       isHindi
-                        ? isListening
+                        ? assistantState === "LISTENING"
                           ? "आवाज सुनी जा रही है..."
                           : "यहाँ लिखें या बोलें..."
-                        : isListening
+                        : assistantState === "LISTENING"
                         ? "Listening..."
                         : "Type or speak..."
                     }
@@ -620,21 +567,26 @@ export function VoiceAssistant() {
                   type="button"
                   onClick={toggleListening}
                   className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl transition-all ${
-                    isListening
+                    assistantState === "LISTENING"
                       ? "bg-rose-500 text-white animate-pulse shadow-md ring-3 ring-rose-100"
                       : "bg-indigo-50 text-indigo-700 hover:bg-indigo-100 active:scale-95"
                   }`}
-                  title={isListening ? "Stop listening" : (isHindi ? "माइक दबाकर बोलें" : "Speak")}
+                  title={
+                    assistantState === "LISTENING"
+                      ? (isHindi ? "सुनना रोकें" : "Stop listening")
+                      : (isHindi ? "माइक दबाकर बोलें" : "Speak")
+                  }
+                  aria-label={assistantState === "LISTENING" ? "Stop listening" : "Speak"}
                 >
-                  {isListening ? <MicOff className="h-4 w-4" /> : <Mic className="h-4 w-4" />}
+                  {assistantState === "LISTENING" ? <MicOff className="h-4 w-4" /> : <Mic className="h-4 w-4" />}
                 </button>
 
                 {/* Send Button */}
                 <button
                   type="submit"
                   disabled={!inputText.trim()}
-                  className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-indigo-600 text-white hover:bg-indigo-700 disabled:opacity-40 transition-colors"
-                  aria-label="Send"
+                  className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-indigo-600 text-white hover:bg-indigo-700 disabled:opacity-40 transition-colors shadow-2xs"
+                  aria-label={isHindi ? "भेजें" : "Send"}
                 >
                   <Send className="h-3.5 w-3.5" />
                 </button>
